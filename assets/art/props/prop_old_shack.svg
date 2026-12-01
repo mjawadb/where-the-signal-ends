@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" viewBox="0 0 280 240">
+  <g stroke="#1E1E1E" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Weathered Wooden Planks Wall -->
+    <rect x="46" y="114" width="188" height="104" fill="#755D49"/>
+    <line x1="48" y1="148" x2="232" y2="148" stroke="#4F3D2E" stroke-width="4"/>
+    <line x1="48" y1="182" x2="232" y2="182" stroke="#4F3D2E" stroke-width="4"/>
+    <!-- Crooked Door -->
+    <rect x="76" y="142" width="46" height="76" fill="#4F3A2A"/>
+    <!-- Small Boarded Window -->
+    <rect x="158" y="142" width="52" height="38" fill="#3B3530"/>
+    <line x1="154" y1="154" x2="214" y2="168" stroke="#9A7957" stroke-width="6"/>
+    <!-- Corrugated / Mossy Slanted Roof -->
+    <polygon points="24,122 142,46 256,118" fill="#545B4D"/>
+    <path d="M 56 102 Q 92 108 118 96" fill="none" stroke="#4B7B42" stroke-width="8"/>
+  </g>
+</svg>

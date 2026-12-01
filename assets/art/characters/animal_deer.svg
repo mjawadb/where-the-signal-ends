@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Legs -->
+    <rect x="56" y="132" width="10" height="48" rx="4" fill="#9E6B43"/>
+    <rect x="74" y="134" width="10" height="46" rx="4" fill="#8C5D39"/>
+    <rect x="114" y="132" width="10" height="48" rx="4" fill="#9E6B43"/>
+    <rect x="128" y="134" width="10" height="46" rx="4" fill="#8C5D39"/>
+    <!-- Tail -->
+    <ellipse cx="44" cy="112" rx="10" ry="7" fill="#F2EAD8"/>
+    <!-- Body -->
+    <ellipse cx="92" cy="118" rx="46" ry="24" fill="#B37A4C"/>
+    <!-- White Spots -->
+    <circle cx="76" cy="112" r="5" fill="#F2EAD8" stroke="none"/>
+    <circle cx="94" cy="108" r="4" fill="#F2EAD8" stroke="none"/>
+    <circle cx="106" cy="118" r="4.5" fill="#F2EAD8" stroke="none"/>
+    <!-- Neck & Head -->
+    <path d="M 120 112 L 136 66 L 154 72 L 138 122 Z" fill="#B37A4C"/>
+    <!-- Antlers -->
+    <path d="M 142 48 L 138 20 M 140 34 L 128 28 M 154 48 L 164 18 M 159 32 L 172 26" fill="none" stroke="#6E4E34" stroke-width="5"/>
+    <!-- Ears -->
+    <ellipse cx="134" cy="54" rx="10" ry="6" transform="rotate(-35 134 54)" fill="#B37A4C"/>
+    <ellipse cx="160" cy="54" rx="10" ry="6" transform="rotate(35 160 54)" fill="#B37A4C"/>
+    <!-- Head Face -->
+    <ellipse cx="152" cy="64" rx="22" ry="15" fill="#B37A4C"/>
+    <circle cx="158" cy="61" r="3.5" fill="#1E1E1E" stroke="none"/>
+    <circle cx="172" cy="66" r="4" fill="#2A2421" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420">
+  <defs>
+    <!-- Darker cool slate-olive right wall matching Financial Streams -->
+    <linearGradient id="rWall" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#435249"/>
+      <stop offset="75%" stop-color="#38463f"/>
+      <stop offset="100%" stop-color="#2d3934"/>
+    </linearGradient>
+    <linearGradient id="rvShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18201d" stop-opacity="0.28"/>
+      <stop offset="35%" stop-color="#18201d" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#18201d" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="420" fill="url(#rWall)"/>
+  <rect width="680" height="420" fill="url(#rvShade)"/>
+  <rect x="0" y="392" width="680" height="28" fill="#2e3b35" stroke="#26221f" stroke-width="4"/>
+  <line x1="678" y1="0" x2="678" y2="420" stroke="#26221f" stroke-width="6"/>
+</svg>

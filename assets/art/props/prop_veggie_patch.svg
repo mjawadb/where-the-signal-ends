@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140">
+  <g stroke="#1C1C1C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Raised Timber Garden Frame (flush at y=130) -->
+    <polygon points="28,74 212,74 226,130 14,130" fill="#6E4B32"/>
+    <polygon points="34,80 206,80 216,120 24,120" fill="#4F3522" stroke-width="3"/>
+    <!-- Lush Cabbages & Garden Greens (like Screenshot 7!) -->
+    <g fill="#7CC45B">
+      <circle cx="62" cy="86" r="18"/>
+      <circle cx="120" cy="84" r="19"/>
+      <circle cx="178" cy="86" r="18"/>
+    </g>
+    <g fill="#9BE079" stroke-width="3">
+      <circle cx="62" cy="84" r="10"/>
+      <circle cx="120" cy="82" r="11"/>
+      <circle cx="178" cy="84" r="10"/>
+    </g>
+  </g>
+</svg>

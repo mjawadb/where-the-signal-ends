@@ -1,0 +1,629 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/port_mc_stressed.png" id="2_port"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_plus_stress.svg" id="3_plus"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icon_smile_energy.svg" id="4_smile"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topframe"]
+bg_color = Color(0.89, 0.78, 0.62, 1)
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottomframe"]
+bg_color = Color(0.89, 0.78, 0.62, 1)
+border_width_top = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_idcard"]
+bg_color = Color(0.53, 0.73, 0.89, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait"]
+bg_color = Color(0.66, 0.22, 0.20, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barbg"]
+bg_color = Color(0.84, 0.86, 0.88, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stressfill"]
+bg_color = Color(0.75, 0.23, 0.20, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_energyfill"]
+bg_color = Color(0.95, 0.80, 0.24, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_valbox"]
+bg_color = Color(0.84, 0.86, 0.87, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cal_body"]
+bg_color = Color(0.89, 0.90, 0.88, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cal_top"]
+bg_color = Color(0.72, 0.22, 0.20, 1)
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cal_ring"]
+bg_color = Color(0.82, 0.84, 0.86, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phone"]
+bg_color = Color(0.18, 0.23, 0.30, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.96, 0.96, 0.94, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 12.0
+content_margin_top = 14.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_todocard"]
+bg_color = Color(0.98, 0.98, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1, 0.1, 0.1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bagbtn"]
+bg_color = Color(0.92, 0.77, 0.45, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keycap"]
+bg_color = Color(0.86, 0.87, 0.84, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.12, 0.12, 0.12, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopComicBorder" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topframe")
+
+[node name="BottomComicBorder" type="Panel" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottomframe")
+
+[node name="TopLeftHBox" type="HBoxContainer" parent="Root"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 860.0
+offset_bottom = 156.0
+theme_override_constants/separation = 14
+mouse_filter = 2
+
+[node name="IDCardPanel" type="PanelContainer" parent="Root/TopLeftHBox"]
+custom_minimum_size = Vector2(335, 138)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_idcard")
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftHBox/IDCardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CardSubtitle" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 11
+text = "Kartu Cuti Karyawan"
+horizontal_alignment = 1
+
+[node name="CardName" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.06, 0.06, 1)
+theme_override_font_sizes/font_size = 17
+text = "Raka"
+horizontal_alignment = 1
+
+[node name="BodyHBox" type="HBoxContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PortraitCol" type="VBoxContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PortraitBox" type="PanelContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/PortraitCol"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait")
+
+[node name="PortraitTex" type="TextureRect" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/PortraitCol/PortraitBox"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_port")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SignLabel" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/PortraitCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.10, 0.12, 0.18, 1)
+theme_override_font_sizes/font_size = 11
+text = "Raka~"
+horizontal_alignment = 1
+
+[node name="StatsVBox" type="VBoxContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="StressRow" type="HBoxContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StressBar" type="ProgressBar" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/StressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_barbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stressfill")
+value = 85.0
+show_percentage = false
+
+[node name="PlusIcon" type="TextureRect" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/StressRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_plus")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ValBox" type="PanelContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/StressRow"]
+custom_minimum_size = Vector2(54, 24)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_valbox")
+
+[node name="StressValueLabel" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/StressRow/ValBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "85"
+horizontal_alignment = 2
+
+[node name="EnergyRow" type="HBoxContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnergyBar" type="ProgressBar" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/EnergyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_barbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_energyfill")
+value = 90.0
+show_percentage = false
+
+[node name="SmileIcon" type="TextureRect" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/EnergyRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_smile")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ValBox" type="PanelContainer" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/EnergyRow"]
+custom_minimum_size = Vector2(54, 24)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_valbox")
+
+[node name="EnergyValueLabel" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/EnergyRow/ValBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "90"
+horizontal_alignment = 2
+
+[node name="CalendarWrap" type="Control" parent="Root/TopLeftHBox"]
+custom_minimum_size = Vector2(96, 108)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="CalendarBody" type="Panel" parent="Root/TopLeftHBox/CalendarWrap"]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 92.0
+offset_bottom = 102.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cal_body")
+
+[node name="RedHeader" type="Panel" parent="Root/TopLeftHBox/CalendarWrap/CalendarBody"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 24.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cal_top")
+
+[node name="DayNumberLabel" type="Label" parent="Root/TopLeftHBox/CalendarWrap/CalendarBody"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 38
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ring1" type="Panel" parent="Root/TopLeftHBox/CalendarWrap"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 26.0
+offset_bottom = 22.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cal_ring")
+
+[node name="Ring2" type="Panel" parent="Root/TopLeftHBox/CalendarWrap"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 1.0
+offset_right = 52.0
+offset_bottom = 22.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cal_ring")
+
+[node name="Ring3" type="Panel" parent="Root/TopLeftHBox/CalendarWrap"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 1.0
+offset_right = 78.0
+offset_bottom = 22.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cal_ring")
+
+[node name="WASDHintGroup" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 160.0
+offset_bottom = 156.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="KeyW" type="PanelContainer" parent="Root/WASDHintGroup"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 86.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="L" type="Label" parent="Root/WASDHintGroup/KeyW"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyA" type="PanelContainer" parent="Root/WASDHintGroup"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 45.0
+offset_right = 40.0
+offset_bottom = 85.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="L" type="Label" parent="Root/WASDHintGroup/KeyA"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyS" type="PanelContainer" parent="Root/WASDHintGroup"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 45.0
+offset_right = 86.0
+offset_bottom = 85.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="L" type="Label" parent="Root/WASDHintGroup/KeyS"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyD" type="PanelContainer" parent="Root/WASDHintGroup"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 45.0
+offset_right = 132.0
+offset_bottom = 85.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="L" type="Label" parent="Root/WASDHintGroup/KeyD"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintInteract" type="Label" parent="Root/WASDHintGroup"]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 94.0
+offset_right = 136.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "[E] Interaksi"
+horizontal_alignment = 1
+
+[node name="BagButton" type="Button" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -72.0
+offset_right = 176.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_bagbtn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bagbtn")
+text = "Tas Cuti (0)"
+
+[node name="BagPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -226.0
+offset_right = 258.0
+offset_bottom = -82.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_todocard")
+
+[node name="VBox" type="VBoxContainer" parent="Root/BagPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Root/BagPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "Isi Tas Cuti:"
+
+[node name="BagListLabel" type="Label" parent="Root/BagPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "(Tas masih kosong)"
+autowrap_mode = 2
+
+[node name="PhonePanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -125.0
+offset_right = -12.0
+offset_bottom = 250.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_phone")
+
+[node name="VBox" type="VBoxContainer" parent="Root/PhonePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Notch" type="Label" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "━━━ ● ━━━"
+horizontal_alignment = 1
+
+[node name="TopStatus" type="HBoxContainer" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+
+[node name="Location" type="Label" parent="Root/PhonePanel/VBox/TopStatus"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.84, 0.90, 0.98, 1)
+theme_override_font_sizes/font_size = 12
+text = "Kamar Raka"
+
+[node name="SignalBadge" type="Label" parent="Root/PhonePanel/VBox/TopStatus"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.25, 0.22, 1)
+theme_override_font_sizes/font_size = 13
+text = "4G"
+
+[node name="BigClock" type="Label" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.96, 1)
+theme_override_font_sizes/font_size = 34
+text = "20:45"
+horizontal_alignment = 1
+
+[node name="DateSub" type="Label" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.74, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "Malam Sebelum Cuti"
+horizontal_alignment = 1
+
+[node name="TodoCard" type="PanelContainer" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_todocard")
+
+[node name="VBox" type="VBoxContainer" parent="Root/PhonePanel/VBox/TodoCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="Root/PhonePanel/VBox/TodoCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.45, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "To-Do Cuti Hari 1:"
+
+[node name="TodoLabel" type="Label" parent="Root/PhonePanel/VBox/TodoCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 13
+text = "Buka Laptop: Cari tujuan & sewa van"
+autowrap_mode = 2
+
+[node name="TipNote" type="Label" parent="Root/PhonePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.56, 0.50, 1)
+theme_override_font_sizes/font_size = 11
+text = "Sinyal penuh — hati-hati spam bos!"
+horizontal_alignment = 1
+autowrap_mode = 2

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="310" viewBox="0 0 360 310">
+  <g stroke="#1C1C1C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Stone Plinth Foundation (flush at y=302) -->
+    <rect x="34" y="278" width="292" height="24" rx="4" fill="#8D918D"/>
+    <!-- Main Plaster Wall + Blue-Grey Dado Wainscot (like Financial Streams!) -->
+    <rect x="46" y="132" width="268" height="146" fill="#F2EAD7"/>
+    <rect x="46" y="218" width="268" height="60" fill="#8FAAC0"/>
+    <!-- Tall Wooden Door with Nameplate (height 124px -> taller than player!) -->
+    <rect x="74" y="154" width="68" height="124" rx="4" fill="#A96E44"/>
+    <rect x="84" y="166" width="48" height="46" rx="3" fill="#8F5934" stroke-width="4"/>
+    <rect x="92" y="178" width="32" height="12" rx="2" fill="#82B38D" stroke-width="3"/>
+    <circle cx="130" cy="222" r="5" fill="#F2CA52" stroke-width="3"/>
+    <!-- Paned Glass Window + Wooden Flowerbox -->
+    <rect x="176" y="154" width="106" height="68" rx="5" fill="#DCEEF5"/>
+    <rect x="184" y="162" width="90" height="52" fill="#F7DC88" stroke-width="4"/>
+    <line x1="229" y1="154" x2="229" y2="222" stroke-width="5"/>
+    <line x1="176" y1="188" x2="282" y2="188" stroke-width="5"/>
+    <rect x="170" y="220" width="118" height="16" rx="4" fill="#9E6238"/>
+    <!--Cute Wooden Barrel / Trashbin Beside Window -->
+    <rect x="272" y="242" width="34" height="36" rx="4" fill="#7A6E65"/>
+    <rect x="268" y="236" width="42" height="10" rx="3" fill="#8E8177"/>
+    <!-- Terracotta Scalloped Roof -->
+    <polygon points="16,138 68,54 292,54 344,138" fill="#B85338"/>
+    <polygon points="28,138 74,64 286,64 332,138" fill="#CF6446" stroke="none"/>
+    <polygon points="16,138 68,54 292,54 344,138" fill="none"/>
+    <line x1="56" y1="88" x2="304" y2="88" stroke="#8F3B24" stroke-width="4"/>
+    <line x1="38" y1="114" x2="322" y2="114" stroke="#8F3B24" stroke-width="4"/>
+    <rect x="64" y="46" width="232" height="12" rx="4" fill="#963F28"/>
+  </g>
+</svg>

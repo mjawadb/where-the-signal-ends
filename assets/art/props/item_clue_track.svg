@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <circle cx="80" cy="80" r="56" fill="#FFE07D" fill-opacity="0.28"/>
+  <g stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Muddy Boot Print -->
+    <ellipse cx="64" cy="94" rx="18" ry="26" transform="rotate(-18 64 94)" fill="#7A5638"/>
+    <ellipse cx="72" cy="124" rx="14" ry="10" transform="rotate(-18 72 124)" fill="#7A5638"/>
+    <!-- Magnifying Glass -->
+    <line x1="108" y1="90" x2="134" y2="122" stroke="#4D3624" stroke-width="10"/>
+    <circle cx="94" cy="70" r="24" fill="#AEE4F5" fill-opacity="0.82"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 110" width="140" height="110">
+  <ellipse cx="70" cy="76" rx="56" ry="20" fill="#222e22" opacity="0.24"/>
+  <!-- Logs -->
+  <rect x="34" y="54" width="72" height="16" rx="7" fill="#7d5233" stroke="#26221f" stroke-width="4.5" transform="rotate(-18 70 62)"/>
+  <rect x="34" y="54" width="72" height="16" rx="7" fill="#94623d" stroke="#26221f" stroke-width="4.5" transform="rotate(18 70 62)"/>
+  <!-- Stone ring -->
+  <g fill="#8c918e" stroke="#26221f" stroke-width="4.5">
+    <ellipse cx="26" cy="72" rx="14" ry="10"/>
+    <ellipse cx="48" cy="84" rx="15" ry="10"/>
+    <ellipse cx="74" cy="87" rx="15" ry="10"/>
+    <ellipse cx="98" cy="83" rx="15" ry="10"/>
+    <ellipse cx="115" cy="71" rx="13" ry="9"/>
+  </g>
+</svg>

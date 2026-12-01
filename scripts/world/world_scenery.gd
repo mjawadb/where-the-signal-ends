@@ -1,0 +1,267 @@
+class_name WorldScenery
+extends Node
+## Membangun seluruh bangunan proporsional, sumur desa, pagar kayu, bangku taman,
+## kebun sayur, semak bunga, hutan pinus lebat, dan lampu jalan malam beserta bayangan 3D.
+
+const TEX_CABIN := preload("res://assets/art/props/prop_cabin.svg")
+const TEX_WARUNG := preload("res://assets/art/props/prop_warung.svg")
+const TEX_HOUSE := preload("res://assets/art/props/prop_village_house.svg")
+const TEX_POS_RONDA := preload("res://assets/art/props/prop_pos_ronda.svg")
+const TEX_OLD_SHACK := preload("res://assets/art/props/prop_old_shack.svg")
+const TEX_STREET_LAMP := preload("res://assets/art/props/prop_street_lamp.svg")
+const TEX_PICNIC_TABLE := preload("res://assets/art/props/prop_picnic_table.svg")
+const TEX_TREE_TROP := preload("res://assets/art/props/prop_tree_tropical.svg")
+const TEX_TREE_PINE := preload("res://assets/art/props/prop_tree_pine.svg")
+const TEX_PADDY := preload("res://assets/art/props/prop_rice_paddy.svg")
+const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
+const TEX_WELL := preload("res://assets/art/props/prop_village_well.svg")
+const TEX_BENCH := preload("res://assets/art/props/prop_wooden_bench.svg")
+const TEX_FENCE := preload("res://assets/art/props/prop_wooden_fence.svg")
+const TEX_BUSH := preload("res://assets/art/props/prop_bush_flower.svg")
+const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.svg")
+
+
+func build(lighting: DayNightLighting) -> void:
+	_build_buildings(lighting)
+	_build_village_furniture_and_fences(lighting)
+	_build_sawah_bundles(lighting)
+	_build_forest_and_trees(lighting)
+	_build_flower_bushes(lighting)
+	_build_street_lamps(lighting)
+
+
+func _build_buildings(lighting: DayNightLighting) -> void:
+	# Selatan - Rumah & Fasilitas Desa (pintu ~1.86m, lebih tinggi dari Raka 1.50m!)
+	_add_prop("BengkelPakBudi", TEX_HOUSE, Vector3(-20.0, 2.21, 39.2), 0.0150, lighting, Vector3(2.5, 1.0, 1.4), 0.8, Vector3(4.6, 2.8, 2.4))
+	_add_prop("RumahWargaBarat", TEX_HOUSE, Vector3(-12.0, 2.21, 29.8), 0.0150, lighting, Vector3(2.5, 1.0, 1.4), 0.8, Vector3(4.6, 2.8, 2.4))
+	_add_prop("PosRonda", TEX_POS_RONDA, Vector3(-5.2, 1.60, 30.8), 0.0140, lighting, Vector3(1.8, 1.0, 1.2), 0.7, Vector3(3.2, 2.4, 2.0))
+	_add_prop("WarungBuSari", TEX_WARUNG, Vector3(9.0, 1.68, 29.8), 0.0145, lighting, Vector3(2.1, 1.0, 1.3), 0.8, Vector3(3.9, 2.4, 2.2))
+	_add_prop("RumahNenekRatna", TEX_HOUSE, Vector3(18.0, 2.21, 29.8), 0.0150, lighting, Vector3(2.5, 1.0, 1.4), 0.8, Vector3(4.6, 2.8, 2.4))
+	_add_prop("WarungDiningTable", TEX_PICNIC_TABLE, Vector3(13.2, 0.62, 33.2), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
+	_add_prop("VillageWell", TEX_WELL, Vector3(0.0, 1.33, 36.2), 0.0110, lighting, Vector3(1.3, 1.0, 1.1), 0.6, Vector3(1.7, 2.0, 1.5))
+
+	# Bukit Kabin Terpencil (NW)
+	_add_prop("SecludedCabin", TEX_CABIN, Vector3(-26.0, 1.92, -11.0), 0.0165, lighting, Vector3(2.4, 1.0, 1.4), 0.8, Vector3(4.2, 2.6, 2.4))
+	_add_prop("CabinDiningTable", TEX_PICNIC_TABLE, Vector3(-22.5, 0.62, -5.5), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
+
+	# Utara - Gubuk Hutan Tersembunyi
+	_add_prop("HiddenForestShack", TEX_OLD_SHACK, Vector3(-38.0, 1.72, -47.2), 0.0150, lighting, Vector3(2.1, 1.0, 1.3), 0.8, Vector3(3.8, 2.4, 2.2))
+
+
+func _build_village_furniture_and_fences(lighting: DayNightLighting) -> void:
+	# Kebun sayur warga & kabin (seperti referensi Screenshot 7!)
+	var gardens: Array[Vector3] = [
+		Vector3(-16.5, 0.58, 30.8),
+		Vector3(22.5, 0.58, 30.8),
+		Vector3(-30.5, 0.58, -8.2),
+	]
+	for i in range(gardens.size()):
+		_add_prop("VeggiePatch_%d" % i, TEX_VEGGIE, gardens[i], 0.0095, lighting, Vector3(1.1, 1.0, 0.7), 0.3, Vector3(2.0, 0.8, 1.0))
+
+	# Bangku taman kayu di alun-alun, tepi sungai, kabin, & puncak pemandangan
+	var benches: Array[Vector3] = [
+		Vector3(-3.4, 0.49, 36.2),
+		Vector3(3.4, 0.49, 36.2),
+		Vector3(-11.0, 0.49, 40.6),
+		Vector3(15.5, 0.49, 40.6),
+		Vector3(-6.8, 0.49, 21.8),
+		Vector3(7.2, 0.49, 21.8),
+		Vector3(-21.2, 0.49, -11.0),
+		Vector3(2.0, 0.49, -46.5),
+	]
+	for i in range(benches.size()):
+		_add_prop("Bench_%d" % i, TEX_BENCH, benches[i], 0.0082, lighting, Vector3(0.95, 1.0, 0.65), 0.3, Vector3(1.5, 0.9, 0.8))
+
+	# Pagar kayu sepanjang tepi sungai selatan (mencegah & mempercantik batas sungai!) + kabin + puncak
+	var fences: Array[Vector3] = [
+		Vector3(-22.0, 0.52, 18.6), Vector3(-18.0, 0.52, 18.6), Vector3(-14.0, 0.52, 18.6),
+		Vector3(-10.0, 0.52, 18.6), Vector3(-5.6, 0.52, 18.6),
+		Vector3(5.6, 0.52, 18.6), Vector3(10.0, 0.52, 18.6), Vector3(14.0, 0.52, 18.6),
+		Vector3(18.0, 0.52, 18.6), Vector3(22.0, 0.52, 18.6),
+		Vector3(-18.0, 0.52, -13.2), Vector3(-15.6, 0.52, -13.2),
+		Vector3(-0.4, 0.52, -48.0), Vector3(2.0, 0.52, -48.0), Vector3(4.4, 0.52, -48.0),
+	]
+	for i in range(fences.size()):
+		_add_prop("WoodFence_%d" % i, TEX_FENCE, fences[i], 0.0095, lighting, Vector3(1.0, 1.0, 0.5), 0.25, Vector3.ZERO)
+
+
+func _build_sawah_bundles(lighting: DayNightLighting) -> void:
+	var sawah_coords: Array[Vector3] = [
+		Vector3(-42.0, 0.52, 28.0), Vector3(-34.0, 0.52, 28.0), Vector3(-29.0, 0.52, 34.0),
+		Vector3(-42.0, 0.52, 39.0), Vector3(-34.0, 0.52, 39.0),
+		Vector3(29.0, 0.52, 34.0), Vector3(34.0, 0.52, 28.0), Vector3(42.0, 0.52, 28.0),
+		Vector3(34.0, 0.52, 39.0), Vector3(42.0, 0.52, 39.0),
+	]
+	for i in range(sawah_coords.size()):
+		_add_prop("SawahBundle_%d" % i, TEX_PADDY, sawah_coords[i], 0.0076, lighting, Vector3(0.75, 1.0, 0.55), 0.3, Vector3.ZERO)
+
+
+func _build_forest_and_trees(lighting: DayNightLighting) -> void:
+	# Pohon Rindang Desa & Lembah (SEMUA dijaga jauh dari air sungai z=11.5..17.5 & jalan!)
+	var trop_trees: Array[Vector3] = [
+		Vector3(-32.0, 2.24, 46.8), Vector3(-24.5, 2.24, 46.8), Vector3(-6.8, 2.24, 46.8),
+		Vector3(7.2, 2.24, 46.8), Vector3(17.5, 2.24, 46.8), Vector3(28.0, 2.24, 46.8),
+		Vector3(-23.8, 2.24, 30.5), Vector3(-8.6, 2.24, 25.5), Vector3(4.8, 2.24, 25.5),
+		Vector3(23.2, 2.24, 25.5),
+		# Selatan sungai (aman di z >= 22.8, tidak menyentuh sungai!)
+		Vector3(-34.0, 2.24, 22.8), Vector3(-20.5, 2.24, 22.8), Vector3(-8.5, 2.24, 23.2),
+		Vector3(12.5, 2.24, 22.8), Vector3(26.5, 2.24, 22.8), Vector3(40.0, 2.24, 22.8),
+		# Utara sungai (aman di z <= 8.5!)
+		Vector3(-30.0, 2.24, 8.2), Vector3(-18.0, 2.24, 8.2), Vector3(-8.0, 2.24, 7.8),
+		Vector3(9.0, 2.24, 8.0), Vector3(20.0, 2.24, 8.2), Vector3(34.0, 2.24, 8.2),
+		# Sekeliling Bukit Kabin
+		Vector3(-36.5, 2.24, -3.5), Vector3(-35.0, 2.24, -15.5), Vector3(-14.0, 2.24, -2.0),
+		Vector3(-8.5, 2.24, -9.5),
+	]
+	for i in range(trop_trees.size()):
+		var scale_var := 0.94 + float(i % 4) * 0.05
+		_add_prop("TropTree_%d" % i, TEX_TREE_TROP, Vector3(trop_trees[i].x, 2.24 * scale_var, trop_trees[i].z), 0.0138 * scale_var, lighting, Vector3(1.55, 1.0, 1.15), 0.75, Vector3(0.95, 2.2, 0.85))
+
+	# Hutan Pinus Utara Sangat Lebat (~62 pohon merata mengelilingi jalur setapak, kabin, & danau)
+	var pine_trees: Array[Vector3] = [
+		Vector3(-49.0, 2.45, -6.0), Vector3(-43.0, 2.45, -11.0), Vector3(-48.0, 2.45, -18.0),
+		Vector3(-41.0, 2.45, -19.0), Vector3(-31.0, 2.45, -18.5), Vector3(-19.0, 2.45, -17.5),
+		Vector3(-49.0, 2.45, -25.0), Vector3(-43.0, 2.45, -28.0), Vector3(-36.5, 2.45, -24.5),
+		Vector3(-24.5, 2.45, -23.0), Vector3(-18.5, 2.45, -27.5), Vector3(-11.5, 2.45, -22.5),
+		Vector3(-5.0, 2.45, -21.0), Vector3(2.0, 2.45, -22.0), Vector3(12.5, 2.45, -19.0),
+		Vector3(-48.5, 2.45, -34.0), Vector3(-42.0, 2.45, -36.5), Vector3(-38.0, 2.45, -32.0),
+		Vector3(-28.0, 2.45, -31.0), Vector3(-22.0, 2.45, -35.0), Vector3(-15.0, 2.45, -34.0),
+		Vector3(-8.5, 2.45, -30.5), Vector3(-1.5, 2.45, -29.5), Vector3(4.5, 2.45, -31.0),
+		Vector3(-49.0, 2.45, -43.0), Vector3(-44.5, 2.45, -48.0), Vector3(-31.0, 2.45, -41.5),
+		Vector3(-25.5, 2.45, -43.5), Vector3(-18.0, 2.45, -44.0), Vector3(-11.0, 2.45, -42.5),
+		Vector3(-4.5, 2.45, -39.5), Vector3(2.5, 2.45, -39.0), Vector3(8.5, 2.45, -38.5),
+		Vector3(-47.0, 2.45, -54.5), Vector3(-41.0, 2.45, -55.0), Vector3(-34.5, 2.45, -54.5),
+		Vector3(-28.0, 2.45, -53.0), Vector3(-21.5, 2.45, -54.0), Vector3(-15.0, 2.45, -53.5),
+		Vector3(-8.5, 2.45, -54.5), Vector3(-2.0, 2.45, -54.0), Vector3(5.0, 2.45, -53.5),
+		Vector3(11.5, 2.45, -51.5), Vector3(18.5, 2.45, -50.5), Vector3(26.0, 2.45, -51.0),
+		Vector3(34.0, 2.45, -50.5), Vector3(41.5, 2.45, -48.5), Vector3(46.5, 2.45, -42.0),
+		Vector3(47.5, 2.45, -33.0), Vector3(46.5, 2.45, -23.0), Vector3(42.0, 2.45, -15.5),
+		Vector3(34.0, 2.45, -14.5), Vector3(24.0, 2.45, -14.0), Vector3(16.0, 2.45, -13.0),
+		Vector3(15.0, 2.45, -4.0), Vector3(26.0, 2.45, -3.0), Vector3(38.0, 2.45, -4.5),
+		Vector3(-44.0, 2.45, 2.0), Vector3(-32.0, 2.45, 2.5), Vector3(44.0, 2.45, 4.0),
+	]
+	for i in range(pine_trees.size()):
+		var scale_var := 0.90 + float(i % 5) * 0.06
+		_add_prop("PineTree_%d" % i, TEX_TREE_PINE, Vector3(pine_trees[i].x, 2.45 * scale_var, pine_trees[i].z), 0.0142 * scale_var, lighting, Vector3(1.50, 1.0, 1.10), 0.80, Vector3(0.90, 2.4, 0.85))
+
+
+func _build_flower_bushes(lighting: DayNightLighting) -> void:
+	# Puluhan rumpun semak & bunga liar (tanpa collider supaya bebas dilewati namun berbayang 3D!)
+	var bushes: Array[Vector3] = [
+		# Pulau taman Alun-Alun & halaman rumah
+		Vector3(-12.2, 0.37, 39.2), Vector3(-9.8, 0.37, 39.2),
+		Vector3(14.3, 0.37, 39.2), Vector3(16.7, 0.37, 39.2),
+		Vector3(-14.8, 0.37, 31.2), Vector3(-8.8, 0.37, 31.2),
+		Vector3(6.2, 0.37, 31.2), Vector3(15.0, 0.37, 31.2), Vector3(20.8, 0.37, 31.2),
+		Vector3(-22.8, 0.37, 40.8), Vector3(-17.2, 0.37, 40.8),
+		Vector3(-4.6, 0.37, 45.0), Vector3(4.6, 0.37, 45.0),
+		# Sepanjang jalan jembatan & sungai
+		Vector3(-4.2, 0.37, 27.0), Vector3(4.2, 0.37, 27.0),
+		Vector3(-4.2, 0.37, 21.0), Vector3(4.2, 0.37, 21.0),
+		Vector3(-12.0, 0.37, 19.6), Vector3(12.0, 0.37, 19.6),
+		# Jalur bukit kabin & halaman kabin
+		Vector3(-6.0, 0.37, 4.5), Vector3(-13.5, 0.37, -0.5),
+		Vector3(-29.0, 0.37, -11.5), Vector3(-22.5, 0.37, -12.0), Vector3(-17.5, 0.37, -5.5),
+		# Hutan utara, puncak & tepi danau
+		Vector3(-27.5, 0.37, -20.5), Vector3(-32.5, 0.37, -29.0), Vector3(-35.5, 0.37, -41.0),
+		Vector3(-20.0, 0.37, -30.0), Vector3(-11.0, 0.37, -35.0), Vector3(-3.0, 0.37, -45.0),
+		Vector3(5.5, 0.37, -45.2), Vector3(9.5, 0.37, -26.0), Vector3(13.2, 0.37, -29.5),
+		Vector3(13.5, 0.37, -35.0),
+	]
+	for i in range(bushes.size()):
+		_add_prop("FlowerBush_%d" % i, TEX_BUSH, bushes[i], 0.0068, lighting, Vector3(0.65, 1.0, 0.45), 0.2, Vector3.ZERO)
+
+
+func _build_street_lamps(lighting: DayNightLighting) -> void:
+	var lamp_positions: Array[Vector3] = [
+		Vector3(-11.5, 0.0, 47.4), # Dekat Parkiran Van & Bengkel
+		Vector3(-3.6, 0.0, 41.2),  # Alun-alun Barat
+		Vector3(11.2, 0.0, 35.0),  # Depan Warung Bu Sari
+		Vector3(3.6, 0.0, 19.0),   # Selatan Jembatan Sungai
+		Vector3(-3.6, 0.0, 10.2),  # Utara Jembatan Sungai
+		Vector3(-17.2, 0.0, -7.2), # Halaman Kabin Terpencil
+		Vector3(13.8, 0.0, -30.2), # Pangkal Dermaga Danau
+	]
+	for i in range(lamp_positions.size()):
+		var p: Vector3 = lamp_positions[i]
+		var holder := Node3D.new()
+		holder.name = "StreetLamp_%d" % i
+		holder.position = p
+		add_child(holder)
+
+		var sp := Sprite3D.new()
+		sp.texture = TEX_STREET_LAMP
+		sp.pixel_size = 0.0130
+		sp.position = Vector3(0.0, 1.54, 0.0)
+		sp.shaded = true
+		sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+		holder.add_child(sp)
+
+		var sh := Sprite3D.new()
+		sh.pixel_size = 0.0055
+		holder.add_child(sh)
+		lighting.register_shadow(sh, Vector3(0.0, 0.025, 0.0), Vector3(0.75, 1.0, 0.65), 0.45)
+
+		var light := OmniLight3D.new()
+		light.position = Vector3(0.25, 2.65, 0.35)
+		light.light_color = Color(1.0, 0.85, 0.54, 1.0)
+		light.light_energy = 2.2
+		light.omni_range = 11.5
+		light.omni_attenuation = 1.2
+		light.visible = false
+		holder.add_child(light)
+
+		var pool := Sprite3D.new()
+		pool.texture = TEX_LIGHT_POOL
+		pool.pixel_size = 0.028
+		pool.position = Vector3(0.25, 0.028, 0.15)
+		pool.axis = Vector3.AXIS_Y
+		pool.modulate = Color(1.0, 0.9, 0.62, 0.0)
+		pool.shaded = false
+		pool.render_priority = 3
+		pool.visible = false
+		holder.add_child(pool)
+
+		lighting.register_night_light(light, pool, 2.2)
+
+
+func _add_prop(
+	node_name: String,
+	tex: Texture2D,
+	world_pos: Vector3,
+	px_size: float,
+	lighting: DayNightLighting,
+	shadow_scale: Vector3,
+	shadow_weight: float,
+	collider_size: Vector3
+) -> void:
+	var root := Node3D.new()
+	root.name = node_name
+	root.position = Vector3(world_pos.x, 0.0, world_pos.z)
+	add_child(root)
+
+	var sp := Sprite3D.new()
+	sp.texture = tex
+	sp.pixel_size = px_size
+	sp.position = Vector3(0.0, world_pos.y, 0.0)
+	sp.shaded = true
+	sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	root.add_child(sp)
+
+	if shadow_scale != Vector3.ZERO:
+		var sh := Sprite3D.new()
+		sh.pixel_size = 0.0075
+		root.add_child(sh)
+		lighting.register_shadow(sh, Vector3(0.0, 0.025, 0.0), shadow_scale, shadow_weight)
+
+	if collider_size != Vector3.ZERO:
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = collider_size
+		cs.shape = box
+		cs.position = Vector3(0.0, collider_size.y * 0.5, 0.0)
+		sb.add_child(cs)
+		root.add_child(sb)

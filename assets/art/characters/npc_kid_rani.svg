@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="320" viewBox="0 0 200 320">
+  <g stroke="#1C1917" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cute Teal Shoes (flush at y=310) -->
+    <ellipse cx="76" cy="303" rx="17" ry="7" fill="#4BA89E"/>
+    <ellipse cx="124" cy="303" rx="17" ry="7" fill="#4BA89E"/>
+    <rect x="70" y="246" width="16" height="54" fill="#E8BA96"/>
+    <rect x="114" y="246" width="16" height="54" fill="#DFB08C"/>
+    <!-- Yellow Sundress with Pink Collar -->
+    <path d="M 66 136 L 134 136 L 152 252 L 48 252 Z" fill="#F5D04C"/>
+    <path d="M 66 136 Q 100 154 134 136 L 130 156 Q 100 168 70 156 Z" fill="#E86B78"/>
+    <!-- Arms -->
+    <path d="M 66 142 L 44 184 L 56 192 L 72 156 Z" fill="#E8BA96"/>
+    <path d="M 134 142 L 156 184 L 144 192 L 128 156 Z" fill="#E8BA96"/>
+    <!-- Twin Pigtails + Ribbons -->
+    <circle cx="40" cy="78" r="19" fill="#36251E"/>
+    <circle cx="160" cy="78" r="19" fill="#36251E"/>
+    <circle cx="54" cy="72" r="7" fill="#E86B78"/>
+    <circle cx="146" cy="72" r="7" fill="#E86B78"/>
+    <!-- Head & Bangs -->
+    <rect x="54" y="36" width="92" height="86" rx="40" fill="#E8BA96"/>
+    <path d="M 52 76 Q 54 26 100 28 Q 146 26 148 76 Q 128 58 100 64 Q 72 58 52 76 Z" fill="#36251E"/>
+    <!-- Big Cheerful Eyes & Blush -->
+    <ellipse cx="82" cy="84" rx="10" ry="11.5" fill="#FFFFFF" stroke-width="4"/>
+    <ellipse cx="118" cy="84" rx="10" ry="11.5" fill="#FFFFFF" stroke-width="4"/>
+    <circle cx="83" cy="85" r="5.5" fill="#231915" stroke="none"/>
+    <circle cx="117" cy="85" r="5.5" fill="#231915" stroke="none"/>
+    <circle cx="85" cy="81" r="2.2" fill="#FFFFFF" stroke="none"/>
+    <circle cx="119" cy="81" r="2.2" fill="#FFFFFF" stroke="none"/>
+    <circle cx="68" cy="96" r="6" fill="#F2949C" stroke="none"/>
+    <circle cx="132" cy="96" r="6" fill="#F2949C" stroke="none"/>
+    <path d="M 88 103 Q 100 113 112 103" fill="none" stroke-width="4"/>
+  </g>
+</svg>

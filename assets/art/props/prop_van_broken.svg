@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210">
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#222e22" stop-opacity="0.38"/>
+      <stop offset="68%" stop-color="#222e22" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#222e22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="165" cy="190" rx="135" ry="15" fill="url(#sh)"/>
+  <!-- Smoke puffs rising from popped hood -->
+  <g fill="#e6e9eb" stroke="#26221f" stroke-width="4" opacity="0.92">
+    <circle cx="52" cy="86" r="14"/>
+    <circle cx="42" cy="60" r="18"/>
+    <circle cx="58" cy="36" r="22"/>
+    <circle cx="34" cy="24" r="13"/>
+  </g>
+  <!-- Van Main Body (Cream top, Mint-Green bottom) -->
+  <path d="M54 114 L70 60 Q76 46 94 46 H262 Q284 46 286 72 L292 152 Q292 164 276 164 H56 Q44 164 46 146 Z" fill="#f4eedc" stroke="#26221f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48 118 H289 L292 152 Q292 164 276 164 H56 Q44 164 46 146 Z" fill="#7fc7a4" stroke="#26221f" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Roof Rack -->
+  <rect x="108" y="32" width="138" height="14" rx="4" fill="#c4945e" stroke="#26221f" stroke-width="4"/>
+  <!-- Windows -->
+  <polygon points="78,64 116,64 116,108 66,108" fill="#a8d5e5" stroke="#26221f" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="128" y="64" width="64" height="44" rx="5" fill="#a8d5e5" stroke="#26221f" stroke-width="4.5"/>
+  <rect x="204" y="64" width="66" height="44" rx="5" fill="#a8d5e5" stroke="#26221f" stroke-width="4.5"/>
+  <!-- Popped Open Front Hood -->
+  <path d="M52 118 L24 88 L36 82 L66 112 Z" fill="#f4eedc" stroke="#26221f" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Headlight & Bumper -->
+  <circle cx="50" cy="138" r="9" fill="#ffe680" stroke="#26221f" stroke-width="4"/>
+  <rect x="36" y="156" width="30" height="11" rx="4" fill="#c8cdd1" stroke="#26221f" stroke-width="4"/>
+  <!-- Wheels -->
+  <circle cx="96" cy="166" r="22" fill="#2b2b2b" stroke="#26221f" stroke-width="5"/>
+  <circle cx="96" cy="166" r="10" fill="#e6e1d3" stroke="#26221f" stroke-width="3.5"/>
+  <circle cx="238" cy="166" r="22" fill="#2b2b2b" stroke="#26221f" stroke-width="5"/>
+  <circle cx="238" cy="166" r="10" fill="#e6e1d3" stroke="#26221f" stroke-width="3.5"/>
+</svg>

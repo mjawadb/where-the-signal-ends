@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="340" height="230">
+  <defs>
+    <radialGradient id="bShadow" cx="48%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#222e22" stop-opacity="0.38"/>
+      <stop offset="68%" stop-color="#222e22" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#222e22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mattressGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd6c1"/>
+      <stop offset="72%" stop-color="#b5c2aa"/>
+      <stop offset="100%" stop-color="#96a68d"/>
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e5347"/>
+      <stop offset="100%" stop-color="#7d3e34"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft feathered floor shadow -->
+  <ellipse cx="164" cy="210" rx="158" ry="18" fill="url(#bShadow)"/>
+  <!-- Right Headboard -->
+  <rect x="294" y="22" width="28" height="184" rx="10" fill="url(#frameGrad)" stroke="#26221f" stroke-width="5.5"/>
+  <!-- Mattress Plaid Base (soft muted sage-grey like Financial Streams) -->
+  <rect x="24" y="88" width="276" height="82" rx="10" fill="url(#mattressGrad)" stroke="#26221f" stroke-width="5.5"/>
+  <g fill="#9dab95" opacity="0.55">
+    <rect x="28" y="108" width="268" height="14"/>
+    <rect x="28" y="138" width="268" height="14"/>
+    <rect x="116" y="92" width="16" height="74"/>
+    <rect x="158" y="92" width="16" height="74"/>
+    <rect x="200" y="92" width="16" height="74"/>
+  </g>
+  <!-- Folded Plaid Blanket on Left (soft shadow underneath) -->
+  <rect x="34" y="82" width="80" height="96" rx="12" fill="#2b3328" opacity="0.20"/>
+  <rect x="38" y="78" width="76" height="96" rx="10" fill="#bfa073" stroke="#26221f" stroke-width="5.5"/>
+  <g stroke="#8f7148" stroke-width="3.5" opacity="0.58">
+    <line x1="56" y1="82" x2="56" y2="170"/>
+    <line x1="76" y1="82" x2="76" y2="170"/>
+    <line x1="96" y1="82" x2="96" y2="170"/>
+    <line x1="42" y1="106" x2="110" y2="106"/>
+    <line x1="42" y1="138" x2="110" y2="138"/>
+  </g>
+  <!-- Cozy Soft Butter-Yellow Pillow on Right -->
+  <rect x="218" y="68" width="68" height="90" rx="14" fill="#2b3328" opacity="0.18"/>
+  <rect x="224" y="64" width="66" height="90" rx="14" fill="#ebd667" stroke="#26221f" stroke-width="5.5"/>
+  <path d="M234 138 q22 8 44 0" fill="none" stroke="#bda642" stroke-width="4" stroke-linecap="round"/>
+  <!-- Muted Brick Bed Base Frame -->
+  <rect x="20" y="164" width="286" height="36" rx="6" fill="url(#frameGrad)" stroke="#26221f" stroke-width="5.5"/>
+  <rect x="26" y="196" width="22" height="13" rx="3" fill="#6b332b" stroke="#26221f" stroke-width="4.5"/>
+  <rect x="284" y="196" width="22" height="13" rx="3" fill="#6b332b" stroke="#26221f" stroke-width="4.5"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="360" viewBox="0 0 200 360">
+  <g stroke="#1C1917" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Barefoot / Mud Sandals + Rolled Trousers (flush at y=350) -->
+    <ellipse cx="76" cy="343" rx="18" ry="7" fill="#594633"/>
+    <ellipse cx="124" cy="343" rx="18" ry="7" fill="#594633"/>
+    <rect x="68" y="304" width="18" height="38" fill="#D59E76"/>
+    <rect x="114" y="304" width="18" height="38" fill="#CA926B"/>
+    <path d="M 62 234 L 96 234 L 94 308 L 62 308 Z" fill="#46423E"/>
+    <path d="M 104 234 L 138 234 L 138 308 L 106 308 Z" fill="#3B3734"/>
+    <!-- Farmer Work Shirt + Neck Towel -->
+    <rect x="58" y="134" width="84" height="104" rx="16" fill="#5B80A0"/>
+    <path d="M 76 134 L 90 184 L 100 168 L 110 184 L 124 134 Z" fill="#F5F1E6"/>
+    <!-- Sleeves & Tan Arms -->
+    <path d="M 58 142 L 38 192 L 44 226 L 62 222 L 62 160 Z" fill="#5B80A0"/>
+    <path d="M 142 142 L 162 192 L 156 226 L 138 222 L 138 160 Z" fill="#4C6E8C"/>
+    <circle cx="49" cy="232" r="10.5" fill="#D59E76"/>
+    <circle cx="151" cy="232" r="10.5" fill="#D59E76"/>
+    <!-- Head & Ears -->
+    <rect x="88" y="114" width="24" height="22" fill="#C78F68"/>
+    <circle cx="52" cy="86" r="10.5" fill="#D59E76"/>
+    <circle cx="148" cy="86" r="10.5" fill="#C78F68"/>
+    <rect x="54" y="40" width="92" height="82" rx="38" fill="#D59E76"/>
+    <!-- Cheerful Eyes & Smile -->
+    <ellipse cx="82" cy="84" rx="9.5" ry="10.5" fill="#FFFFFF" stroke-width="4"/>
+    <ellipse cx="118" cy="84" rx="9.5" ry="10.5" fill="#FFFFFF" stroke-width="4"/>
+    <circle cx="83" cy="85" r="5" fill="#231915" stroke="none"/>
+    <circle cx="117" cy="85" r="5" fill="#231915" stroke="none"/>
+    <circle cx="85" cy="82" r="1.8" fill="#FFFFFF" stroke="none"/>
+    <circle cx="119" cy="82" r="1.8" fill="#FFFFFF" stroke="none"/>
+    <path d="M 86 104 Q 100 114 114 104" fill="none" stroke-width="4"/>
+    <!-- Woven Conical Caping Hat -->
+    <polygon points="22,60 100,10 178,60" fill="#DCB662"/>
+    <polygon points="100,10 178,60 118,60" fill="#C69E4B" stroke="none"/>
+    <polygon points="22,60 100,10 178,60" fill="none"/>
+    <line x1="60" y1="60" x2="100" y2="14" stroke="#9C7832" stroke-width="3.5"/>
+    <line x1="140" y1="60" x2="100" y2="14" stroke="#9C7832" stroke-width="3.5"/>
+  </g>
+</svg>

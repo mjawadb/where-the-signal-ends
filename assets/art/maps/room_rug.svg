@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" width="320" height="230">
+  <defs>
+    <radialGradient id="rugShadow" cx="50%" cy="52%" r="50%">
+      <stop offset="72%" stop-color="#2b3829" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2b3829" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Soft shadow around rug edge -->
+  <rect x="4" y="8" width="308" height="214" rx="18" fill="url(#rugShadow)"/>
+  <!-- Warm muted terracotta-ochre border -->
+  <rect x="14" y="12" width="292" height="202" rx="12" fill="#cf8a4c" stroke="#26221f" stroke-width="6"/>
+  <!-- Soft dusty teal-blue inner weave -->
+  <rect x="30" y="28" width="260" height="170" rx="7" fill="#6393ab" stroke="#26221f" stroke-width="4.5"/>
+  <!-- Muted cream-sage zigzag pattern -->
+  <g fill="none" stroke="#b9d6c5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+    <polyline points="48,60 78,42 108,60 138,42 168,60 198,42 228,60 270,42"/>
+    <polyline points="48,113 78,95 108,113 138,95 168,113 198,95 228,113 270,95"/>
+    <polyline points="48,166 78,148 108,166 138,148 168,166 198,148 228,166 270,148"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="360" viewBox="0 0 200 360">
+  <g stroke="#1C1917" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Wooden Walking Cane -->
+    <path d="M 164 350 L 164 222 Q 164 206 148 206" fill="none" stroke="#6E4624" stroke-width="8"/>
+    <!-- Sandals (flush at y=350) -->
+    <ellipse cx="78" cy="343" rx="18" ry="7" fill="#8F4B3E"/>
+    <ellipse cx="122" cy="343" rx="18" ry="7" fill="#8F4B3E"/>
+    <!-- Batik Kain Jarik Long Skirt -->
+    <path d="M 64 228 L 136 228 L 142 338 L 58 338 Z" fill="#6E4934"/>
+    <path d="M 70 256 L 130 256 M 66 288 L 134 288 M 62 318 L 138 318" stroke="#C99B52" stroke-width="3.5"/>
+    <!-- Warm Rose Kebaya Cardigan -->
+    <path d="M 56 148 Q 56 134 72 134 L 128 134 Q 144 134 144 148 L 140 238 Q 100 248 60 238 Z" fill="#CF6D74"/>
+    <polygon points="84,134 100,178 116,134" fill="#F5ECD8"/>
+    <!-- Sleeves & Hands -->
+    <path d="M 58 144 L 40 194 L 46 226 L 62 222 L 62 162 Z" fill="#CF6D74"/>
+    <path d="M 142 144 L 158 190 L 152 216 L 136 212 L 138 162 Z" fill="#BA5D64"/>
+    <circle cx="51" cy="230" r="10" fill="#E4B492"/>
+    <circle cx="148" cy="216" r="10" fill="#E4B492"/>
+    <!-- Silver Hair Bun -->
+    <circle cx="100" cy="26" r="20" fill="#C9CFD8"/>
+    <!-- Neck, Ears & Head -->
+    <rect x="88" y="118" width="24" height="18" fill="#D9A785"/>
+    <circle cx="54" cy="90" r="10" fill="#E4B492"/>
+    <circle cx="146" cy="90" r="10" fill="#D9A785"/>
+    <rect x="56" y="40" width="88" height="84" rx="38" fill="#E4B492"/>
+    <!-- Layered Silver Grandma Hair -->
+    <path d="M 52 82 Q 52 34 100 34 Q 148 34 148 82 Q 130 60 100 64 Q 70 60 52 82 Z" fill="#D5DBE3"/>
+    <!-- Round Glasses & Kind Eyes -->
+    <circle cx="82" cy="86" r="12" fill="#FFFFFF" stroke="#4A3F39" stroke-width="4.5"/>
+    <circle cx="118" cy="86" r="12" fill="#FFFFFF" stroke="#4A3F39" stroke-width="4.5"/>
+    <line x1="94" y1="86" x2="106" y2="86" stroke="#4A3F39" stroke-width="4.5"/>
+    <circle cx="83" cy="86" r="4.8" fill="#231B18" stroke="none"/>
+    <circle cx="117" cy="86" r="4.8" fill="#231B18" stroke="none"/>
+    <circle cx="85" cy="83" r="1.8" fill="#FFFFFF" stroke="none"/>
+    <circle cx="119" cy="83" r="1.8" fill="#FFFFFF" stroke="none"/>
+    <path d="M 88 106 Q 100 115 112 106" fill="none" stroke-width="4"/>
+  </g>
+</svg>

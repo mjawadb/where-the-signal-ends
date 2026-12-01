@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/boss_popup_attack.gd" id="1_pop"]
+[ext_resource type="Shader" path="res://shaders/glitch_popup.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glitch"]
+shader = ExtResource("2_shader")
+shader_parameter/glitch_strength = 0.0
+shader_parameter/shake_strength = 0.0
+shader_parameter/dizzy_strength = 0.0
+shader_parameter/tint_strength = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.98, 0.98, 0.96, 1)
+border_width_bottom = 3
+border_color = Color(0.08, 0.08, 0.08, 1)
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timerfill"]
+bg_color = Color(0.94, 0.25, 0.22, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="BossPopupAttack" type="CanvasLayer"]
+layer = 30
+script = ExtResource("1_pop")
+
+[node name="PopupRoot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="PopupRoot"]
+copy_mode = 2
+
+[node name="GlitchBackdrop" type="ColorRect" parent="PopupRoot"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_glitch")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TopAlertBar" type="PanelContainer" parent="PopupRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="HBox" type="HBoxContainer" parent="PopupRoot/TopAlertBar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StatusLabel" type="Label" parent="PopupRoot/TopAlertBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.14, 0.14, 1)
+theme_override_font_sizes/font_size = 15
+text = "SPAM BOS MENYERANG! KLIK [X] UNTUK TUTUP!"
+
+[node name="PanicTimerBar" type="ProgressBar" parent="PopupRoot/TopAlertBar/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_timerfill")
+max_value = 12.0
+value = 12.0
+show_percentage = false
+
+[node name="PopupContainer" type="Control" parent="PopupRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

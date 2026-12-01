@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="340" viewBox="0 0 280 340">
+  <g stroke="#1A1D1A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Flared Trunk & Roots (bottom flush at y=332) -->
+    <path d="M 118 190 L 114 295 Q 108 322 92 332 L 188 332 Q 172 322 166 295 L 162 190 Z" fill="#754C29"/>
+    <path d="M 142 194 L 146 296 Q 152 320 168 330 L 186 332 Q 172 322 166 295 L 162 190 Z" fill="#59381D" stroke="none"/>
+    <path d="M 118 190 L 114 295 Q 108 322 92 332 L 188 332 Q 172 322 166 295 L 162 190 Z" fill="none"/>
+    <!-- Bark details & Lower Branches -->
+    <path d="M 132 232 L 130 278 M 149 216 L 152 260" stroke="#422914" stroke-width="4"/>
+    <path d="M 122 206 L 88 174 M 158 206 L 194 176" stroke="#684222" stroke-width="12"/>
+    <!-- Deep Shadow Back Canopy -->
+    <circle cx="78" cy="166" r="52" fill="#2F6632"/>
+    <circle cx="202" cy="166" r="52" fill="#2F6632"/>
+    <circle cx="140" cy="178" r="58" fill="#29592C"/>
+    <!-- Mid Leafy Clusters -->
+    <circle cx="64" cy="132" r="46" fill="#468C42"/>
+    <circle cx="214" cy="134" r="46" fill="#468C42"/>
+    <circle cx="106" cy="96" r="54" fill="#4E9948"/>
+    <circle cx="176" cy="98" r="52" fill="#468C42"/>
+    <circle cx="140" cy="134" r="56" fill="#529E4B"/>
+    <!-- Sunlit Crown Highlights -->
+    <circle cx="138" cy="68" r="48" fill="#66B556"/>
+    <path d="M 104 62 Q 138 34 170 58 Q 154 82 118 78 Z" fill="#82CC6E" stroke="none"/>
+    <path d="M 60 116 Q 82 96 108 108 Q 92 128 66 126 Z" fill="#74C162" stroke="none"/>
+    <!-- Leaf Notch Accents -->
+    <path d="M 94 152 Q 112 164 130 152 M 156 146 Q 174 158 190 144 M 120 96 Q 138 108 156 96" fill="none" stroke="#28572A" stroke-width="4.5"/>
+  </g>
+</svg>

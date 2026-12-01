@@ -1,0 +1,339 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/day1_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_25d.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/interactable_prop.tscn" id="3_interact"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="5_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_popup_attack.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/ui/laptop_van_ui.tscn" id="7_lap"]
+[ext_resource type="Texture2D" path="res://assets/art/maps/room_floor_tiles.svg" id="8_floor"]
+[ext_resource type="Texture2D" path="res://assets/art/maps/room_back_wall.svg" id="9_wall"]
+[ext_resource type="Texture2D" path="res://assets/art/maps/room_rug.svg" id="10_rug"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_window_curtain.svg" id="11_window"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_desk_laptop.svg" id="12_desk"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_nightstand_lamp.svg" id="13_lamp"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_wardrobe.svg" id="14_wardrobe"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_bed_2d.svg" id="15_bed"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_plant_pot.svg" id="16_plant"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_backpack.svg" id="17_backpack"]
+[ext_resource type="Texture2D" path="res://assets/art/props/prop_foodbox.svg" id="18_food"]
+[ext_resource type="Texture2D" path="res://assets/art/maps/room_side_wall_left.svg" id="19_wall_l"]
+[ext_resource type="Texture2D" path="res://assets/art/maps/room_side_wall_right.svg" id="20_wall_r"]
+[ext_resource type="Texture2D" path="res://assets/art/props/fx_window_sunbeam.svg" id="21_beam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fatigue_overlay.tscn" id="22_fatigue"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.015, 0.015, 0.02, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(7.0, 0.2, 5.6)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_fb"]
+size = Vector3(7.2, 3.0, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_lr"]
+size = Vector3(0.4, 3.0, 5.8)
+
+[sub_resource type="BoxShape3D" id="Shape_desk_col"]
+size = Vector3(2.15, 1.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_nightstand_col"]
+size = Vector3(0.95, 1.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_wardrobe_col"]
+size = Vector3(1.65, 2.0, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_bed_col"]
+size = Vector3(2.55, 1.2, 1.3)
+
+[node name="Day1Room" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_room")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0.0, 6.24, 11.13)
+projection = 1
+size = 5.65
+near = 0.1
+far = 100.0
+
+[node name="RoomDiorama" type="Node3D" parent="."]
+
+[node name="FloorBody" type="StaticBody3D" parent="RoomDiorama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="RoomDiorama/FloorBody"]
+shape = SubResource("Shape_floor")
+
+[node name="Floor2DSprite" type="Sprite3D" parent="RoomDiorama"]
+pixel_size = 0.01063
+axis = 1
+shaded = false
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("8_floor")
+
+[node name="Rug2DSprite" type="Sprite3D" parent="RoomDiorama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.012, 0.95)
+pixel_size = 0.0086
+axis = 1
+shaded = false
+render_priority = -2
+texture_filter = 2
+texture = ExtResource("10_rug")
+
+[node name="BackWall2DSprite" type="Sprite3D" parent="RoomDiorama"]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 0, 1.95, -2.71)
+pixel_size = 0.00851
+shaded = false
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("9_wall")
+
+[node name="LeftWall2DSprite" type="Sprite3D" parent="RoomDiorama"]
+transform = Transform3D(0, 0, 1, 0, 1.72, 0, -1, 0, 0, -3.40, 2.89, 0)
+pixel_size = 0.0080
+shaded = false
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("19_wall_l")
+
+[node name="RightWall2DSprite" type="Sprite3D" parent="RoomDiorama"]
+transform = Transform3D(0, 0, -1, 0, 1.72, 0, 1, 0, 0, 3.40, 2.89, 0)
+pixel_size = 0.0080
+shaded = false
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("20_wall_r")
+
+[node name="WallColliders" type="Node3D" parent="RoomDiorama"]
+
+[node name="BackCol" type="StaticBody3D" parent="RoomDiorama/WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.76)
+
+[node name="Shape" type="CollisionShape3D" parent="RoomDiorama/WallColliders/BackCol"]
+shape = SubResource("Shape_wall_fb")
+
+[node name="FrontCol" type="StaticBody3D" parent="RoomDiorama/WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.72)
+
+[node name="Shape" type="CollisionShape3D" parent="RoomDiorama/WallColliders/FrontCol"]
+shape = SubResource("Shape_wall_fb")
+
+[node name="LeftCol" type="StaticBody3D" parent="RoomDiorama/WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.38, 1.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RoomDiorama/WallColliders/LeftCol"]
+shape = SubResource("Shape_wall_lr")
+
+[node name="RightCol" type="StaticBody3D" parent="RoomDiorama/WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 1.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RoomDiorama/WallColliders/RightCol"]
+shape = SubResource("Shape_wall_lr")
+
+[node name="Furniture2D" type="Node3D" parent="."]
+
+[node name="WindowSprite" type="Sprite3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 2.15, -2.65)
+pixel_size = 0.0088
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("11_window")
+
+[node name="WindowSunbeam" type="Sprite3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, -1.35, 1.55, -2.15)
+pixel_size = 0.0105
+shaded = false
+render_priority = 5
+texture_filter = 2
+texture = ExtResource("21_beam")
+
+[node name="DeskBody" type="StaticBody3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, -1.82)
+
+[node name="Collision" type="CollisionShape3D" parent="Furniture2D/DeskBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Shape_desk_col")
+
+[node name="DeskSprite" type="Sprite3D" parent="Furniture2D/DeskBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0)
+pixel_size = 0.0084
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("12_desk")
+
+[node name="NightstandBody" type="StaticBody3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0, -1.96)
+
+[node name="Collision" type="CollisionShape3D" parent="Furniture2D/NightstandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_nightstand_col")
+
+[node name="LampSprite" type="Sprite3D" parent="Furniture2D/NightstandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+pixel_size = 0.0080
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("13_lamp")
+
+[node name="WardrobeBody" type="StaticBody3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0, -1.94)
+
+[node name="Collision" type="CollisionShape3D" parent="Furniture2D/WardrobeBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_wardrobe_col")
+
+[node name="WardrobeSprite" type="Sprite3D" parent="Furniture2D/WardrobeBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+pixel_size = 0.0088
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("14_wardrobe")
+
+[node name="BedBody" type="StaticBody3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.88, 0, 1.45)
+
+[node name="Collision" type="CollisionShape3D" parent="Furniture2D/BedBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_bed_col")
+
+[node name="BedSprite" type="Sprite3D" parent="Furniture2D/BedBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
+pixel_size = 0.0088
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("15_bed")
+
+[node name="PlantLeft" type="Sprite3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.52, 2.15)
+pixel_size = 0.0078
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("16_plant")
+
+[node name="PlantMid" type="Sprite3D" parent="Furniture2D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.52, 2.15)
+pixel_size = 0.0078
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("16_plant")
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="LaptopInteract" parent="Interactables" instance=ExtResource("3_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, -1.25)
+prop_id = "laptop"
+prompt_text = "[E] Buka Laptop (Sewa Van)"
+
+[node name="WindowInteract" parent="Interactables" instance=ExtResource("3_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0, -1.95)
+prop_id = "window"
+prompt_text = "[E] Lihat Jendela Kota"
+
+[node name="BedInteract" parent="Interactables" instance=ExtResource("3_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, 1.25)
+prop_id = "bed"
+prompt_text = "[E] Tidur (Lanjut Hari 2)"
+
+[node name="BackpackInteract" parent="Interactables" instance=ExtResource("3_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, 0.25)
+prop_id = "backpack"
+prompt_text = "[E] Ambil Ransel"
+one_shot_collect = true
+
+[node name="BackpackSprite" type="Sprite3D" parent="Interactables/BackpackInteract"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+pixel_size = 0.0078
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("17_backpack")
+
+[node name="FoodInteract" parent="Interactables" instance=ExtResource("3_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.78, 0, 1.55)
+prop_id = "food"
+prompt_text = "[E] Ambil Kotak Bekal"
+one_shot_collect = true
+
+[node name="FoodSprite" type="Sprite3D" parent="Interactables/FoodInteract"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+pixel_size = 0.0076
+shaded = false
+alpha_cut = 2
+texture_filter = 2
+texture = ExtResource("18_food")
+
+[node name="Player25D" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, 0.65)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="FatigueOverlay" parent="." instance=ExtResource("22_fatigue")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("5_dlg")]
+
+[node name="BossPopupAttack" parent="." instance=ExtResource("6_boss")]
+
+[node name="LaptopVanUI" parent="." instance=ExtResource("7_lap")]
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+layer = 40
+visible = false
+
+[node name="TransitionRect" type="ColorRect" parent="TransitionLayer"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.08, 1)
+
+[node name="Center" type="CenterContainer" parent="TransitionLayer/TransitionRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TransitionBox" type="VBoxContainer" parent="TransitionLayer/TransitionRect/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TransitionTitle" type="Label" parent="TransitionLayer/TransitionRect/Center/TransitionBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 36
+text = "HARI 1 SELESAI"
+horizontal_alignment = 1
+
+[node name="TransitionSub" type="Label" parent="TransitionLayer/TransitionRect/Center/TransitionBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "Besok pagi berangkat naik Mobil Van!"
+horizontal_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="TransitionLayer/TransitionRect/Center/TransitionBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Berangkat ke Hari 2 (Naik Mobil Van!) ->"

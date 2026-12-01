@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" width="320" height="300">
+  <defs>
+    <linearGradient id="beam" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#fffce0" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#fff9cc" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#fff9cc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="75,0 225,0 305,295 20,295" fill="url(#beam)"/>
+</svg>

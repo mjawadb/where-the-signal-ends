@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <g stroke="#18201C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sturdy Pine Trunk (bottom flush at y=352) -->
+    <path d="M 104 268 L 100 332 Q 96 346 88 352 L 152 352 Q 144 346 140 332 L 136 268 Z" fill="#6B4426"/>
+    <rect x="122" y="272" width="14" height="76" fill="#4E301A" stroke="none"/>
+    <path d="M 104 268 L 100 332 Q 96 346 88 352 L 152 352 Q 144 346 140 332 L 136 268 Z" fill="none"/>
+    <!-- Tier 4 (Bottom Wide Jagged Pine Skirt) -->
+    <polygon points="120,174 22,288 64,280 50,296 98,286 120,300 142,286 190,296 176,280 218,288" fill="#2D5E4A"/>
+    <polygon points="120,174 120,300 142,286 190,296 176,280 218,288" fill="#234B3B" stroke="none"/>
+    <polygon points="120,174 22,288 64,280 50,296 98,286 120,300 142,286 190,296 176,280 218,288" fill="none"/>
+    <!-- Tier 3 -->
+    <polygon points="120,118 36,228 74,220 64,234 120,224 176,234 166,220 204,228" fill="#38735B"/>
+    <polygon points="120,118 120,224 176,234 166,220 204,228" fill="#2C5C48" stroke="none"/>
+    <polygon points="120,118 36,228 74,220 64,234 120,224 176,234 166,220 204,228" fill="none"/>
+    <!-- Tier 2 -->
+    <polygon points="120,66 54,166 86,158 78,170 120,162 162,170 154,158 186,166" fill="#45896D"/>
+    <polygon points="120,66 120,162 162,170 154,158 186,166" fill="#366E57" stroke="none"/>
+    <polygon points="120,66 54,166 86,158 78,170 120,162 162,170 154,158 186,166" fill="none"/>
+    <!-- Tier 1 (Top Crown) -->
+    <polygon points="120,16 74,104 100,98 120,108 140,98 166,104" fill="#56A182"/>
+    <polygon points="120,16 120,108 140,98 166,104" fill="#428267" stroke="none"/>
+    <polygon points="120,16 74,104 100,98 120,108 140,98 166,104" fill="none"/>
+  </g>
+</svg>

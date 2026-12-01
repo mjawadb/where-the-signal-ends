@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
+  <defs>
+    <radialGradient id="dShadow" cx="48%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#222e21" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#222e21" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#222e21" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="woodTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfb284"/>
+      <stop offset="100%" stop-color="#b89868"/>
+    </linearGradient>
+    <linearGradient id="chairRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a13d42"/>
+      <stop offset="100%" stop-color="#78282c"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft feathered floor shadow -->
+  <ellipse cx="144" cy="220" rx="136" ry="18" fill="url(#dShadow)"/>
+  <!-- Under-desk dark recess shadow -->
+  <rect x="96" y="128" width="160" height="72" fill="#2c241d" opacity="0.22"/>
+  <!-- Desk back legs -->
+  <rect x="26" y="128" width="18" height="88" fill="#8f6f47" stroke="#26221f" stroke-width="5"/>
+  <rect x="256" y="128" width="18" height="88" fill="#8f6f47" stroke="#26221f" stroke-width="5"/>
+  <!-- Desk drawer unit left -->
+  <rect x="24" y="128" width="76" height="86" rx="4" fill="#baa075" stroke="#26221f" stroke-width="5"/>
+  <rect x="26" y="128" width="72" height="12" fill="#9c8259"/>
+  <line x1="24" y1="170" x2="100" y2="170" stroke="#26221f" stroke-width="4.5"/>
+  <rect x="52" y="146" width="20" height="7" rx="3" fill="#6e5233" stroke="#26221f" stroke-width="3"/>
+  <rect x="52" y="188" width="20" height="7" rx="3" fill="#6e5233" stroke="#26221f" stroke-width="3"/>
+  <!-- Desk Top -->
+  <rect x="16" y="106" width="268" height="25" rx="5" fill="url(#woodTop)" stroke="#26221f" stroke-width="5"/>
+  <!-- Laptop on Desk -->
+  <rect x="108" y="42" width="84" height="58" rx="6" fill="#6d7678" stroke="#26221f" stroke-width="5"/>
+  <rect x="116" y="50" width="68" height="42" rx="3" fill="#b7dec0" stroke="#26221f" stroke-width="3.5"/>
+  <polygon points="118,90 142,66 164,90" fill="#6ea375"/>
+  <circle cx="170" cy="61" r="5.5" fill="#f0d56e"/>
+  <rect x="98" y="98" width="104" height="11" rx="4" fill="#879091" stroke="#26221f" stroke-width="4.5"/>
+  <!-- Coffee Mug -->
+  <rect x="220" y="79" width="25" height="27" rx="5" fill="#59839e" stroke="#26221f" stroke-width="4.5"/>
+  <path d="M245 85 h7 a6 6 0 0 1 0 13 h-7" fill="none" stroke="#26221f" stroke-width="4.5"/>
+  <!-- Swivel Chair with soft shading -->
+  <ellipse cx="148" cy="224" rx="46" ry="9" fill="url(#dShadow)"/>
+  <line x1="150" y1="176" x2="150" y2="212" stroke="#26221f" stroke-width="8"/>
+  <line x1="118" y1="216" x2="182" y2="216" stroke="#26221f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="120" cy="222" r="6.5" fill="#2e2c2b" stroke="#26221f" stroke-width="3.5"/>
+  <circle cx="150" cy="224" r="6.5" fill="#2e2c2b" stroke="#26221f" stroke-width="3.5"/>
+  <circle cx="180" cy="222" r="6.5" fill="#2e2c2b" stroke="#26221f" stroke-width="3.5"/>
+  <rect x="116" y="156" width="68" height="23" rx="8" fill="#732529" stroke="#26221f" stroke-width="5"/>
+  <rect x="122" y="100" width="56" height="62" rx="14" fill="url(#chairRed)" stroke="#26221f" stroke-width="5"/>
+</svg>

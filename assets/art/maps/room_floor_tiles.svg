@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" width="640" height="512">
+  <defs>
+    <!-- Base warm ivory-sage floor gradient (left slightly warmer/brighter, right softly shaded) -->
+    <linearGradient id="floorBase" x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#edefd6"/>
+      <stop offset="62%" stop-color="#e5e8cc"/>
+      <stop offset="100%" stop-color="#d2d7b8"/>
+    </linearGradient>
+    <!-- Soft ambient shadow from back wall -->
+    <linearGradient id="backAO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33402f" stop-opacity="0.34"/>
+      <stop offset="14%" stop-color="#33402f" stop-opacity="0.10"/>
+      <stop offset="28%" stop-color="#33402f" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Soft ambient shadow from right wall (darker side like Financial Streams) -->
+    <linearGradient id="rightAO" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#26332c" stop-opacity="0.32"/>
+      <stop offset="18%" stop-color="#26332c" stop-opacity="0.10"/>
+      <stop offset="36%" stop-color="#26332c" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Gentle ambient shadow from left wall -->
+    <linearGradient id="leftAO" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#354231" stop-opacity="0.20"/>
+      <stop offset="10%" stop-color="#354231" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Soft warm window daylight patch on floor -->
+    <radialGradient id="sunPatch" cx="32%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#faf5cd" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#faf5cd" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Reusable soft floor shadow gradient for furniture -->
+    <radialGradient id="softShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2b3829" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#2b3829" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#2b3829" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Base Floor -->
+  <rect width="640" height="512" fill="url(#floorBase)"/>
+
+  <!-- 2. Crisp-yet-soft tile grid lines (clearly visible like Financial Streams!) -->
+  <g stroke="#cbd0b4" stroke-width="3" fill="none">
+    <line x1="0" y1="64" x2="640" y2="64"/>
+    <line x1="0" y1="128" x2="640" y2="128"/>
+    <line x1="0" y1="192" x2="640" y2="192"/>
+    <line x1="0" y1="256" x2="640" y2="256"/>
+    <line x1="0" y1="320" x2="640" y2="320"/>
+    <line x1="0" y1="384" x2="640" y2="384"/>
+    <line x1="0" y1="448" x2="640" y2="448"/>
+
+    <line x1="64" y1="0" x2="64" y2="512"/>
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="192" y1="0" x2="192" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="320" y1="0" x2="320" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+    <line x1="448" y1="0" x2="448" y2="512"/>
+    <line x1="512" y1="0" x2="512" y2="512"/>
+    <line x1="576" y1="0" x2="576" y2="512"/>
+  </g>
+
+  <!-- 3. Warm window sunlight trapezium across left-center tiles -->
+  <polygon points="115,18 305,18 360,310 75,310" fill="url(#sunPatch)"/>
+
+  <!-- 4. Soft grounded cast shadows under static room furniture (angled subtly left-back) -->
+  <!-- Desk & chair shadow -->
+  <ellipse cx="182" cy="108" rx="118" ry="38" fill="url(#softShadow)"/>
+  <ellipse cx="185" cy="148" rx="52" ry="24" fill="url(#softShadow)"/>
+  <!-- Nightstand shadow -->
+  <ellipse cx="362" cy="96" rx="52" ry="26" fill="url(#softShadow)"/>
+  <!-- Wardrobe shadow -->
+  <ellipse cx="508" cy="102" rx="86" ry="34" fill="url(#softShadow)"/>
+  <!-- Bed shadow -->
+  <ellipse cx="478" cy="392" rx="138" ry="52" fill="url(#softShadow)"/>
+
+  <!-- 5. Room Wall Ambient Occlusion -->
+  <rect width="640" height="512" fill="url(#backAO)"/>
+  <rect width="640" height="512" fill="url(#rightAO)"/>
+  <rect width="640" height="512" fill="url(#leftAO)"/>
+
+  <!-- Clean charcoal floor border -->
+  <rect x="2" y="2" width="636" height="508" fill="none" stroke="#26221f" stroke-width="5"/>
+</svg>

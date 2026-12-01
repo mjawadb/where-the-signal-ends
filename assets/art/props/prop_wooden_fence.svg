@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120" viewBox="0 0 220 120">
+  <g stroke="#1C1C1C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Horizontal Rails -->
+    <rect x="8" y="42" width="204" height="14" rx="4" fill="#A87244"/>
+    <rect x="8" y="74" width="204" height="14" rx="4" fill="#966338"/>
+    <!-- Vertical Fence Posts (flush at y=114) -->
+    <polygon points="24,26 32,18 40,26 40,114 24,114" fill="#8B5A32"/>
+    <polygon points="102,26 110,18 118,26 118,114 102,114" fill="#8B5A32"/>
+    <polygon points="180,26 188,18 196,26 196,114 180,114" fill="#8B5A32"/>
+  </g>
+</svg>

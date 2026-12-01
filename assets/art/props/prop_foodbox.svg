@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 135" width="160" height="135">
+  <defs>
+    <radialGradient id="fbShadow" cx="48%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#222e22" stop-opacity="0.38"/>
+      <stop offset="64%" stop-color="#222e22" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#222e22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Soft feathered floor shadow -->
+  <ellipse cx="78" cy="118" rx="64" ry="13" fill="url(#fbShadow)"/>
+  <!-- Thermos bottle behind -->
+  <rect x="97" y="22" width="32" height="84" rx="8" fill="#bf564b" stroke="#26221f" stroke-width="5"/>
+  <rect x="101" y="14" width="24" height="15" rx="4" fill="#cfd4ca" stroke="#26221f" stroke-width="4.5"/>
+  <!-- Lunchbox handle -->
+  <path d="M45 46 v-13 a8 8 0 0 1 8 -8 h24 a8 8 0 0 1 8 8 v13" fill="none" stroke="#26221f" stroke-width="5"/>
+  <!-- Muted mint-sage & warm tan lunchbox -->
+  <rect x="23" y="44" width="84" height="68" rx="12" fill="#8ec4a0" stroke="#26221f" stroke-width="5"/>
+  <rect x="23" y="74" width="84" height="38" rx="10" fill="#dbb67f" stroke="#26221f" stroke-width="5"/>
+  <!-- Clasp -->
+  <rect x="57" y="66" width="16" height="17" rx="4" fill="#ebd265" stroke="#26221f" stroke-width="3.5"/>
+</svg>
