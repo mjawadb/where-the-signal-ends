@@ -1,6 +1,5 @@
 extends Node3D
 ## Scene Kamar Hari 1 (Prolog) — Where the Signal Ends
-## Kamera Orthogonal statis di tengah kamar (kotak rapi tegak lurus) + shadow lembut natural.
 
 @onready var laptop_ui: CanvasLayer = $LaptopVanUI
 
@@ -20,12 +19,12 @@ extends Node3D
 
 func _ready() -> void:
 	GameManager.reset_day1()
-	AudioManager.play_bgm_room()
 	var atmo := WorldAtmosphere.new()
 	atmo.name = "RoomAtmosphere"
 	add_child(atmo)
 	atmo.setup(null, self)
 	atmo.set_fixed_preset("ROOM_DAY1")
+
 	transition_layer.visible = false
 	transition_rect.modulate.a = 0.0
 	transition_box.visible = false
@@ -44,12 +43,54 @@ func _ready() -> void:
 		add_child(dev_menu)
 		dev_menu.setup(self)
 
-	await get_tree().create_timer(0.35).timeout
+	AudioManager.set_world_stress_bgm(85)
+	await _play_intro_comic()
+
+	AudioManager.play_bgm_room()
+	var room_fade := create_tween()
+	room_fade.tween_property(transition_rect, "modulate:a", 0.0, 0.85)
+	await room_fade.finished
+	transition_layer.visible = false
+
 	GameManager.show_dialogue("Raka", [
 		"Huh... akhirnya cuti 7 hari disetujui juga. Kepala rasanya mau meledak lihat spreadsheet terus.",
 		"Malam ini aku harus cari tempat alam & sewa mobil van di laptop, terus ambil ransel sama kotak bekal sebelum tidur!",
 		"(Gunakan tombol WASD untuk jalan, dan tekan E di dekat barang untuk berinteraksi.)"
 	])
+
+
+func _play_intro_comic() -> void:
+	var panels: Array[Dictionary] = [
+		{
+			"tag": "PANEL 1 • MALAM DI KERETA KOMUTER",
+			"text": "Pukul 21.40 malam. Setelah seharian menatap layar hingga mata perih, Raka berdiri berdesak-desakan di dalam gerbong transportasi umum yang pengap. Bahu saling bersinggungan, semua orang sama-sama kelelahan ingin segera pulang.",
+			"texture": "res://assets/art/cutscenes/day_1_panel_1.jpg"
+		},
+		{
+			"tag": "PANEL 2 • NOTIFIKASI YANG TAK PERNAH BERHENTI",
+			"text": "TING! TING! TING! Ponsel di saku Raka bergetar keras tanpa jeda. Pesan dari Pak Hendra terus masuk menanyakan revisi dadakan. Layar ponsel yang terang dan suara notifikasi berulang membuat penumpang di sebelah mulai melirik tidak nyaman.",
+			"texture": "res://assets/art/cutscenes/day_1_panel_2.jpg"
+		},
+		{
+			"tag": "PANEL 3 • KESABARAN YANG SUDAH SIRNA",
+			"text": "Keringat dingin menetes di pelipis Raka. Di tengah himpitan kerumunan dan tatapan canggung orang-orang di sekitar, dada terasa sesak—bahkan perjalanan pulang pun tidak lagi menjadi miliknya sendiri.",
+			"texture": "res://assets/art/cutscenes/day_1_panel_3.jpg"
+		},
+		{
+			"tag": "PANEL 4 • KU INGIN KEMBALI KE MASA-MASA YANG TENANG",
+			"text": "Dengan tangan sedikit gemetar, Raka membuka layar ponsel dan mengetik pesan pengajuan cuti 7 hari penuh kepada bosnya. Begitu tombol kirim ditekan dan balasan persetujuan muncul, Raka menghela napas panjang...",
+			"texture": "res://assets/art/cutscenes/day_1_panel_4.jpg"
+		}
+	]
+
+	var cutscene := ComicCutscene.new()
+	add_child(cutscene)
+	await cutscene.play_sequence(panels, true)
+
+	transition_layer.visible = true
+	transition_box.visible = false
+	transition_rect.modulate.a = 1.0
+	cutscene.queue_free()
 
 
 func _on_prop_interacted(prop_id: String, _prop_node: Node) -> void:

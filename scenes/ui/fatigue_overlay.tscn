@@ -1,21 +1,27 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://brg3mk2fqa2bf"]
 
-[ext_resource type="Script" path="res://scripts/ui/fatigue_overlay.gd" id="1_fat"]
-[ext_resource type="Shader" path="res://shaders/fatigue_screen.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://w13xy8pmdq7c" path="res://scripts/ui/fatigue_overlay.gd" id="1_fat"]
+[ext_resource type="Shader" uid="uid://1v114mpafrrn" path="res://shaders/fatigue_screen.gdshader" id="2_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fatigue"]
 shader = ExtResource("2_shader")
 shader_parameter/intensity = 1.0
 shader_parameter/eyelid = 0.0
+shader_parameter/tired_tint = Color(0.93, 0.84, 0.7, 1)
+shader_parameter/desaturation = 0.42
+shader_parameter/fade_amount = 0.55
+shader_parameter/vignette_strength = 0.6
+shader_parameter/grain_amount = 0.06
+shader_parameter/scanline_amount = 0.07
 
-[node name="FatigueOverlay" type="CanvasLayer"]
+[node name="FatigueOverlay" type="CanvasLayer" unique_id=903513495]
 layer = 15
 script = ExtResource("1_fat")
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="."]
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=583519420]
 copy_mode = 2
 
-[node name="FatigueRect" type="ColorRect" parent="."]
+[node name="FatigueRect" type="ColorRect" parent="." unique_id=691987230]
 material = SubResource("ShaderMaterial_fatigue")
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,4 +29,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 1)

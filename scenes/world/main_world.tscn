@@ -1,20 +1,20 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene format=3 uid="uid://hnhf71lunhqu"]
 
-[ext_resource type="Script" path="res://scripts/world/main_world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://bj4arswxy36q6" path="res://scripts/world/main_world.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/player/player_25d.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/art/maps/world_ground_large.svg" id="3_map"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/mc_raka_village.png" id="4_raka_vill"]
+[ext_resource type="Texture2D" uid="uid://ce66rrhqdm1i1" path="res://assets/art/maps/world_ground_large.svg" id="3_map"]
+[ext_resource type="Texture2D" uid="uid://bu4qujljqtf3d" path="res://assets/art/characters/mc_raka_village.png" id="4_raka_vill"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="6_dlg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/boss_popup_attack.tscn" id="7_boss"]
 [ext_resource type="PackedScene" path="res://scenes/ui/timing_minigame.tscn" id="8_mini"]
-[ext_resource type="Script" path="res://scripts/world/day_night_lighting.gd" id="9_lighting"]
-[ext_resource type="Script" path="res://scripts/world/wildlife_manager.gd" id="10_wildlife"]
-[ext_resource type="Script" path="res://scripts/world/world_scenery.gd" id="11_scenery"]
+[ext_resource type="Script" uid="uid://c575k4q6qadl8" path="res://scripts/world/day_night_lighting.gd" id="9_lighting"]
+[ext_resource type="Script" uid="uid://cbvre6y5lpyur" path="res://scripts/world/wildlife_manager.gd" id="10_wildlife"]
+[ext_resource type="Script" uid="uid://c2uq5l3se26ph" path="res://scripts/world/world_scenery.gd" id="11_scenery"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
-background_color = Color(0.58, 0.80, 0.95, 1)
+background_color = Color(0.58, 0.8, 0.95, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.92, 0.95, 0.92, 1)
 ambient_light_energy = 0.66
@@ -35,15 +35,15 @@ size = Vector3(51.1, 4, 7.4)
 size = Vector3(28.9, 4, 11.8)
 
 [sub_resource type="BoxShape3D" id="Shape_lake_far"]
-size = Vector3(20.2, 4, 3.0)
+size = Vector3(20.2, 4, 3)
 
-[node name="MainWorld" type="Node3D"]
+[node name="MainWorld" type="Node3D" unique_id=1032184292]
 script = ExtResource("1_world")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1081421402]
 environment = SubResource("Environment_world")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1933183695]
 transform = Transform3D(0.829038, -0.358368, 0.429233, 0, 0.766044, 0.642788, -0.559193, -0.532895, 0.63508, 0, 18, 0)
 light_color = Color(1, 0.94, 0.8, 1)
 light_energy = 0.36
@@ -53,22 +53,21 @@ shadow_blur = 1.25
 directional_shadow_mode = 0
 directional_shadow_max_distance = 40.0
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1670429241]
 transform = Transform3D(1, 0, 0, 0, 0.920505, 0.390731, 0, -0.390731, 0.920505, -10, 5.4, 62.7)
-projection = 0
 fov = 34.0
 near = 0.1
 far = 260.0
 
-[node name="Ground" type="Node3D" parent="."]
+[node name="Ground" type="Node3D" parent="." unique_id=564681847]
 
-[node name="FloorBody" type="StaticBody3D" parent="Ground"]
+[node name="FloorBody" type="StaticBody3D" parent="Ground" unique_id=1289051615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/FloorBody"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/FloorBody" unique_id=2106926816]
 shape = SubResource("Shape_floor")
 
-[node name="MapGroundSprite" type="Sprite3D" parent="Ground"]
+[node name="MapGroundSprite" type="Sprite3D" parent="Ground" unique_id=1332458955]
 pixel_size = 0.05
 axis = 1
 shaded = true
@@ -76,69 +75,70 @@ alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("3_map")
 
-[node name="Bounds" type="StaticBody3D" parent="Ground"]
+[node name="Bounds" type="StaticBody3D" parent="Ground" unique_id=1962446536]
 
-[node name="WallNorth" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="WallNorth" type="CollisionShape3D" parent="Ground/Bounds" unique_id=899378594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -62.5)
 shape = SubResource("Shape_wall_ns")
 
-[node name="WallSouth" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="WallSouth" type="CollisionShape3D" parent="Ground/Bounds" unique_id=1124095088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 61.5)
 shape = SubResource("Shape_wall_ns")
 
-[node name="WallWest" type="CollisionShape3D" parent="Ground/Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.0, 2, 0)
+[node name="WallWest" type="CollisionShape3D" parent="Ground/Bounds" unique_id=1136955457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 2, 0)
 shape = SubResource("Shape_wall_ew")
 
-[node name="WallEast" type="CollisionShape3D" parent="Ground/Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.0, 2, 0)
+[node name="WallEast" type="CollisionShape3D" parent="Ground/Bounds" unique_id=691181503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 2, 0)
 shape = SubResource("Shape_wall_ew")
 
-[node name="RiverWestCol" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="RiverWestCol" type="CollisionShape3D" parent="Ground/Bounds" unique_id=875293985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.45, 1.5, 14.5)
 shape = SubResource("Shape_river_wing")
 
-[node name="RiverEastCol" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="RiverEastCol" type="CollisionShape3D" parent="Ground/Bounds" unique_id=1589701623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.45, 1.5, 14.5)
 shape = SubResource("Shape_river_wing")
 
-[node name="LakeNorthCol" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="LakeNorthCol" type="CollisionShape3D" parent="Ground/Bounds" unique_id=1631934750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.05, 1.5, -39.1)
 shape = SubResource("Shape_lake_ns")
 
-[node name="LakeSouthCol" type="CollisionShape3D" parent="Ground/Bounds"]
+[node name="LakeSouthCol" type="CollisionShape3D" parent="Ground/Bounds" unique_id=1513008431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.05, 1.5, -24.9)
 shape = SubResource("Shape_lake_ns")
 
-[node name="LakeFarCol" type="CollisionShape3D" parent="Ground/Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.4, 1.5, -32.0)
+[node name="LakeFarCol" type="CollisionShape3D" parent="Ground/Bounds" unique_id=887977615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.4, 1.5, -32)
 shape = SubResource("Shape_lake_far")
 
-[node name="LightingController" type="Node" parent="."]
+[node name="LightingController" type="Node" parent="." unique_id=1910635517]
 script = ExtResource("9_lighting")
 
-[node name="WildlifeManager" type="Node" parent="."]
+[node name="WildlifeManager" type="Node" parent="." unique_id=1547060026]
 script = ExtResource("10_wildlife")
 
-[node name="SceneryBuilder" type="Node" parent="."]
+[node name="SceneryBuilder" type="Node" parent="." unique_id=397500173]
 script = ExtResource("11_scenery")
 
-[node name="Interactables" type="Node3D" parent="."]
+[node name="Interactables" type="Node3D" parent="." unique_id=1264932826]
 
-[node name="Player25D" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0.0, 51.5)
+[node name="Player25D" parent="." unique_id=1658120892 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 51.5)
 move_speed = 6.6
 can_sprint = true
-sprint_multiplier = 1.52
 custom_texture = ExtResource("4_raka_vill")
-sprite_pixel_size = 0.0040
+sprite_pixel_size = 0.004
 sprite_base_y = 0.74
 sprite_shaded = true
 
-[node name="HUD" parent="." instance=ExtResource("5_hud")]
+[node name="HUD" parent="." unique_id=1343246602 instance=ExtResource("5_hud")]
 
-[node name="DialogueBox" parent="." instance=ExtResource("6_dlg")]
+[node name="DialogueBox" parent="." unique_id=1942275332 instance=ExtResource("6_dlg")]
 
-[node name="BossPopupAttack" parent="." instance=ExtResource("7_boss")]
+[node name="BossPopupAttack" parent="." unique_id=2144202990 instance=ExtResource("7_boss")]
 
-[node name="TimingMinigame" parent="." instance=ExtResource("8_mini")]
+[node name="TimingMinigame" parent="." unique_id=98220239 instance=ExtResource("8_mini")]
+
+[node name="FishingMinigame" type="CanvasLayer" parent="." unique_id=1134510413]

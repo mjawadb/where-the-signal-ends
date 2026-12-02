@@ -19,6 +19,19 @@ const SPOT_NAMES: Array[String] = [
 	"Semak Gelap", "Akar Pinus", "Batu Besar"
 ]
 
+# Posisi 9 tempat sembunyi di atas kanvas peta pedesaan (740 x 410)
+const SPOT_POSITIONS: Array[Vector2] = [
+	Vector2(18, 52),    # [1] Semak Kiri
+	Vector2(272, 16),   # [2] Jendela Gubuk
+	Vector2(526, 48),   # [3] Semak Kanan
+	Vector2(24, 174),   # [4] Balik Tong
+	Vector2(272, 148),  # [5] Pintu Gubuk
+	Vector2(520, 174),  # [6] Tumpukan Kayu
+	Vector2(18, 294),   # [7] Semak Gelap
+	Vector2(272, 294),  # [8] Akar Pinus
+	Vector2(526, 294)   # [9] Batu Besar
+]
+
 var _active: bool = false
 var _finished: bool = false
 var _hits: int = 0
@@ -207,7 +220,7 @@ func _try_dash_thief(from_idx: int) -> void:
 		return
 	var to_idx: int = empties[_rng.randi_range(0, empties.size() - 1)]
 	_clear_slot(from_idx)
-	_flash_slot(from_idx, Color(0.18, 0.16, 0.28), Color(0.68, 0.56, 0.94), "Wush! Pindah!")
+	_flash_slot(from_idx, Color(0.18, 0.16, 0.28, 0.85), Color(0.68, 0.56, 0.94), "Wush! Pindah!")
 	_populate_slot(to_idx, "thief", 0.96)
 	_slot_dashed[to_idx] = true
 
@@ -274,56 +287,59 @@ func _populate_slot(idx: int, kind: String, stay_time: float) -> void:
 			sp.texture = TEX_THIEF
 			sp.modulate = Color(1.0, 0.92, 0.92)
 			tag.text = "MALING! [PUKUL!]"
-			tag.add_theme_color_override("font_color", Color(1.0, 0.36, 0.30))
-			st.bg_color = Color(0.28, 0.12, 0.14)
-			st.border_color = Color(0.98, 0.34, 0.24)
+			tag.add_theme_color_override("font_color", Color(1.0, 0.42, 0.36))
+			st.bg_color = Color(0.32, 0.10, 0.12, 0.72)
+			st.border_color = Color(0.98, 0.34, 0.24, 1.0)
 		"thief_gold":
 			sp.texture = TEX_THIEF
 			sp.modulate = Color(1.0, 0.90, 0.42)
 			tag.text = "MALING GESIT! (+2!)"
-			tag.add_theme_color_override("font_color", Color(1.0, 0.88, 0.26))
-			st.bg_color = Color(0.34, 0.24, 0.08)
-			st.border_color = Color(1.0, 0.84, 0.22)
+			tag.add_theme_color_override("font_color", Color(1.0, 0.90, 0.32))
+			st.bg_color = Color(0.36, 0.25, 0.08, 0.75)
+			st.border_color = Color(1.0, 0.84, 0.22, 1.0)
 		"thief_armored":
 			sp.texture = TEX_THIEF
 			sp.modulate = Color(0.68, 0.84, 1.0)
 			tag.text = "BERHELM! [PUKUL 2X!]"
-			tag.add_theme_color_override("font_color", Color(0.56, 0.86, 1.0))
-			st.bg_color = Color(0.14, 0.22, 0.36)
-			st.border_color = Color(0.42, 0.76, 1.0)
+			tag.add_theme_color_override("font_color", Color(0.62, 0.90, 1.0))
+			st.bg_color = Color(0.12, 0.22, 0.38, 0.75)
+			st.border_color = Color(0.42, 0.76, 1.0, 1.0)
 		"lantern":
 			sp.texture = TEX_LANTERN
 			sp.modulate = Color(1.0, 0.96, 0.72)
 			tag.text = "LENTERA (+4 DETIK!)"
-			tag.add_theme_color_override("font_color", Color(0.98, 0.94, 0.48))
-			st.bg_color = Color(0.24, 0.22, 0.10)
-			st.border_color = Color(0.98, 0.88, 0.34)
+			tag.add_theme_color_override("font_color", Color(1.0, 0.94, 0.48))
+			st.bg_color = Color(0.28, 0.24, 0.08, 0.75)
+			st.border_color = Color(0.98, 0.88, 0.34, 1.0)
 		"oyen":
 			sp.texture = TEX_OYEN
 			sp.modulate = Color.WHITE
 			tag.text = "OYEN! (JANGAN!)"
-			tag.add_theme_color_override("font_color", Color(0.54, 0.92, 0.62))
-			st.bg_color = Color(0.14, 0.24, 0.20)
-			st.border_color = Color(0.42, 0.84, 0.56)
+			tag.add_theme_color_override("font_color", Color(0.56, 0.96, 0.66))
+			st.bg_color = Color(0.10, 0.24, 0.16, 0.72)
+			st.border_color = Color(0.42, 0.84, 0.56, 1.0)
 		"rabbit":
 			sp.texture = TEX_RABBIT
 			sp.modulate = Color.WHITE
 			tag.text = "KELINCI! (JANGAN!)"
-			tag.add_theme_color_override("font_color", Color(0.62, 0.86, 1.0))
-			st.bg_color = Color(0.14, 0.22, 0.28)
-			st.border_color = Color(0.46, 0.78, 0.98)
+			tag.add_theme_color_override("font_color", Color(0.64, 0.88, 1.0))
+			st.bg_color = Color(0.10, 0.20, 0.30, 0.72)
+			st.border_color = Color(0.46, 0.78, 0.98, 1.0)
 		"pak_rt":
 			sp.texture = TEX_PAK_RT
 			sp.modulate = Color.WHITE
 			tag.text = "PAK RT! (JANGAN!)"
-			tag.add_theme_color_override("font_color", Color(0.96, 0.86, 0.44))
-			st.bg_color = Color(0.22, 0.22, 0.14)
-			st.border_color = Color(0.92, 0.80, 0.38)
+			tag.add_theme_color_override("font_color", Color(1.0, 0.88, 0.44))
+			st.bg_color = Color(0.24, 0.22, 0.10, 0.72)
+			st.border_color = Color(0.92, 0.80, 0.38, 1.0)
 
+	# Animasi menyembul naik dari balik objek tempat sembunyi
 	sp.visible = true
-	sp.scale = Vector2(0.52, 0.52)
-	var tw := create_tween()
-	tw.tween_property(sp, "scale", Vector2(1.0, 1.0), 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	sp.position.y = 34.0
+	sp.scale = Vector2(0.58, 0.58)
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(sp, "position:y", 4.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sp, "scale", Vector2(1.0, 1.0), 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_slot_pressed(idx: int) -> void:
@@ -332,7 +348,6 @@ func _on_slot_pressed(idx: int) -> void:
 
 	var kind: String = _slot_kind[idx]
 	if kind == "thief_armored":
-		# Pukulan pertama meretakkan pelindung kepala -> berubah jadi Maling Biasa (atau langsung +1 dan lanjut pukul!)
 		_streak += 1
 		_best_streak = maxi(_best_streak, _streak)
 		_hits = mini(_target_hits, _hits + 1)
@@ -341,8 +356,8 @@ func _on_slot_pressed(idx: int) -> void:
 		_slot_sprites[idx].modulate = Color(1.0, 0.85, 0.85)
 		_slot_tags[idx].text = "RETAK! [PUKUL LAGI!]"
 		_slot_tags[idx].add_theme_color_override("font_color", Color(1.0, 0.46, 0.32))
-		_slot_styles[idx].bg_color = Color(0.36, 0.14, 0.14)
-		_slot_styles[idx].border_color = Color(1.0, 0.50, 0.28)
+		_slot_styles[idx].bg_color = Color(0.36, 0.14, 0.14, 0.78)
+		_slot_styles[idx].border_color = Color(1.0, 0.50, 0.28, 1.0)
 		_spawn_floating_text(idx, "KLANG! RETAK! +1", Color(0.62, 0.90, 1.0))
 		AudioManager.play_sfx("whack_armor", -1.0, 0.06)
 		_shake_time = 0.14
@@ -366,7 +381,7 @@ func _on_slot_pressed(idx: int) -> void:
 
 		var pop_txt := "KRITIKAL!! +%d" % dmg if dmg >= 2 else "DUAK! +1"
 		var pop_col := Color(1.0, 0.88, 0.26) if dmg >= 2 else Color(0.42, 0.98, 0.56)
-		_flash_slot(idx, Color(0.24, 0.62, 0.34), pop_col, pop_txt)
+		_flash_slot(idx, Color(0.20, 0.58, 0.30, 0.78), pop_col, pop_txt)
 		_spawn_floating_text(idx, pop_txt, pop_col)
 
 		var pitch_boost := minf(0.14, float(_streak) * 0.012)
@@ -392,7 +407,7 @@ func _on_slot_pressed(idx: int) -> void:
 	elif kind == "lantern":
 		_time_left = minf(_max_time, _time_left + 4.0)
 		_clear_slot(idx)
-		_flash_slot(idx, Color(0.46, 0.42, 0.12), Color(1.0, 0.92, 0.36), "+4.0 DETIK!")
+		_flash_slot(idx, Color(0.46, 0.42, 0.12, 0.78), Color(1.0, 0.92, 0.36), "+4.0 DETIK!")
 		_spawn_floating_text(idx, "+4.0 DETIK!", Color(1.0, 0.94, 0.42))
 		AudioManager.play_sfx("pickup", -3.0, 0.10)
 		_feedback_lbl.text = "Lentera ronda menyala terang! Waktu kejar bertambah +4.0 detik!"
@@ -404,7 +419,7 @@ func _on_slot_pressed(idx: int) -> void:
 		_streak = 0
 		var who := "Oyen" if kind == "oyen" else ("Kelinci Hutan" if kind == "rabbit" else "Pak RT")
 		_clear_slot(idx)
-		_flash_slot(idx, Color(0.66, 0.16, 0.16), Color(1.0, 0.38, 0.34), "ADUH! (-1)")
+		_flash_slot(idx, Color(0.66, 0.16, 0.16, 0.80), Color(1.0, 0.38, 0.34), "ADUH! (-1)")
 		_spawn_floating_text(idx, "SALAH! -1", Color(1.0, 0.36, 0.32))
 		AudioManager.play_sfx("whack_wrong", -1.5, 0.06)
 		_shake_time = 0.22
@@ -414,7 +429,7 @@ func _on_slot_pressed(idx: int) -> void:
 
 	else:
 		_streak = 0
-		_flash_slot(idx, Color(0.18, 0.20, 0.26), Color(0.45, 0.48, 0.56), "Kosong...")
+		_flash_slot(idx, Color(0.18, 0.20, 0.26, 0.65), Color(0.55, 0.60, 0.68), "Kosong...")
 		AudioManager.play_sfx("ui_click", -6.0, 0.10)
 		_update_hud()
 
@@ -456,7 +471,7 @@ func _spawn_floating_text(slot_idx: int, txt: String, col: Color) -> void:
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx_layer.add_child(lbl)
 
-	var start_pos := btn.global_position + Vector2(btn.size.x * 0.20, 16.0)
+	var start_pos := btn.global_position + Vector2(btn.size.x * 0.20, 14.0)
 	lbl.global_position = start_pos
 	var tw := create_tween()
 	tw.set_parallel(true)
@@ -471,14 +486,14 @@ func _clear_slot(idx: int) -> void:
 	_slot_dashed[idx] = false
 	_slot_sprites[idx].visible = false
 	_slot_tags[idx].text = SPOT_NAMES[idx]
-	_slot_tags[idx].add_theme_color_override("font_color", Color(0.68, 0.74, 0.82))
+	_slot_tags[idx].add_theme_color_override("font_color", Color(0.92, 0.94, 0.88))
 	_apply_slot_idle_style(idx)
 
 
 func _apply_slot_idle_style(idx: int) -> void:
 	var st: StyleBoxFlat = _slot_styles[idx]
-	st.bg_color = Color(0.11, 0.15, 0.20)
-	st.border_color = Color(0.28, 0.36, 0.46)
+	st.bg_color = Color(0.06, 0.09, 0.12, 0.28)
+	st.border_color = Color(0.85, 0.82, 0.68, 0.45)
 
 
 func _flash_slot(idx: int, bg_col: Color, border_col: Color, msg: String) -> void:
@@ -547,6 +562,9 @@ func _finish_round(won: bool) -> void:
 		_back_btn.visible = true
 
 
+# ==============================================================================
+# UI PETA PEDESAAN MALAM + 9 OBJEK TEMPAT SEMBUNYI
+# ==============================================================================
 func _build_ui() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -558,8 +576,8 @@ func _build_ui() -> void:
 	_root.add_child(dim)
 
 	_panel = PanelContainer.new()
-	_panel.size = Vector2(780.0, 610.0)
-	_base_panel_pos = Vector2(250.0, 55.0)
+	_panel.size = Vector2(780.0, 620.0)
+	_base_panel_pos = Vector2(250.0, 50.0)
 	_panel.position = _base_panel_pos
 	_panel_style = StyleBoxFlat.new()
 	_panel_style.bg_color = Color(0.08, 0.11, 0.16, 0.98)
@@ -571,7 +589,7 @@ func _build_ui() -> void:
 	_root.add_child(_panel)
 
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
+	v.add_theme_constant_override("separation", 7)
 	_panel.add_child(v)
 
 	var top_h := HBoxContainer.new()
@@ -580,7 +598,7 @@ func _build_ui() -> void:
 	var title := Label.new()
 	title.text = "RONDA MALAM: TANGKAP SI MALING!"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_font_size_override("font_size", 21)
 	title.add_theme_color_override("font_color", Color(0.98, 0.84, 0.42))
 	top_h.add_child(title)
 
@@ -643,68 +661,93 @@ func _build_ui() -> void:
 	_time_bar.add_theme_stylebox_override("fill", tfill)
 	v.add_child(_time_bar)
 
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
-	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(grid)
+	# KANVAS PETA PEDESAAN MALAM (menggantikan grid kotak polos)
+	var map_frame := PanelContainer.new()
+	map_frame.custom_minimum_size = Vector2(742, 412)
+	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var mf_st := StyleBoxFlat.new()
+	mf_st.bg_color = Color(0.10, 0.18, 0.14)
+	mf_st.border_color = Color(0.26, 0.36, 0.28)
+	mf_st.set_border_width_all(2)
+	mf_st.set_corner_radius_all(12)
+	map_frame.add_theme_stylebox_override("panel", mf_st)
+	v.add_child(map_frame)
+
+	var village_map := Control.new()
+	village_map.clip_contents = true
+	village_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_frame.add_child(village_map)
+	_decorate_village_map(village_map)
 
 	for i in range(9):
 		var slot_idx: int = i
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(232, 126)
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		btn.position = SPOT_POSITIONS[i]
+		btn.size = Vector2(194, 108)
 		btn.focus_mode = Control.FOCUS_NONE
 		var st := StyleBoxFlat.new()
-		st.bg_color = Color(0.11, 0.15, 0.20)
-		st.border_color = Color(0.28, 0.36, 0.46)
-		st.set_border_width_all(3)
+		st.bg_color = Color(0.06, 0.09, 0.12, 0.28)
+		st.border_color = Color(0.85, 0.82, 0.68, 0.45)
+		st.set_border_width_all(2)
 		st.set_corner_radius_all(12)
 		btn.add_theme_stylebox_override("normal", st)
 		btn.add_theme_stylebox_override("hover", st)
 		btn.add_theme_stylebox_override("pressed", st)
 		btn.pressed.connect(func(): _on_slot_pressed(slot_idx))
-		grid.add_child(btn)
+		village_map.add_child(btn)
 
-		var num := Label.new()
-		num.text = "[%d]" % (i + 1)
-		num.position = Vector2(8, 6)
-		num.add_theme_font_size_override("font_size", 12)
-		num.add_theme_color_override("font_color", Color(0.70, 0.76, 0.84, 0.85))
-		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		btn.add_child(num)
-
+		# Sprite karakter yang menyembul di belakang prop tempat sembunyi
 		var sp := TextureRect.new()
 		sp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		sp.anchor_left = 0.5
-		sp.anchor_right = 0.5
-		sp.anchor_top = 0.0
-		sp.anchor_bottom = 0.0
-		sp.offset_left = -45.0
-		sp.offset_right = 45.0
-		sp.offset_top = 8.0
-		sp.offset_bottom = 94.0
-		sp.pivot_offset = Vector2(45, 78)
+		sp.position = Vector2(56, 4)
+		sp.size = Vector2(82, 76)
+		sp.pivot_offset = Vector2(41, 68)
 		sp.visible = false
 		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.add_child(sp)
 
+		# Ilustrasi Prop Tempat Sembunyi (di depan karakter bagian bawah)
+		var prop_holder := Control.new()
+		prop_holder.position = Vector2(0, 0)
+		prop_holder.size = Vector2(194, 108)
+		prop_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn.add_child(prop_holder)
+		_build_hiding_prop(prop_holder, i)
+
+		# Nomor shortcut [1]-[9]
+		var num_badge := PanelContainer.new()
+		num_badge.position = Vector2(6, 5)
+		num_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var nst := StyleBoxFlat.new()
+		nst.bg_color = Color(0.07, 0.09, 0.12, 0.82)
+		nst.set_corner_radius_all(5)
+		nst.set_content_margin_all(2)
+		num_badge.add_theme_stylebox_override("panel", nst)
+		btn.add_child(num_badge)
+
+		var num := Label.new()
+		num.text = " [%d] " % (i + 1)
+		num.add_theme_font_size_override("font_size", 11)
+		num.add_theme_color_override("font_color", Color(0.95, 0.88, 0.64))
+		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		num_badge.add_child(num)
+
+		var tag_bg := ColorRect.new()
+		tag_bg.position = Vector2(8, 84)
+		tag_bg.size = Vector2(178, 20)
+		tag_bg.color = Color(0.05, 0.07, 0.10, 0.82)
+		tag_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		btn.add_child(tag_bg)
+
 		var tag := Label.new()
 		tag.text = SPOT_NAMES[i]
-		tag.anchor_left = 0.0
-		tag.anchor_right = 1.0
-		tag.anchor_top = 1.0
-		tag.anchor_bottom = 1.0
-		tag.offset_left = 6.0
-		tag.offset_right = -6.0
-		tag.offset_top = -26.0
-		tag.offset_bottom = -4.0
+		tag.position = Vector2(8, 84)
+		tag.size = Vector2(178, 20)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tag.add_theme_font_size_override("font_size", 12)
-		tag.add_theme_color_override("font_color", Color(0.68, 0.74, 0.82))
+		tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tag.add_theme_font_size_override("font_size", 11)
+		tag.add_theme_color_override("font_color", Color(0.92, 0.94, 0.88))
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.add_child(tag)
 
@@ -782,3 +825,183 @@ func _build_ui() -> void:
 			_on_cancel.call()
 	)
 	btn_row.add_child(_back_btn)
+
+
+func _decorate_village_map(map: Control) -> void:
+	var sky := ColorRect.new()
+	sky.position = Vector2(0, 0)
+	sky.size = Vector2(742, 74)
+	sky.color = Color(0.07, 0.11, 0.20)
+	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(sky)
+
+	var moon := Panel.new()
+	moon.position = Vector2(666, 12)
+	moon.size = Vector2(30, 30)
+	moon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mst := StyleBoxFlat.new()
+	mst.bg_color = Color(0.99, 0.94, 0.72, 0.92)
+	mst.set_corner_radius_all(15)
+	moon.add_theme_stylebox_override("panel", mst)
+	map.add_child(moon)
+
+	for star_pos in [Vector2(45, 16), Vector2(142, 28), Vector2(228, 14), Vector2(495, 22), Vector2(610, 15)]:
+		var st := ColorRect.new()
+		st.position = star_pos
+		st.size = Vector2(3, 3)
+		st.color = Color(0.95, 0.96, 1.0, 0.75)
+		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map.add_child(st)
+
+	var meadow := ColorRect.new()
+	meadow.position = Vector2(0, 68)
+	meadow.size = Vector2(742, 344)
+	meadow.color = Color(0.13, 0.25, 0.16)
+	meadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(meadow)
+
+	var paddy_l := ColorRect.new()
+	paddy_l.position = Vector2(10, 78)
+	paddy_l.size = Vector2(236, 92)
+	paddy_l.color = Color(0.18, 0.31, 0.17)
+	paddy_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(paddy_l)
+
+	var paddy_r := ColorRect.new()
+	paddy_r.position = Vector2(496, 78)
+	paddy_r.size = Vector2(236, 92)
+	paddy_r.color = Color(0.19, 0.32, 0.18)
+	paddy_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(paddy_r)
+
+	var road_h := ColorRect.new()
+	road_h.position = Vector2(0, 266)
+	road_h.size = Vector2(742, 30)
+	road_h.color = Color(0.32, 0.25, 0.18)
+	road_h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(road_h)
+
+	var road_v := ColorRect.new()
+	road_v.position = Vector2(354, 150)
+	road_v.size = Vector2(30, 136)
+	road_v.color = Color(0.32, 0.25, 0.18)
+	road_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(road_v)
+
+	var roof := Polygon2D.new()
+	roof.polygon = PackedVector2Array([Vector2(246, 52), Vector2(369, 8), Vector2(492, 52)])
+	roof.color = Color(0.42, 0.22, 0.14)
+	map.add_child(roof)
+
+	var hut_wall := ColorRect.new()
+	hut_wall.position = Vector2(262, 52)
+	hut_wall.size = Vector2(214, 198)
+	hut_wall.color = Color(0.28, 0.20, 0.14)
+	hut_wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(hut_wall)
+
+	var creek := ColorRect.new()
+	creek.position = Vector2(0, 388)
+	creek.size = Vector2(742, 24)
+	creek.color = Color(0.10, 0.22, 0.32)
+	creek.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map.add_child(creek)
+
+	# Pagar kayu desa dekoratif
+	for px in [20, 70, 120, 170, 520, 570, 620, 670]:
+		var post := ColorRect.new()
+		post.position = Vector2(px, 254)
+		post.size = Vector2(6, 16)
+		post.color = Color(0.45, 0.34, 0.22)
+		post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map.add_child(post)
+
+
+func _build_hiding_prop(holder: Control, idx: int) -> void:
+	match idx:
+		0, 2, 6:
+			var bush_col := Color(0.14, 0.36, 0.18) if idx != 6 else Color(0.10, 0.24, 0.15)
+			for puff in [Rect2(24, 54, 52, 34), Rect2(66, 46, 62, 42), Rect2(118, 56, 50, 32)]:
+				var p := Panel.new()
+				p.position = puff.position
+				p.size = puff.size
+				p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				var pst := StyleBoxFlat.new()
+				pst.bg_color = bush_col
+				pst.border_color = Color(0.06, 0.14, 0.08)
+				pst.set_border_width_all(2)
+				pst.set_corner_radius_all(16)
+				p.add_theme_stylebox_override("panel", pst)
+				holder.add_child(p)
+		1:
+			var frame := Panel.new()
+			frame.position = Vector2(36, 52)
+			frame.size = Vector2(122, 34)
+			frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var fst := StyleBoxFlat.new()
+			fst.bg_color = Color(0.38, 0.26, 0.16)
+			fst.border_color = Color(0.16, 0.10, 0.06)
+			fst.set_border_width_all(3)
+			fst.set_corner_radius_all(4)
+			frame.add_theme_stylebox_override("panel", fst)
+			holder.add_child(frame)
+		3:
+			var barrel := Panel.new()
+			barrel.position = Vector2(54, 44)
+			barrel.size = Vector2(86, 44)
+			barrel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var bst := StyleBoxFlat.new()
+			bst.bg_color = Color(0.46, 0.30, 0.16)
+			bst.border_color = Color(0.18, 0.12, 0.08)
+			bst.set_border_width_all(3)
+			bst.set_corner_radius_all(10)
+			barrel.add_theme_stylebox_override("panel", bst)
+			holder.add_child(barrel)
+		4:
+			var door_ledge := Panel.new()
+			door_ledge.position = Vector2(44, 52)
+			door_ledge.size = Vector2(106, 34)
+			door_ledge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var dst := StyleBoxFlat.new()
+			dst.bg_color = Color(0.34, 0.22, 0.13)
+			dst.border_color = Color(0.14, 0.09, 0.05)
+			dst.set_border_width_all(3)
+			door_ledge.add_theme_stylebox_override("panel", dst)
+			holder.add_child(door_ledge)
+		5:
+			for log_r in [Rect2(28, 66, 66, 18), Rect2(96, 66, 66, 18), Rect2(56, 50, 82, 18)]:
+				var lg := Panel.new()
+				lg.position = log_r.position
+				lg.size = log_r.size
+				lg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				var lst := StyleBoxFlat.new()
+				lst.bg_color = Color(0.52, 0.36, 0.20)
+				lst.border_color = Color(0.20, 0.12, 0.06)
+				lst.set_border_width_all(2)
+				lst.set_corner_radius_all(8)
+				lg.add_theme_stylebox_override("panel", lst)
+				holder.add_child(lg)
+		7:
+			var root_base := Panel.new()
+			root_base.position = Vector2(32, 50)
+			root_base.size = Vector2(130, 36)
+			root_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var rst := StyleBoxFlat.new()
+			rst.bg_color = Color(0.32, 0.22, 0.14)
+			rst.border_color = Color(0.14, 0.09, 0.06)
+			rst.set_border_width_all(2)
+			rst.set_corner_radius_all(12)
+			root_base.add_theme_stylebox_override("panel", rst)
+			holder.add_child(root_base)
+		8:
+			var rock := Panel.new()
+			rock.position = Vector2(34, 46)
+			rock.size = Vector2(126, 40)
+			rock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var rkst := StyleBoxFlat.new()
+			rkst.bg_color = Color(0.38, 0.42, 0.46)
+			rkst.border_color = Color(0.16, 0.18, 0.22)
+			rkst.set_border_width_all(3)
+			rkst.set_corner_radius_all(18)
+			rock.add_theme_stylebox_override("panel", rkst)
+			holder.add_child(rock)

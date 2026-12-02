@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://dxmsrbkbgfij3" path="res://assets/art/maps/room_side_wall_right.svg" id="20_wall_r"]
 [ext_resource type="Texture2D" uid="uid://ji3r47q5rc15" path="res://assets/art/props/fx_window_sunbeam.svg" id="21_beam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/fatigue_overlay.tscn" id="22_fatigue"]
+[ext_resource type="Script" uid="uid://cupft5sh681v2" path="res://scripts/ui/comic_cutscene.gd" id="23_apq48"]
 
 [sub_resource type="Environment" id="Environment_room"]
 background_mode = 1
@@ -322,3 +323,7 @@ custom_minimum_size = Vector2(320, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Berangkat ke Hari 2 (Naik Mobil Van!) ->"
+
+[node name="ComicCutscene" type="CanvasLayer" parent="." unique_id=1385655900]
+visible = false
+script = ExtResource("23_apq48")

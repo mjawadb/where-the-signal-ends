@@ -11,6 +11,7 @@ const DAY_HANDLERS := {
 	7: preload("res://scripts/world/days/day7_handler.gd"),
 }
 
+
 @onready var world_env: WorldEnvironment = $WorldEnvironment
 @onready var sun_light: DirectionalLight3D = $SunLight
 @onready var cam: Camera3D = $Camera3D
@@ -23,6 +24,7 @@ const DAY_HANDLERS := {
 @onready var dialogue_box: CanvasLayer = $DialogueBox
 @onready var boss_popup: CanvasLayer = $BossPopupAttack
 @onready var timing_minigame: CanvasLayer = $TimingMinigame
+
 
 var _props: Dictionary = {}
 var _day_handler: DayHandler

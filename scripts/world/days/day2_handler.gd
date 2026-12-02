@@ -265,44 +265,35 @@ func _start_sequence() -> void:
 
 
 func _play_three_slide_cutscene() -> void:
-	GameManager.is_ui_locked = true
-	var slides := [
-		{"color": Color(0.24, 0.48, 0.68), "text": "(1/3) Akhirnya cuti 7 hari! Raka menyetir van sewaan keluar dari hiruk-pikuk kota."},
-		{"color": Color(0.32, 0.58, 0.34), "text": "(2/3) Hamparan sawah hijau dan angin desa yang sejuk menyambut di sepanjang jalan..."},
-		{"color": Color(0.38, 0.32, 0.30), "text": "(3/3) BREBET... SSSSS! Kap mesin mengepulkan asap putih dan van mogok di pinggir jalan desa!"}
+	# Putar BGM perjalanan/desa lewat AudioManager yang sudah ada
+	AudioManager.play_bgm_village()
+
+	var panels: Array[Dictionary] = [
+		{
+			"tag": "PANEL KE-1 • BERANGKAT MENUJU ALAM",
+			"text": "Pagi buta Raka menyetir van sewaan meninggalkan gedung-gedung kota yang kelabu. Dengan wajah penuh harap, akhirnya tujuh hari cuti benar-benar dimulai.",
+			"texture": "res://assets/art/cutscenes/day_1_panel_1.jpg"
+		},
+		{
+			"tag": "PANEL KE-2 • MEMASUKI PEDESAAN",
+			"text": "Jalanan macet perlahan berganti hamparan sawah hijau cerah dan bukit berkabut. Angin sejuk pedesaan masuk lewat jendela van yang terbuka.",
+			"texture": "res://assets/art/cutscenes/day_1_panel_2.jpg"
+		},
+		{
+			"tag": "PANEL KE-3 • VAN MOGOK DI TEPI SAWAH!",
+			"text": "BREBET... SSSSS! Tiba-tiba mesin van kehilangan tenaga dan kap depan mengepulkan asap putih tebal di pinggir sawah, membuat Raka melongo kaget!",
+			"texture": "res://assets/art/cutscenes/day_1_panel_3.jpg"
+		}
 	]
 
-	var layer := CanvasLayer.new()
-	layer.layer = 45
-	add_child(layer)
+	var cutscene := ComicCutscene.new()
+	add_child(cutscene)
+	# keep_black_at_end = false supaya setelah panel ke-3 langsung masuk ke map Day 2 di depan van
+	await cutscene.play_sequence(panels, false)
+	cutscene.queue_free()
 
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(bg)
-
-	var caption := Label.new()
-	caption.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	caption.offset_top = -125
-	caption.offset_bottom = -45
-	caption.offset_left = 80
-	caption.offset_right = -80
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.add_theme_font_size_override("font_size", 20)
-	bg.add_child(caption)
-
-	for slide in slides:
-		bg.color = slide["color"]
-		caption.text = slide["text"]
-		await get_tree().process_frame
-		while true:
-			await get_tree().process_frame
-			if Input.is_action_just_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-				await get_tree().create_timer(0.22).timeout
-				break
-
-	layer.queue_free()
-	GameManager.is_ui_locked = false
+	# Efek suara pusing/mogok saat masuk ke gameplay depan van
+	AudioManager.play_sfx("dizzy", -3.0, 0.02)
 
 
 func _meet_budi_and_teleport_to_van() -> void:
