@@ -22,6 +22,7 @@ var _current_target: Node = null
 var _lantern_light: OmniLight3D = null
 var _lantern_pool: Sprite3D = null
 var _is_sprinting: bool = false
+var _sprint_drain_accum: float = 0.0
 
 
 func _ready() -> void:
@@ -83,8 +84,15 @@ func _physics_process(delta: float) -> void:
 
 	if move_vec.length() > 0.01:
 		move_vec = move_vec.normalized()
-		_is_sprinting = can_sprint and Input.is_key_pressed(KEY_SHIFT)
-		var spd := move_speed * (sprint_multiplier if _is_sprinting else 1.0)
+		var low_mood := GameManager.is_low_mood()
+		_is_sprinting = can_sprint and not low_mood and Input.is_key_pressed(KEY_SHIFT)
+		var spd := move_speed * (sprint_multiplier if _is_sprinting else (0.78 if low_mood else 1.0))
+		if _is_sprinting:
+			_sprint_drain_accum += 3.5 * delta
+			if _sprint_drain_accum >= 1.0:
+				var drop := int(floor(_sprint_drain_accum))
+				_sprint_drain_accum -= float(drop)
+				GameManager.change_energy(-drop)
 		velocity.x = move_vec.x * spd
 		velocity.z = move_vec.z * spd
 

@@ -16,9 +16,7 @@ enum Stage {
 var is_found_pak_budi: bool = false
 var _stage: int = Stage.FIND_MECHANIC
 
-var _dizzy_layer: CanvasLayer
-var _dizzy_rect: ColorRect
-var _is_dizzy: bool = false
+var _dizzy_level: float = 0.0
 var _dizzy_time: float = 0.0
 
 
@@ -35,25 +33,22 @@ func enter_day() -> void:
 		props["npc_pak_budi"].position = POS_BUDI_CABIN
 		props["npc_pak_budi"].prompt_text = "[E] Sapa Bapak di Depan Kabin"
 
-	_build_dizzy_overlay()
 	GameManager.set_day_phase("PAGI", "08:15", "Hari ke-2 • Tiba di Desa")
 	apply_lighting("PAGI")
 	_start_sequence()
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_dizzy_layer):
-		_dizzy_layer.queue_free()
+	if is_instance_valid(world) and world.has_method("set_world_stress_mood"):
+		world.set_world_stress_mood(0.0, 0.0)
 	if is_instance_valid(cam):
 		cam.rotation.z = 0.0
 
 
 func tick(delta: float) -> void:
-	if _is_dizzy and is_instance_valid(cam):
+	if _dizzy_level > 0.01 and is_instance_valid(cam):
 		_dizzy_time += delta
-		cam.rotation.z = sin(_dizzy_time * 1.8) * 0.018
-		if is_instance_valid(_dizzy_rect):
-			_dizzy_rect.color.a = 0.24 + sin(_dizzy_time * 2.4) * 0.06
+		cam.rotation.z = sin(_dizzy_time * 1.8) * 0.016 * _dizzy_level
 	elif is_instance_valid(cam) and not is_zero_approx(cam.rotation.z):
 		cam.rotation.z = lerpf(cam.rotation.z, 0.0, 4.0 * delta)
 
@@ -229,13 +224,14 @@ func handle_interaction(prop_id: String, _prop_node: Node) -> bool:
 			var place_name := "Meja Warung Bu Sari" if prop_id == "warung_meal" else "Meja Makan Kabin"
 			if _stage == Stage.EAT_MEAL:
 				_stage = Stage.READY_TO_SLEEP
+				world.mark_meal_eaten()
 				AudioManager.play_sfx("pickup", -4.0, 0.05)
 				GameManager.change_energy(35)
-				GameManager.change_stress(-6)
+				GameManager.change_stress(-2)
 				_refresh_todo()
 				GameManager.show_dialogue("Raka", [
-					"Akhirnya makan hangat di " + place_name + "... badan rasanya jauh lebih segar. (Stres -6)",
-					"Sekarang waktunya istirahat di dalam kabin untuk menyambut Hari ke-3."
+					"Akhirnya makan hangat di " + place_name + "... tenaga langsung pulih. (Stres -2, Semangat +35)",
+					"Sekarang waktunya istirahat & menulis jurnal di dalam kabin untuk menyambut Hari ke-3."
 				], Callable())
 				return true
 			elif _stage == Stage.READY_TO_SLEEP:
@@ -257,7 +253,7 @@ func _start_sequence() -> void:
 
 	await _play_three_slide_cutscene()
 
-	_set_dizzy(true)
+	_set_stress_mood(1.0, 0.7)
 	GameManager.set_zone_display("Selatan • Jalan & Sawah", "4G")
 	_refresh_todo()
 
@@ -311,6 +307,8 @@ func _play_three_slide_cutscene() -> void:
 
 func _meet_budi_and_teleport_to_van() -> void:
 	is_found_pak_budi = true
+	# Begitu ketemu Pak Budi yang mau membantu memperbaiki van, rasa sumpek & pusing langsung agak lega!
+	_set_stress_mood(0.38, 1.1)
 
 	GameManager.show_dialogue("Bapak Tukang Bengkel", [
 		"Oh, Mas yang van-nya mogok di jalan selatan ya? Saya Budi, tukang bengkel desa ini. Ayo kita tengok bareng ke depan van."
@@ -344,24 +342,31 @@ func _meet_budi_and_teleport_to_van() -> void:
 
 func _play_van_dialogue() -> void:
 	GameManager.show_dialogue("Pak Budi", [
-		"Bisa sih Mas ini dibenerin. Cuma sparepart-nya harus nunggu kiriman dari kota, ya sekitar 5 hari."
+		"Untung cuma selang pengapian dan dinamo yang minta pensiun dini. Bisa beres kok, Mas.",
+		"Tapi komponen penggantinya baru datang kira-kira lima hari lagi dari kota — di sini kiriman nggak seinstan paket kilat."
 	], func():
 		GameManager.show_dialogue("Raka", [
-			"HA?! 5 HARI?! Haduh, gagal deh liburan. Hufft..."
+			"LIMA HARI?! Padahal jatah cuti saya cuma seminggu penuh...",
+			"Baru niat kabur dari layar laptop, malah terjebak di tengah sawah tanpa kendaraan."
 		], func():
 			GameManager.show_dialogue("Pak Budi", [
-				"Kalau mau liburan, kenapa gak di sini aja Mas? Kebetulan ada kabin kosong titipan Bu Sari di atas bukit utara, Mas boleh pakai."
+				"Lho, justru kenapa nggak dilihat sebaliknya, Mas Raka?",
+				"Mungkin semesta sengaja ngerem kendaraanmu di sini supaya kamu beneran istirahat, bukan cuma pindah lokasi buka laptop.",
+				"Kebetulan Bu Sari nitip kabin kosong di atas bukit utara. Udara bersih, tenang, dan jauh dari ribut jalan raya. Pakai saja dulu."
 			], func():
-				_set_dizzy(false)
+				# Pak Budi menawarkan kabin -> stres agak reda, suasana sumpek hilang & musik berubah ceria!
+				GameManager.change_stress(-6)
+				_set_stress_mood(0.0, 1.2, 0.0)
+				AudioManager.set_world_stress_bgm(GameManager.stress, true)
 				_stage = Stage.LIGHT_CAMPFIRE
 				GameManager.set_day_phase("SORE", "16:30", "Hari ke-2 • Senja Tenang")
 				apply_lighting("SORE")
 
 				GameManager.show_dialogue("Raka", [
-					"Ya sudah, Pak. Daripada nginep di pinggir jalan. Terima kasih banyak."
+					"...Jujur, masuk akal juga ya, Pak. Kepala saya memang udah berisik banget belakangan ini. Terima kasih banyak bantuannya!"
 				], func():
 					GameManager.show_dialogue("Pak Budi", [
-						"Sama-sama, Mas. Saya balik ke bengkel dulu ya. Kabinnya tinggal jalan lurus lewat jembatan sungai lalu naik ke bukit kiri."
+						"Sama-sama, Mas. Saya balik ke bengkel dulu. Tinggal jalan ke utara lewat jembatan sungai, lalu belok kiri naik ke Bukit Kabin."
 					], func():
 						# Pak Budi kembali ke bengkel, sementara Raka bebas eksplorasi jalan kaki ke kabin
 						if props.has("npc_pak_budi"):
@@ -379,7 +384,7 @@ func _run_tutorial_campfire() -> void:
 	_stage = Stage.EAT_MEAL
 	InteractableProp.set_campfire_burning(props, true)
 	AudioManager.play_sfx("pickup", -3.0, 0.04)
-	GameManager.change_stress(-5)
+	GameManager.change_stress(-2)
 	_refresh_todo()
 
 	GameManager.show_dialogue("Jurnal Raka", [
@@ -388,32 +393,11 @@ func _run_tutorial_campfire() -> void:
 	], Callable())
 
 
-func _build_dizzy_overlay() -> void:
-	_dizzy_layer = CanvasLayer.new()
-	_dizzy_layer.layer = 15
-	_dizzy_layer.visible = false
-	add_child(_dizzy_layer)
-
-	_dizzy_rect = ColorRect.new()
-	_dizzy_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_dizzy_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_dizzy_rect.color = Color(0.55, 0.45, 0.25, 0.0)
-	_dizzy_layer.add_child(_dizzy_rect)
-
-
-func _set_dizzy(active: bool) -> void:
-	_is_dizzy = active
-	if not is_instance_valid(_dizzy_layer):
-		return
-	if active:
-		_dizzy_layer.visible = true
-	else:
-		var tw := create_tween()
-		tw.tween_property(_dizzy_rect, "color:a", 0.0, 0.8)
-		tw.tween_callback(func():
-			if is_instance_valid(_dizzy_layer):
-				_dizzy_layer.visible = false
-		)
+func _set_stress_mood(level: float, duration: float = 0.9, dizzy: float = -1.0) -> void:
+	var eff_dizzy := level if dizzy < 0.0 else dizzy
+	_dizzy_level = clampf(eff_dizzy, 0.0, 1.0)
+	if is_instance_valid(world) and world.has_method("set_world_stress_mood"):
+		world.set_world_stress_mood(clampf(level, 0.0, 1.0), duration, _dizzy_level)
 
 
 func _refresh_todo() -> void:

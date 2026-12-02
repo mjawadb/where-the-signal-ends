@@ -69,37 +69,37 @@ func apply_phase(phase: String, immediate: bool = false) -> void:
 
 	match _current_phase:
 		"PAGI":
-			amb_color = Color(0.92, 0.95, 0.91, 1.0)
-			amb_energy = 0.66
-			bg_color = Color(0.58, 0.80, 0.95, 1.0)
-			sun_rot = Vector3(-40.0, -34.0, 0.0)
-			sun_col = Color(1.0, 0.94, 0.80, 1.0)
+			amb_color = Color(0.88, 0.92, 0.87, 1.0)
+			amb_energy = 0.58
+			bg_color = Color(0.54, 0.74, 0.86, 1.0)
+			sun_rot = Vector3(-38.0, -36.0, 0.0)
+			sun_col = Color(1.0, 0.93, 0.78, 1.0)
 			sun_energy = 0.36
-			sun_shadow_op = 0.60
+			sun_shadow_op = 0.70
 			sh_offset = Vector3(-0.18, 0.0, -0.10)
-			sh_alpha = 0.85
+			sh_alpha = 0.86
 			light_factor = 0.0
 		"SIANG":
-			amb_color = Color(0.96, 0.98, 1.0, 1.0)
-			amb_energy = 0.68
-			bg_color = Color(0.46, 0.76, 0.96, 1.0)
-			sun_rot = Vector3(-62.0, -10.0, 0.0)
-			sun_col = Color(1.0, 0.99, 0.95, 1.0)
-			sun_energy = 0.35
-			sun_shadow_op = 0.64
-			sh_offset = Vector3(-0.04, 0.0, -0.06)
+			amb_color = Color(0.90, 0.91, 0.86, 1.0)
+			amb_energy = 0.54
+			bg_color = Color(0.50, 0.68, 0.80, 1.0)
+			sun_rot = Vector3(-56.0, -18.0, 0.0)
+			sun_col = Color(1.0, 0.95, 0.84, 1.0)
+			sun_energy = 0.34
+			sun_shadow_op = 0.72
+			sh_offset = Vector3(-0.08, 0.0, -0.06)
 			sh_alpha = 0.90
 			light_factor = 0.0
 		"SORE":
-			amb_color = Color(0.96, 0.78, 0.64, 1.0)
-			amb_energy = 0.56
-			bg_color = Color(0.84, 0.56, 0.44, 1.0)
-			sun_rot = Vector3(-33.0, 38.0, 0.0)
-			sun_col = Color(1.0, 0.68, 0.38, 1.0)
-			sun_energy = 0.42
-			sun_shadow_op = 0.62
+			amb_color = Color(0.92, 0.76, 0.62, 1.0)
+			amb_energy = 0.52
+			bg_color = Color(0.80, 0.56, 0.44, 1.0)
+			sun_rot = Vector3(-31.0, 38.0, 0.0)
+			sun_col = Color(1.0, 0.72, 0.44, 1.0)
+			sun_energy = 0.40
+			sun_shadow_op = 0.70
 			sh_offset = Vector3(0.22, 0.0, -0.10)
-			sh_alpha = 0.84
+			sh_alpha = 0.86
 			light_factor = 0.35
 		"MALAM":
 			amb_color = Color(0.38, 0.46, 0.72, 1.0)

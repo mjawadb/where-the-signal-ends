@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76B6D4"/>
+      <stop offset="100%" stop-color="#D4ECDF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="110" fill="url(#skyDay)"/>
+  <circle cx="122" cy="28" r="14" fill="#FFF2B2"/>
+  <circle cx="122" cy="28" r="22" fill="#FFF2B2" opacity="0.28"/>
+  <ellipse cx="46" cy="30" rx="22" ry="9" fill="#FFFFFF" opacity="0.72"/>
+  <ellipse cx="62" cy="26" rx="16" ry="8" fill="#FFFFFF" opacity="0.72"/>
+  <polygon points="18,110 44,50 70,110" fill="#3B6D4B"/>
+  <polygon points="62,110 92,42 122,110" fill="#2F5A3D"/>
+  <polygon points="108,110 134,58 160,110" fill="#386647"/>
+</svg>

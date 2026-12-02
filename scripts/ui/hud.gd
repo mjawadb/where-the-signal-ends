@@ -169,6 +169,12 @@ func _on_stress_changed(val: int) -> void:
 func _on_energy_changed(val: int) -> void:
 	energy_bar.value = val
 	energy_value_label.text = str(val)
+	if val >= 70:
+		energy_bar.modulate = Color(1.0, 1.0, 0.92, 1.0)
+	elif val >= 30:
+		energy_bar.modulate = Color(0.98, 0.86, 0.62, 1.0)
+	else:
+		energy_bar.modulate = Color(0.95, 0.52, 0.42, 1.0)
 
 
 func _on_day_changed(day: int) -> void:

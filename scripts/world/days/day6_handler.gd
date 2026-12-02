@@ -3,6 +3,7 @@ extends DayHandler
 
 var _wood_count: int = 0
 var _campfire_burning: bool = false
+var _campfire_ui: CampfireMinigame
 
 
 func enter_day() -> void:
@@ -42,18 +43,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 
 		"campfire":
 			if _wood_count >= 3 and not _campfire_burning:
-				GameManager.remove_items_matching("Kayu Bakar Hutan (3/3)")
-				_campfire_burning = true
-				InteractableProp.set_campfire_burning(props, true)
-				GameManager.set_day_phase("MALAM", "20:00", "Hari ke-6 • Malam Api Unggun")
-				apply_lighting("MALAM")
-				GameManager.change_stress(-15)
-				AudioManager.play_sfx("pickup", -2.5, 0.04)
-				GameManager.set_todo("Nikmati malam api unggun & tidur di Kabin menuju Hari ke-7!")
-				GameManager.show_dialogue("Api Unggun Perpisahan", [
-					"Api unggun menyala hangat di bawah taburan bintang! Dito, Kang Asep, Pak Budi, Bu Sari, & Bang Jaka bernyanyi bersama.",
-					"Untuk pertama kalinya setelah berbulan-bulan, kepala Raka terasa 100% ringan! (Stres -15)"
-				], Callable())
+				_start_campfire_minigame()
 				return true
 			return false
 
@@ -72,3 +62,28 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				return true
 
 	return false
+
+
+func _start_campfire_minigame() -> void:
+	if not is_instance_valid(_campfire_ui):
+		_campfire_ui = CampfireMinigame.new()
+		add_child(_campfire_ui)
+	_campfire_ui.start_minigame(func(relief: int, grade: String, used_fish: bool):
+		GameManager.remove_items_matching("Kayu Bakar Hutan (3/3)")
+		if used_fish:
+			GameManager.remove_items_matching("Ikan Segar Danau")
+		_campfire_burning = true
+		InteractableProp.set_campfire_burning(props, true)
+		GameManager.set_day_phase("MALAM", "20:00", "Hari ke-6 • Malam Api Unggun")
+		apply_lighting("MALAM")
+		GameManager.change_stress(-relief)
+		var dish := "Ikan Bakar Danau" if used_fish else "Jagung Bakar Desa"
+		GameManager.log_activity("Menyalakan Api Unggun & memasak %s (%s)" % [dish, grade])
+		AudioManager.play_sfx("pickup", -2.5, 0.04)
+		GameManager.set_todo("Masuk Kabin (-26, -7.8) untuk menulis jurnal perpisahan & tidur -> Hari ke-7!")
+		GameManager.show_dialogue("Api Unggun Perpisahan", [
+			"Api unggun menyala terang di bawah langit penuh bintang! %s buatanmu terasa %s" % [dish, grade],
+			"Dito, Kang Asep, Pak Budi, Bu Sari, Bang Jaka, & Nenek Ratna duduk melingkar tanpa satu pun yang memegang ponsel. Semua bercerita dan tertawa lepas.",
+			"Malam ini Raka akhirnya mengerti: yang dicari manusia saat lelah bukanlah kemewahan — melainkan tempat di mana ia bisa merasa hadir sepenuhnya. (Stres -%d)" % relief
+		], Callable())
+	)

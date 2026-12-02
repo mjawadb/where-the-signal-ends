@@ -21,7 +21,11 @@ const TEX_BUSH := preload("res://assets/art/props/prop_bush_flower.svg")
 const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.svg")
 
 
-func build(lighting: DayNightLighting) -> void:
+var _atmosphere: WorldAtmosphere
+
+
+func build(lighting: DayNightLighting, atmosphere: WorldAtmosphere = null) -> void:
+	_atmosphere = atmosphere
 	_build_buildings(lighting)
 	_build_village_furniture_and_fences(lighting)
 	_build_sawah_bundles(lighting)
@@ -249,6 +253,10 @@ func _add_prop(
 	sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	root.add_child(sp)
+
+	if _atmosphere != null and (node_name.begins_with("TropTree_") or node_name.begins_with("PineTree_") or node_name.begins_with("FlowerBush_")):
+		var sway_amp := 2.4 if node_name.begins_with("FlowerBush_") else 1.35
+		_atmosphere.register_sway_sprite(sp, sway_amp)
 
 	if shadow_scale != Vector3.ZERO:
 		var sh := Sprite3D.new()

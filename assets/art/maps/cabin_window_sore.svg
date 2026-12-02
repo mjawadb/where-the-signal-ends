@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110">
+  <defs>
+    <linearGradient id="skySore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5A7A"/>
+      <stop offset="55%" stop-color="#DE8A5A"/>
+      <stop offset="100%" stop-color="#F6C87A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="110" fill="url(#skySore)"/>
+  <circle cx="84" cy="54" r="18" fill="#FFE28A"/>
+  <circle cx="84" cy="54" r="28" fill="#FFBE66" opacity="0.34"/>
+  <ellipse cx="42" cy="28" rx="24" ry="8" fill="#F8C296" opacity="0.55"/>
+  <polygon points="16,110 44,52 72,110" fill="#3C3B34"/>
+  <polygon points="62,110 92,44 122,110" fill="#2E2E2A"/>
+  <polygon points="108,110 134,58 160,110" fill="#36352F"/>
+</svg>

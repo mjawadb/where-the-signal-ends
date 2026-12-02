@@ -12,7 +12,7 @@ signal time_changed(clock_text: String, sub_text: String)
 signal zone_changed(zone_label: String)
 signal phase_changed(phase: String)
 signal dialogue_requested(speaker: String, lines: Array[String], callback: Callable)
-signal boss_popup_requested(popup_count: int, duration: float, callback: Callable)
+signal boss_popup_requested(popup_count: int, duration: float, callback: Callable, difficulty: String)
 
 var current_day: int = 1
 var time_of_day: String = "Malam" # Pagi / Siang / Sore / Malam
@@ -25,6 +25,15 @@ var zone_label: String = "Kamar Raka"
 var clock_text: String = "20:45"
 var date_sub_text: String = "Malam Sebelum Cuti"
 var airplane_mode_unlocked: bool = false
+
+# Progres Jurnal & Statistik Perjalanan 7 Hari (untuk Jurnal Harian & 3 Ending)
+var daily_activities: Array[String] = []
+var journal_entries: Array[Dictionary] = []
+var journaled_days: Array[int] = []
+var talked_villagers_today: Array[String] = []
+var total_fish_caught: int = 0
+var total_boss_wins: int = 0
+var total_breath_sessions: int = 0
 
 var inventory: Array[String] = []
 var is_ui_locked: bool = false
@@ -75,12 +84,19 @@ func start_village_journey() -> void:
 	if day1_destination == "":
 		day1_destination = "Desa Wisata Sawah Lestari"
 	if stress <= 0:
-		stress = 72
+		stress = 78
 	else:
-		stress = clampi(stress - 8, 50, 78)
-	energy = 100
+		stress = clampi(stress - 4, 72, 84)
+	energy = 62
 	inventory.clear()
 	inventory.append("Bekal & Ransel Cuti")
+	daily_activities.clear()
+	journal_entries.clear()
+	journaled_days.clear()
+	talked_villagers_today.clear()
+	total_fish_caught = 0
+	total_boss_wins = 0
+	total_breath_sessions = 0
 	set_time_display("08:15", "Hari ke-2 • Tiba di Desa")
 	set_zone_display("Selatan • Jalan & Sawah", "4G")
 	day_changed.emit(current_day)
@@ -109,9 +125,64 @@ func set_day_phase(new_phase: String, new_clock: String = "", new_sub: String = 
 func advance_to_day(new_day: int) -> void:
 	current_day = new_day
 	energy = 100
+	daily_activities.clear()
+	talked_villagers_today.clear()
 	airplane_mode_unlocked = (new_day >= 5)
 	day_changed.emit(current_day)
 	energy_changed.emit(energy)
+
+
+func is_high_mood() -> bool:
+	return energy >= 70
+
+
+func is_low_mood() -> bool:
+	return energy < 30
+
+
+func apply_relax_relief(base_amount: int) -> int:
+	var total := base_amount + (1 if is_high_mood() else 0)
+	change_stress(-total)
+	return total
+
+
+func reward_villager_chat(npc_id: String) -> bool:
+	if npc_id == "" or talked_villagers_today.has(npc_id):
+		return false
+	talked_villagers_today.append(npc_id)
+	change_energy(6)
+	return true
+
+
+func log_activity(desc: String) -> void:
+	var clean := desc.strip_edges()
+	if clean != "" and not daily_activities.has(clean):
+		daily_activities.append(clean)
+
+
+func has_journaled_today() -> bool:
+	return journaled_days.has(current_day)
+
+
+func save_journal_entry(reflection_tag: String, note: String, mood_label: String) -> int:
+	if has_journaled_today():
+		return 0
+	journaled_days.append(current_day)
+	var entry := {
+		"day": current_day,
+		"activities": daily_activities.duplicate(),
+		"reflection": reflection_tag,
+		"note": note.strip_edges(),
+		"mood": mood_label,
+		"stress_after": 0,
+	}
+	# Penurunan stres seimbang (-3 s.d. -4, +1 ekstra jika Mood Tinggi)
+	var base_relief := mini(4, 2 + mini(2, daily_activities.size()))
+	var relief := apply_relax_relief(base_relief)
+	change_energy(12)
+	entry["stress_after"] = stress
+	journal_entries.append(entry)
+	return relief
 
 
 func set_time_display(new_clock: String, new_sub: String) -> void:
@@ -184,5 +255,9 @@ func show_dialogue(speaker: String, lines: Array[String], callback: Callable = C
 	dialogue_requested.emit(speaker, lines, callback)
 
 
-func trigger_boss_popup(popup_count: int = 4, duration: float = 12.0, callback: Callable = Callable()) -> void:
-	boss_popup_requested.emit(popup_count, duration, callback)
+func trigger_boss_popup(popup_count: int = 4, duration: float = 12.0, callback: Callable = Callable(), difficulty: String = "") -> void:
+	boss_popup_requested.emit(popup_count, duration, callback, difficulty)
+
+
+func trigger_boss_typing(difficulty: String = "medium", callback: Callable = Callable()) -> void:
+	boss_popup_requested.emit(0, 0.0, callback, difficulty)

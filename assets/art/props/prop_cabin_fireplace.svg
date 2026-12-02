@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260">
+  <g stroke="#1C1612" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Rustic Stone Hearth Chimney -->
+    <rect x="66" y="16" width="108" height="74" fill="#8C867B"/>
+    <rect x="34" y="90" width="172" height="156" rx="6" fill="#9E978B"/>
+    <!-- Wooden Mantel Shelf -->
+    <rect x="24" y="84" width="192" height="22" rx="4" fill="#7D4F28"/>
+    <!-- Tea Kettle on Mantel -->
+    <circle cx="164" cy="70" r="16" fill="#C95F42"/>
+    <path d="M 150 68 L 138 60" stroke="#C95F42" stroke-width="6"/>
+    <path d="M 154 56 Q 164 40 174 56" fill="none" stroke="#2B2420" stroke-width="4"/>
+    <!-- Dark Firebox Arch -->
+    <path d="M 62 246 L 62 152 Q 120 116 178 152 L 178 246 Z" fill="#2A201A"/>
+    <!-- Glowing Logs & Warm Cozy Flames -->
+    <rect x="78" y="220" width="84" height="16" rx="6" fill="#6E4424"/>
+    <path d="M 86 222 Q 92 174 120 154 Q 148 174 154 222 Z" fill="#F27228" stroke="none"/>
+    <path d="M 100 222 Q 108 186 120 172 Q 134 186 140 222 Z" fill="#FCE055" stroke="none"/>
+  </g>
+</svg>

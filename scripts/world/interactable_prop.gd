@@ -232,6 +232,13 @@ static func set_prop_active(props: Dictionary, id: String, active: bool) -> void
 		return
 	var p := props[id] as InteractableProp
 	p.visible = active
+	p._collected = not active
+	p.monitoring = active
+	p.monitorable = active
+	if not active:
+		p._highlighted = false
+		if is_instance_valid(p.prompt_label):
+			p.prompt_label.visible = false
 	var col := p.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if col != null:
 		col.disabled = not active

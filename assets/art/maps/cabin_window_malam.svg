@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110">
+  <defs>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C1428"/>
+      <stop offset="100%" stop-color="#1E2F4F"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="160" height="110" fill="url(#skyNight)"/>
+  <circle cx="24" cy="20" r="1.8" fill="#FFF7D6"/>
+  <circle cx="52" cy="14" r="1.4" fill="#FFF7D6"/>
+  <circle cx="76" cy="28" r="1.6" fill="#DCEBFF"/>
+  <circle cx="96" cy="16" r="1.3" fill="#FFF7D6"/>
+  <circle cx="140" cy="40" r="1.5" fill="#DCEBFF"/>
+  <circle cx="36" cy="40" r="1.2" fill="#DCEBFF"/>
+  <circle cx="122" cy="26" r="12" fill="#FFF2B8"/>
+  <circle cx="127" cy="23" r="10" fill="#121E38"/>
+  <polygon points="16,110 44,52 72,110" fill="#122128"/>
+  <polygon points="62,110 92,44 122,110" fill="#0D1920"/>
+  <polygon points="108,110 134,58 160,110" fill="#101E24"/>
+</svg>

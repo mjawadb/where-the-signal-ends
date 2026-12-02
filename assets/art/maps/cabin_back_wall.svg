@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340">
+  <!-- Warm Log Cabin Back Wall with Transparent Window Cutout (x=324..476, y=66..168) -->
+  <!-- Top & bottom full-width log rows -->
+  <g stroke="#5C391E" stroke-width="4">
+    <rect x="0" y="0" width="800" height="48" fill="#98653C"/>
+    <!-- Row 2 (y=48..96) split around window -->
+    <rect x="0" y="48" width="324" height="48" fill="#8F5E36"/>
+    <rect x="476" y="48" width="324" height="48" fill="#8F5E36"/>
+    <rect x="324" y="48" width="152" height="18" fill="#8F5E36"/>
+    <!-- Row 3 (y=96..144) split around window -->
+    <rect x="0" y="96" width="324" height="48" fill="#9A673E"/>
+    <rect x="476" y="96" width="324" height="48" fill="#9A673E"/>
+    <!-- Row 4 (y=144..192) split around window -->
+    <rect x="0" y="144" width="324" height="48" fill="#8D5C35"/>
+    <rect x="476" y="144" width="324" height="48" fill="#8D5C35"/>
+    <rect x="324" y="168" width="152" height="24" fill="#8D5C35"/>
+    <!-- Lower full-width rows -->
+    <rect x="0" y="192" width="800" height="48" fill="#96633A"/>
+    <rect x="0" y="240" width="800" height="48" fill="#8B5A33"/>
+    <rect x="0" y="288" width="800" height="52" fill="#6E4626"/>
+  </g>
+  <!-- Rustic Cabin Window Frame & Curtains (glass area stays transparent for dynamic sky!) -->
+  <g stroke="#241911" stroke-width="6" stroke-linejoin="round">
+    <rect x="312" y="54" width="176" height="126" rx="6" fill="none" stroke="#6B4425" stroke-width="14"/>
+    <rect x="312" y="54" width="176" height="126" rx="6" fill="none" stroke="#241911" stroke-width="5"/>
+    <line x1="400" y1="64" x2="400" y2="170" stroke="#5A391E" stroke-width="6"/>
+    <line x1="322" y1="118" x2="478" y2="118" stroke="#5A391E" stroke-width="6"/>
+    <!-- Cozy Plaid Curtains -->
+    <path d="M 304 54 L 348 54 L 332 178 L 304 178 Z" fill="#C95F42"/>
+    <path d="M 452 54 L 496 54 L 496 178 L 468 178 Z" fill="#C95F42"/>
+  </g>
+  <!-- Framed Mountain Photo -->
+  <rect x="572" y="84" width="90" height="66" rx="5" fill="#5A391E" stroke="#1E1610" stroke-width="4"/>
+  <rect x="582" y="94" width="70" height="46" fill="#D5E8D4" stroke="none"/>
+  <polygon points="582,140 608,108 634,140" fill="#4F8A54" stroke="none"/>
+  <polygon points="614,140 636,114 652,140" fill="#3A6E42" stroke="none"/>
+</svg>

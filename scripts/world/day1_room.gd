@@ -21,6 +21,11 @@ extends Node3D
 func _ready() -> void:
 	GameManager.reset_day1()
 	AudioManager.play_bgm_room()
+	var atmo := WorldAtmosphere.new()
+	atmo.name = "RoomAtmosphere"
+	add_child(atmo)
+	atmo.setup(null, self)
+	atmo.set_fixed_preset("ROOM_DAY1")
 	transition_layer.visible = false
 	transition_rect.modulate.a = 0.0
 	transition_box.visible = false
@@ -33,6 +38,11 @@ func _ready() -> void:
 	prop_window.interacted.connect(_on_prop_interacted)
 
 	laptop_ui.van_rented.connect(_on_van_rented)
+
+	if OS.is_debug_build():
+		var dev_menu := DevDebugMenu.new()
+		add_child(dev_menu)
+		dev_menu.setup(self)
 
 	await get_tree().create_timer(0.35).timeout
 	GameManager.show_dialogue("Raka", [
@@ -98,8 +108,7 @@ func _on_van_rented(destination: String) -> void:
 			"Sip! Mobil van untuk ke " + destination + " sudah beres dipesan buat besok pagi!",
 			"Tunggu... kok HP di kanan tiba-tiba bergetar terus?! Oh tidak, Pak Hendra!!"
 		], func():
-			var n := randi_range(4, 7)
-			GameManager.trigger_boss_popup(n, 10.0 + float(n) * 0.9, _on_tutorial_popup_finished)
+			GameManager.trigger_boss_typing("easy", _on_tutorial_popup_finished)
 		)
 	else:
 		GameManager.show_dialogue("Raka", [
