@@ -1,9 +1,11 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/port_mc_stressed.png" id="2_port"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/icon_plus_stress.svg" id="3_plus"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/icon_smile_energy.svg" id="4_smile"]
+[ext_resource type="FontFile" path="res://assets/fonts/FredokaBold.ttf" id="5_fbold"]
+[ext_resource type="FontFile" path="res://assets/fonts/FredokaMedium.ttf" id="6_fmed"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topframe"]
 bg_color = Color(0.89, 0.78, 0.62, 1)
@@ -228,15 +230,17 @@ theme_override_constants/separation = 2
 
 [node name="CardSubtitle" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_fonts/font = ExtResource("6_fmed")
+theme_override_font_sizes/font_size = 12
 text = "Kartu Cuti Karyawan"
 horizontal_alignment = 1
 
 [node name="CardName" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.06, 0.06, 0.06, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_fonts/font = ExtResource("5_fbold")
+theme_override_font_sizes/font_size = 19
 text = "Raka"
 horizontal_alignment = 1
 
@@ -303,7 +307,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_valbox")
 [node name="StressValueLabel" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/StressRow/ValBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
 theme_override_font_sizes/font_size = 13
 text = "85"
 horizontal_alignment = 2
@@ -338,7 +342,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_valbox")
 [node name="EnergyValueLabel" type="Label" parent="Root/TopLeftHBox/IDCardPanel/VBox/BodyHBox/StatsVBox/EnergyRow/ValBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
 theme_override_font_sizes/font_size = 13
 text = "90"
 horizontal_alignment = 2
@@ -375,7 +379,8 @@ anchor_bottom = 1.0
 offset_top = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_fonts/font = ExtResource("5_fbold")
 theme_override_font_sizes/font_size = 38
 text = "1"
 horizontal_alignment = 1
@@ -500,13 +505,18 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
 offset_top = -72.0
-offset_right = 176.0
+offset_right = 182.0
 offset_bottom = -18.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
-theme_override_font_sizes/font_size = 14
+focus_mode = 0
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_colors/font_pressed_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_colors/font_focus_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_bagbtn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bagbtn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bagbtn")
 text = "Tas Cuti (0)"
 
 [node name="BagPanel" type="PanelContainer" parent="Root"]
@@ -528,14 +538,16 @@ theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Root/BagPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_color = Color(0.243, 0.173, 0.137, 1)
+theme_override_fonts/font = ExtResource("5_fbold")
 theme_override_font_sizes/font_size = 14
 text = "Isi Tas Cuti:"
 
 [node name="BagListLabel" type="Label" parent="Root/BagPanel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_colors/font_color = Color(0.290, 0.208, 0.145, 1)
+theme_override_fonts/font = ExtResource("6_fmed")
 theme_override_font_sizes/font_size = 13
 text = "(Tas masih kosong)"
 autowrap_mode = 2
@@ -573,27 +585,28 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.84, 0.90, 0.98, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 text = "Kamar Raka"
+clip_text = true
 
 [node name="SignalBadge" type="Label" parent="Root/PhonePanel/VBox/TopStatus"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.25, 0.22, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "4G"
 
 [node name="BigClock" type="Label" parent="Root/PhonePanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.82, 0.96, 1)
+theme_override_colors/font_color = Color(0.76, 0.86, 0.98, 1)
 theme_override_font_sizes/font_size = 34
 text = "20:45"
 horizontal_alignment = 1
 
 [node name="DateSub" type="Label" parent="Root/PhonePanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.66, 0.74, 0.85, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.72, 0.80, 0.90, 1)
+theme_override_font_sizes/font_size = 12
 text = "Malam Sebelum Cuti"
 horizontal_alignment = 1
 
@@ -604,18 +617,20 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_todocard")
 
 [node name="VBox" type="VBoxContainer" parent="Root/PhonePanel/VBox/TodoCard"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
 
 [node name="Header" type="Label" parent="Root/PhonePanel/VBox/TodoCard/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.32, 0.45, 0.35, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.26, 0.44, 0.30, 1)
+theme_override_fonts/font = ExtResource("5_fbold")
+theme_override_font_sizes/font_size = 12
 text = "To-Do Cuti Hari 1:"
 
 [node name="TodoLabel" type="Label" parent="Root/PhonePanel/VBox/TodoCard/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_color = Color(0.290, 0.208, 0.145, 1)
+theme_override_fonts/font = ExtResource("6_fmed")
 theme_override_font_sizes/font_size = 13
 text = "Buka Laptop: Cari tujuan & sewa van"
 autowrap_mode = 2
@@ -624,6 +639,6 @@ autowrap_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.56, 0.50, 1)
 theme_override_font_sizes/font_size = 11
-text = "Sinyal penuh — hati-hati spam bos!"
+text = "Sinyal penuh, hati-hati spam bos!"
 horizontal_alignment = 1
 autowrap_mode = 2

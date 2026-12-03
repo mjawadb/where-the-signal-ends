@@ -81,7 +81,7 @@ func _count_words(raw: String) -> int:
 
 func _refresh_content() -> void:
 	var day := GameManager.current_day
-	_day_hdr.text = "BUKU HARIAN RAKA — HARI KE-%d" % day
+	_day_hdr.text = "BUKU HARIAN RAKA | HARI KE-%d" % day
 	_prompt_lbl.text = str(DAY_PROMPTS.get(day, "Tuliskan refleksi bebas tentang perjalanan & perasaanmu hari ini..."))
 
 	# 1. Isi ringkasan kegiatan hari ini sebagai bahan inspirasi menulis

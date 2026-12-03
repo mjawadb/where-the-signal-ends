@@ -143,7 +143,16 @@ static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_inter
 	# Utara: Danau, Overlook, Koleksi & Gubuk Hutan
 	_spawn_one(props, root, lighting, on_interacted, "npc_kang_asep", Vector3(13.8, 0.0, -32.0), "[E] Bicara ke Kang Asep", TEX_KANG_ASEP, 0.0058, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
 	_spawn_one(props, root, lighting, on_interacted, "lake_dock", Vector3(21.5, 0.0, -32.0), "[E] Mancing di Dermaga Danau", null, 0.005, 0.0, Vector3.ZERO, 0.0)
-	_spawn_one(props, root, lighting, on_interacted, "overlook", Vector3(2.0, 0.0, -45.2), "[E] Nikmati Pemandangan Puncak", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "overlook", Vector3(2.0, 0.0, -45.2), "[E] Duduk & Nikmati Puncak", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+
+	# Seluruh Bangku Kayu lainnya di Desa, Tepi Sungai, & Bukit Kabin (bisa duduk & masuk POV Raka!)
+	_spawn_one(props, root, lighting, on_interacted, "bench_0", Vector3(-3.4, 0.0, 37.3), "[E] Duduk di Bangku Alun-Alun", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_1", Vector3(3.4, 0.0, 37.3), "[E] Duduk di Bangku Alun-Alun", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_2", Vector3(-11.0, 0.0, 41.7), "[E] Duduk di Bangku Taman", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_3", Vector3(15.5, 0.0, 41.7), "[E] Duduk di Bangku Taman", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_4", Vector3(-6.8, 0.0, 22.9), "[E] Duduk di Bangku Tepi Sungai", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_5", Vector3(7.2, 0.0, 22.9), "[E] Duduk di Bangku Tepi Sungai", null, 0.005, 0.0, Vector3.ZERO, 0.0)
+	_spawn_one(props, root, lighting, on_interacted, "bench_6", Vector3(-21.2, 0.0, -9.8), "[E] Duduk di Bangku Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 
 	var tea_pts: Array[Vector3] = [Vector3(-26.0, 0.0, -28.0), Vector3(-12.0, 0.0, -36.0), Vector3(2.0, 0.0, -34.0)]
 	for i in range(tea_pts.size()):

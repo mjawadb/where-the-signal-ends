@@ -20,7 +20,7 @@ func enter_day() -> void:
 
 func can_sleep() -> Dictionary:
 	if not _campfire_burning:
-		return {"allowed": false, "reason": "Kumpulkan 3 Kayu Bakar Hutan dan nyalakan Api Unggun Perpisahan di (-19, -8) malam ini!"}
+		return {"allowed": false, "reason": "Kumpulkan 3 Kayu Bakar Hutan dan nyalakan Api Unggun Perpisahan di depan kabin malam ini!"}
 	return {"allowed": true, "reason": ""}
 
 
@@ -36,7 +36,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 		"npc_dito":
 			if _wood_count >= 3 and not _campfire_burning:
 				GameManager.show_dialogue("Dito", [
-					"Kayu bakarnya pas sekali! Langsung nyalakan api unggun di (-19, -8) agar semua bisa kumpul malam ini!"
+					"Kayu bakarnya pas sekali! Langsung nyalakan api unggun di depan kabin agar semua bisa kumpul malam ini!"
 				], Callable())
 				return true
 			return false
@@ -56,7 +56,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 					GameManager.add_item("Kayu Bakar Hutan (3/3)")
 					GameManager.set_day_phase("SORE", "17:20", "Hari ke-6 • Persiapan Api Unggun")
 					apply_lighting("SORE")
-					GameManager.set_todo("Nyalakan Api Unggun di Bukit Kabin (-19, -8)!")
+					GameManager.set_todo("Nyalakan Api Unggun Perpisahan di Bukit Kabin!")
 				else:
 					GameManager.set_todo("Kumpulkan Kayu Bakar Hutan (%d/3)" % _wood_count)
 				return true
@@ -80,10 +80,10 @@ func _start_campfire_minigame() -> void:
 		var dish := "Ikan Bakar Danau" if used_fish else "Jagung Bakar Desa"
 		GameManager.log_activity("Menyalakan Api Unggun & memasak %s (%s)" % [dish, grade])
 		AudioManager.play_sfx("pickup", -2.5, 0.04)
-		GameManager.set_todo("Masuk Kabin (-26, -7.8) untuk menulis jurnal perpisahan & tidur -> Hari ke-7!")
+		GameManager.set_todo("Masuk Kabin untuk menulis jurnal perpisahan & tidur -> Hari ke-7!")
 		GameManager.show_dialogue("Api Unggun Perpisahan", [
 			"Api unggun menyala terang di bawah langit penuh bintang! %s buatanmu terasa %s" % [dish, grade],
 			"Dito, Kang Asep, Pak Budi, Bu Sari, Bang Jaka, & Nenek Ratna duduk melingkar tanpa satu pun yang memegang ponsel. Semua bercerita dan tertawa lepas.",
-			"Malam ini Raka akhirnya mengerti: yang dicari manusia saat lelah bukanlah kemewahan — melainkan tempat di mana ia bisa merasa hadir sepenuhnya. (Stres -%d)" % relief
+			"Malam ini Raka akhirnya mengerti: yang dicari manusia saat lelah bukanlah kemewahan, melainkan tempat di mana ia bisa merasa hadir sepenuhnya. (Stres -%d)" % relief
 		], Callable())
 	)

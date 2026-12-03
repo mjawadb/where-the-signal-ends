@@ -269,7 +269,7 @@ func _process(delta: float) -> void:
 	var remain_ratio := _time_left / maxf(1.0, timer_bar.max_value)
 	if not _in_overload and remain_ratio <= _config.overload_ratio and _config.id != "easy":
 		_in_overload = true
-		_hint_label.text = "!! BOS NGAMUK — OVERLOAD SURGE! KECEPATAN & SPAM MENINGKAT !!"
+		_hint_label.text = "!! BOS NGAMUK! OVERLOAD SURGE, KECEPATAN & SPAM MENINGKAT !!"
 		_hint_label.add_theme_color_override("font_color", Color(1.0, 0.36, 0.32))
 		_set_shader_params(1.0, 0.014, 0.0, 0.36)
 		_trigger_shake(0.45)
@@ -465,7 +465,7 @@ func _on_airplane_pressed() -> void:
 	_hint_bar.visible = false
 	_airplane_button.visible = false
 	_result_banner.visible = false
-	GameManager.change_stress(-10)
+	GameManager.change_stress(-6)
 	GameManager.change_energy(15)
 	_set_shader_params(0.0, 0.0, 0.0, 0.0)
 	AudioManager.stop_boss_bgm()
@@ -492,14 +492,23 @@ func _finish_round() -> void:
 	_result_banner.visible = true
 	if passed:
 		GameManager.total_boss_wins += 1
+		var clean_clear: bool = _score.score >= _score.min_score * 2
+		if not clean_clear:
+			GameManager.change_stress(1)
 		GameManager.change_energy(-6)
-		GameManager.log_activity("Menghalau spam bos tanpa stres tambahan")
+		GameManager.log_activity("Menghalau spam bos meski sempat terganggu")
 		AudioManager.play_sfx("boss_win", -1.0, 0.02)
-		_result_title.text = "TARGET TERCAPAI! (+0 STRES)"
+		if clean_clear:
+			_result_title.text = "SPAM TERHALAU SEMPURNA! (+0 STRES)"
+			_result_sub.text = "Level %s  |  Skor: %d / %d  |  Max Streak: %d\nRespon cepatmu menjaga fokus tetap tenang (+0 Stres)!" % [
+				_config.display_name, _score.score, _score.min_score, _score.max_streak
+			]
+		else:
+			_result_title.text = "SPAM TERHALAU!"
+			_result_sub.text = "Level %s  |  Skor: %d / %d  |  Max Streak: %d\nBerhasil ditahan, tapi gangguan kerja tetap bikin sedikit tegang (+1 Stres)." % [
+				_config.display_name, _score.score, _score.min_score, _score.max_streak
+			]
 		_result_title.add_theme_color_override("font_color", Color(0.16, 0.66, 0.34))
-		_result_sub.text = "Level %s  |  Skor: %d / %d  |  Max Streak: %d\nKepala tetap tenang menghadapi spam bos!" % [
-			_config.display_name, _score.score, _score.min_score, _score.max_streak
-		]
 		var tw := create_tween()
 		tw.tween_interval(1.45)
 		tw.tween_callback(_end_recovery.bind(true))

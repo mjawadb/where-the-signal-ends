@@ -48,6 +48,7 @@ func _setup_portrait_layout() -> void:
 	panel.remove_child(orig_vbox)
 	var hbox := HBoxContainer.new()
 	hbox.name = "ContentHBox"
+	hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_theme_constant_override("separation", 16)
 	panel.add_child(hbox)
 
@@ -58,7 +59,7 @@ func _setup_portrait_layout() -> void:
 	_portrait_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_portrait_style = StyleBoxFlat.new()
 	_portrait_style.bg_color = Color(0.92, 0.88, 0.78)
-	_portrait_style.border_color = Color(0.08, 0.08, 0.08)
+	_portrait_style.border_color = Color(0.243, 0.173, 0.137)
 	_portrait_style.set_border_width_all(3)
 	_portrait_style.set_corner_radius_all(12)
 	_portrait_style.set_content_margin_all(4)

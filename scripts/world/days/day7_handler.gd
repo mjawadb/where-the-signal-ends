@@ -10,11 +10,11 @@ func enter_day() -> void:
 
 	GameManager.set_day_phase("PAGI", "09:00", "Hari ke-7 • Kepulangan")
 	apply_lighting("PAGI")
-	GameManager.set_todo("Pamitan ke Dito / warga lalu pulang naik Van di Selatan (-14, 51)")
+	GameManager.set_todo("Pamitan ke Dito / warga lalu pulang naik Van di Selatan")
 
 
 func can_sleep() -> Dictionary:
-	return {"allowed": false, "reason": "Hari ke-7 waktunya berkemas pulang! Berjalanlah ke Van di Jalan Raya Selatan (-14, 51.5)."}
+	return {"allowed": false, "reason": "Hari ke-7 waktunya berkemas pulang! Berjalanlah ke Van di Jalan Raya Selatan."}
 
 
 func handle_interaction(prop_id: String, _prop_node: Node) -> bool:

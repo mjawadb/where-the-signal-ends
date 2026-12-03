@@ -47,6 +47,21 @@ var day1_window_checked: bool = false
 var day1_boss_tutorial_done: bool = false
 
 
+func _ready() -> void:
+	# Pasang NunitoSemiBold sebagai fallback simbol untuk seluruh ketebalan Fredoka (500/600/700)
+	var fallback_font := load("res://assets/fonts/NunitoSemiBold.ttf") as Font
+	if fallback_font != null:
+		var fb: Array[Font] = [fallback_font]
+		for fpath: String in [
+			"res://assets/fonts/FredokaMedium.ttf",
+			"res://assets/fonts/FredokaSemiBold.ttf",
+			"res://assets/fonts/FredokaBold.ttf",
+		]:
+			var ff := load(fpath) as FontFile
+			if ff != null:
+				ff.fallbacks = fb
+
+
 func reset_day1() -> void:
 	current_day = 1
 	time_of_day = "Malam"
@@ -84,9 +99,9 @@ func start_village_journey() -> void:
 	if day1_destination == "":
 		day1_destination = "Desa Wisata Sawah Lestari"
 	if stress <= 0:
-		stress = 78
+		stress = 80
 	else:
-		stress = clampi(stress - 4, 72, 84)
+		stress = clampi(stress, 76, 84)
 	energy = 62
 	inventory.clear()
 	inventory.append("Bekal & Ransel Cuti")
@@ -133,7 +148,7 @@ func advance_to_day(new_day: int) -> void:
 
 
 func is_high_mood() -> bool:
-	return energy >= 70
+	return energy >= 75
 
 
 func is_low_mood() -> bool:
@@ -141,7 +156,8 @@ func is_low_mood() -> bool:
 
 
 func apply_relax_relief(base_amount: int) -> int:
-	var total := base_amount + (1 if is_high_mood() else 0)
+	var bonus := 1 if (is_high_mood() and base_amount >= 2) else 0
+	var total := base_amount + bonus
 	change_stress(-total)
 	return total
 
@@ -176,8 +192,8 @@ func save_journal_entry(reflection_tag: String, note: String, mood_label: String
 		"mood": mood_label,
 		"stress_after": 0,
 	}
-	# Penurunan stres seimbang (-3 s.d. -4, +1 ekstra jika Mood Tinggi)
-	var base_relief := mini(4, 2 + mini(2, daily_activities.size()))
+	# Penurunan stres seimbang (-2, atau -3 jika Semangat Tinggi >= 75)
+	var base_relief := 2
 	var relief := apply_relax_relief(base_relief)
 	change_energy(12)
 	entry["stress_after"] = stress

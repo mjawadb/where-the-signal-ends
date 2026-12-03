@@ -116,7 +116,7 @@ func _refresh_labels() -> void:
 		Phase.HOLD:
 			_phase_lbl.text = "TAHAN SEJENAK..."
 			_phase_lbl.add_theme_color_override("font_color", Color(0.76, 0.54, 0.12))
-			_sub_lbl.text = "Tetap tahan [SPASI] — rasakan aroma teh hangat"
+			_sub_lbl.text = "Tetap tahan [SPASI], rasakan aroma teh hangat"
 		Phase.EXHALE:
 			_phase_lbl.text = "HEMBUSKAN LEGA..."
 			_phase_lbl.add_theme_color_override("font_color", Color(0.24, 0.48, 0.72))

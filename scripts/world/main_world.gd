@@ -44,6 +44,8 @@ var _current_zone: String = ""
 var _boss_cooldown: float = 16.0
 var _atmosphere: WorldAtmosphere
 var _cabin_interior: CabinInterior
+var _overlook_pov: OverlookPOVController
+var _waypoint_hud: QuestWaypointHUD
 var _morning_overlay: CanvasLayer
 var _morning_title: Label
 var _morning_sub: Label
@@ -69,9 +71,18 @@ func _ready() -> void:
 	_cabin_interior.exited_cabin.connect(_on_exited_cabin)
 	_cabin_interior.sleep_requested.connect(_handle_cabin_sleep)
 
+	_overlook_pov = OverlookPOVController.new()
+	_overlook_pov.name = "OverlookPOVController"
+	add_child(_overlook_pov)
+	_overlook_pov.setup(self, player, cam, hud)
+
 	scenery.build(lighting, _atmosphere)
 	wildlife.populate(lighting)
 	_props = InteractableProp.spawn_world_props(interactables_root, lighting, _on_prop_interacted)
+	_waypoint_hud = QuestWaypointHUD.new()
+	_waypoint_hud.name = "QuestWaypointHUD"
+	add_child(_waypoint_hud)
+	_waypoint_hud.setup(self, player, cam, _props)
 	_build_morning_banner_ui()
 
 	AudioManager.play_bgm_village()
@@ -96,6 +107,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_instance_valid(_cabin_interior) and _cabin_interior.is_inside_cabin():
 		return
+	if is_instance_valid(_overlook_pov) and _overlook_pov.is_active():
+		return
 
 	var target_cam := Vector3(
 		clampf(player.global_position.x, -43.0, 43.0),
@@ -112,10 +125,19 @@ func _process(delta: float) -> void:
 	if not GameManager.is_ui_locked and not airplane_active:
 		_boss_cooldown -= delta
 		if _boss_cooldown <= 0.0 and GameManager.day_phase != "MALAM":
-			if _current_zone == "SELATAN":
+			if GameManager.current_day >= 5 and not airplane_triggered and _current_zone != "UTARA":
+				# Pastikan momen klimaks Mode Pesawat Hari ke-5 pasti terpicu di zona mana pun yg masih ada sinyal!
+				_trigger_village_boss_spam(false)
+			elif _current_zone == "SELATAN":
 				_trigger_village_boss_spam(false)
 			elif _current_zone == "LEMBAH_SUNGAI" and randf() < 0.35:
 				_trigger_village_boss_spam(true)
+			elif _current_zone == "BUKIT_KABIN":
+				# Sinyal 1 bar: masih bisa sesekali tembus spam bos, tapi sangat jarang & level ringan!
+				if randf() < 0.14:
+					_trigger_village_boss_spam(true, true)
+				else:
+					_boss_cooldown = randf_range(32.0, 46.0)
 			else:
 				_boss_cooldown = 18.0
 
@@ -123,20 +145,20 @@ func _process(delta: float) -> void:
 func _update_player_zone(force: bool) -> void:
 	var p := player.global_position
 	var next_zone := "SELATAN"
-	var z_label := "Selatan • Jalan & Alun-Alun"
+	var z_label := "Desa Selatan"
 	var sig := "4G"
 
 	if p.z < -18.0 or (p.z < -12.0 and p.x > 6.0):
 		next_zone = "UTARA"
-		z_label = "Utara • Hutan Lebat & Danau"
+		z_label = "Hutan & Danau"
 		sig = "No Service"
 	elif p.z <= 4.0 and p.x < 6.0:
 		next_zone = "BUKIT_KABIN"
-		z_label = "Bukit Kabin Terpencil"
+		z_label = "Bukit Kabin"
 		sig = "1 Bar"
 	elif p.z <= 20.0:
 		next_zone = "LEMBAH_SUNGAI"
-		z_label = "Lembah & Jembatan Sungai"
+		z_label = "Lembah Sungai"
 		sig = "2 Bar"
 
 	if airplane_active:
@@ -147,8 +169,8 @@ func _update_player_zone(force: bool) -> void:
 		GameManager.set_zone_display(z_label, sig)
 
 
-func _trigger_village_boss_spam(weak_signal: bool = false) -> void:
-	_boss_cooldown = randf_range(34.0, 48.0)
+func _trigger_village_boss_spam(weak_signal: bool = false, very_weak: bool = false) -> void:
+	_boss_cooldown = randf_range(58.0, 78.0) if very_weak else randf_range(34.0, 48.0)
 	if GameManager.current_day >= 5 and not airplane_triggered:
 		airplane_triggered = true
 		GameManager.airplane_mode_unlocked = true
@@ -159,7 +181,6 @@ func _trigger_village_boss_spam(weak_signal: bool = false) -> void:
 			GameManager.trigger_boss_typing("extreme", func(_ok: bool):
 				airplane_active = true
 				_update_player_zone(true)
-				GameManager.change_stress(-5)
 				GameManager.show_dialogue("Raka", [
 					"Mode Pesawat aktif! Notifikasi kerja terputus total.",
 					"Sekarang sore hari di desa terasa jauh lebih ringan!"
@@ -168,7 +189,9 @@ func _trigger_village_boss_spam(weak_signal: bool = false) -> void:
 		)
 	else:
 		var diff := ""
-		if weak_signal:
+		if very_weak:
+			diff = "easy"
+		elif weak_signal:
 			diff = "easy" if GameManager.current_day <= 3 else "medium"
 		GameManager.trigger_boss_typing(diff, Callable())
 
@@ -249,7 +272,7 @@ func _on_prop_interacted(prop_id: String, prop_node: Node) -> void:
 			AudioManager.play_sfx("interact", -3.0, 0.08)
 			if not _petted_oyen_today:
 				_petted_oyen_today = true
-				var oyen_rel := GameManager.apply_relax_relief(2)
+				var oyen_rel := GameManager.apply_relax_relief(1)
 				GameManager.change_energy(10)
 				GameManager.log_activity("Mengelus Si Oyen di teras Kabin")
 				GameManager.show_dialogue("Si Oyen", [
@@ -266,21 +289,17 @@ func _on_prop_interacted(prop_id: String, prop_node: Node) -> void:
 			], Callable())
 		"lake_dock":
 			start_daily_fishing(Callable())
-		"overlook":
-			if not _visited_overlook_today:
+		"overlook", "bench_0", "bench_1", "bench_2", "bench_3", "bench_4", "bench_5", "bench_6":
+			var is_first_sit := not _visited_overlook_today
+			var ov_rel := 0
+			if is_first_sit:
 				_visited_overlook_today = true
 				AudioManager.play_sfx("pickup", -4.0, 0.04)
-				var ov_rel := GameManager.apply_relax_relief(3)
+				ov_rel = GameManager.apply_relax_relief(2)
 				GameManager.change_energy(8)
-				GameManager.log_activity("Menikmati pemandangan damai Puncak Hutan Utara")
-				GameManager.show_dialogue("Puncak Hutan Utara", [
-					"Dari sini terlihat bentangan pohon pinus, kabin kecil, hingga desa di kejauhan...",
-					"Di tempat tanpa sinyal, dunia justru terasa paling utuh. (Stres -%d, Semangat +8)" % ov_rel
-				], Callable())
-			else:
-				GameManager.show_dialogue("Puncak Hutan Utara", [
-					"Angin puncak bertiup sejuk. Kamu sudah cukup menikmati pemandangan hari ini."
-				], Callable())
+				GameManager.log_activity("Duduk santai menikmati pemandangan desa di bangku kayu")
+			var pov_lines := OverlookPOVController.get_phase_monologue(prop_id, GameManager.day_phase, is_first_sit, ov_rel)
+			enter_bench_pov(prop_id, "Raka", pov_lines)
 		"warung_meal", "cabin_meal":
 			var place_name := "Meja Warung Bu Sari" if prop_id == "warung_meal" else "Meja Makan Kabin"
 			if not can_eat_now():
@@ -289,11 +308,11 @@ func _on_prop_interacted(prop_id: String, prop_node: Node) -> void:
 			else:
 				mark_meal_eaten()
 				AudioManager.play_sfx("pickup", -4.0, 0.05)
-				GameManager.change_energy(35)
-				GameManager.change_stress(-2)
+				GameManager.change_energy(32)
+				GameManager.change_stress(-1)
 				GameManager.log_activity("Makan hangat santai di " + place_name)
 				GameManager.show_dialogue("Raka", [
-					"Makan hangat di " + place_name + " tanpa terburu-buru rapat... tenaga langsung pulih! (Stres -2, Semangat +35)"
+					"Makan hangat di " + place_name + " tanpa terburu-buru rapat... tenaga langsung pulih! (Stres -1, Semangat +32)"
 				], Callable())
 
 
@@ -317,14 +336,14 @@ func start_daily_fishing(on_after_catch: Callable = Callable()) -> void:
 			_fishes_caught_today += 1
 			GameManager.total_fish_caught += 1
 			AudioManager.play_sfx("fish_catch", -1.5, 0.04)
-			var fish_rel := GameManager.apply_relax_relief(3)
+			var fish_rel := GameManager.apply_relax_relief(2)
 			GameManager.change_energy(-4)
 			GameManager.add_item("Ikan Segar Danau")
 			GameManager.log_activity("Memancing santai di Danau Ranu Asri (%d/2)" % _fishes_caught_today)
 			if on_after_catch.is_valid():
 				on_after_catch.call()
 			else:
-				var bonus_txt := " (Bonus Semangat Tinggi!)" if fish_rel > 3 else ""
+				var bonus_txt := " (Bonus Semangat Tinggi!)" if fish_rel > 2 else ""
 				GameManager.show_dialogue("Dermaga Ranu Asri", [
 					"SPLASH!! Ikan segar berhasil ditarik! Suara gemericik air membuat kepala lebih adem. (Stres -%d%s | Mancing %d/2 hari ini)" % [fish_rel, bonus_txt, _fishes_caught_today]
 				], Callable())
@@ -373,6 +392,24 @@ func mark_overlook_visited() -> void:
 	_visited_overlook_today = true
 
 
+func enter_bench_pov(bench_id: String, speaker: String, lines: Array, on_after_dialogue: Callable = Callable(), on_stand_up: Callable = Callable()) -> void:
+	if _props.has(bench_id):
+		var bp := _props[bench_id] as InteractableProp
+		if is_instance_valid(bp):
+			bp.set_highlighted(false)
+	var typed_lines: Array[String] = []
+	for line in lines:
+		typed_lines.append(str(line))
+	if is_instance_valid(_overlook_pov):
+		_overlook_pov.enter_bench_pov(bench_id, speaker, typed_lines, on_after_dialogue, on_stand_up)
+	else:
+		GameManager.show_dialogue(speaker, typed_lines, on_after_dialogue)
+
+
+func enter_overlook_pov(speaker: String, lines: Array, on_after_dialogue: Callable = Callable(), on_stand_up: Callable = Callable()) -> void:
+	enter_bench_pov("overlook", speaker, lines, on_after_dialogue, on_stand_up)
+
+
 func set_world_stress_mood(level: float, duration: float = 0.9, dizzy: float = 0.0) -> void:
 	if is_instance_valid(_atmosphere):
 		_atmosphere.set_stress_mood(level, duration, dizzy)
@@ -383,10 +420,10 @@ func _on_world_stress_changed(new_stress: int) -> void:
 	# Jangan timpa efek pusing khusus awal Hari ke-2 sebelum ketemu Pak Budi
 	if GameManager.current_day == 2 and is_instance_valid(_day_handler) and _day_handler.get("is_found_pak_budi") == false:
 		return
-	# Di luar awal Hari ke-2: jika stres sangat tinggi (>65%), tampilkan efek SUMPEK saja tanpa pusing!
+	# Di luar awal Hari ke-2: jika stres sangat tinggi (>=72%, selaras musik stres tinggi), tampilkan efek SUMPEK saja tanpa pusing!
 	var sumpek := 0.0
-	if new_stress >= 65:
-		sumpek = clampf(inverse_lerp(62.0, 96.0, float(new_stress)) * 0.78, 0.0, 0.78)
+	if new_stress >= 72:
+		sumpek = clampf(inverse_lerp(70.0, 96.0, float(new_stress)) * 0.78, 0.0, 0.78)
 	set_world_stress_mood(sumpek, 0.9, 0.0)
 
 
@@ -421,7 +458,7 @@ func _advance_to_next_day(next_day: int) -> void:
 		4: "Menyusuri jejak malam bersama Pak RT menuju hutan utara",
 		5: "Memutus notifikasi kerja & mengembalikan kedamaian warga",
 		6: "Malam terakhir bersama di bawah cahaya bintang",
-		7: "Membawa pulang ketenangan — menuju Van Selatan",
+		7: "Membawa pulang ketenangan, menuju Van Selatan",
 	}
 
 	_morning_title.text = titles.get(next_day, "HARI KE-%d" % next_day)
@@ -435,12 +472,14 @@ func _advance_to_next_day(next_day: int) -> void:
 	tw.tween_callback(func():
 		AudioManager.set_cheerful_world_override(false)
 		GameManager.advance_to_day(next_day)
-		# Sebelum Mode Pesawat aktif (Hari 3-4), notifikasi kantor yang menumpuk semalam bikin pagi masih terasa tegang!
+		# Sebelum Mode Pesawat aktif (Hari 3-5), notifikasi kantor yang menumpuk semalam memberi tekanan ringan terukur
 		if next_day == 3:
-			GameManager.change_stress(8)
+			GameManager.change_stress(3)
 		elif next_day == 4:
-			GameManager.change_stress(10)
-		else:
+			GameManager.change_stress(4)
+		elif next_day == 5:
+			GameManager.change_stress(2)
+		elif next_day == 7:
 			GameManager.change_stress(-2)
 		_setup_day_state(next_day)
 	)

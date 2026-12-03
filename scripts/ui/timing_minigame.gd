@@ -89,14 +89,14 @@ func _on_hit_pressed() -> void:
 		"OKAY":
 			AudioManager.play_sfx("ui_click", -3.5, 0.06)
 			_track_view.trigger_flash(Color(0.98, 0.80, 0.22))
-			_status_lbl.text = "LUMAYAN (KUNING) +%d%% — Sedikit lagi ke tengah!" % int(res["delta"])
+			_status_lbl.text = "LUMAYAN (KUNING) +%d%%! Sedikit lagi ke tengah!" % int(res["delta"])
 			_status_lbl.add_theme_color_override("font_color", Color(0.76, 0.52, 0.06))
 		_:
 			AudioManager.play_sfx("boss_notif", -4.0, 0.12)
 			_track_view.trigger_flash(Color(0.95, 0.18, 0.18))
 			_shake_track()
 			if bool(res["reset_round"]):
-				_status_lbl.text = "ZONA MERAH! Kesempatan habis — progres diulang, tetap tenang!"
+				_status_lbl.text = "ZONA MERAH! Kesempatan habis, progres diulang. Tetap tenang!"
 			else:
 				_status_lbl.text = "ZONA MERAH! Progres -22%% (Sisa kesempatan: %d)" % _model.lives
 			_status_lbl.add_theme_color_override("font_color", Color(0.84, 0.18, 0.18))

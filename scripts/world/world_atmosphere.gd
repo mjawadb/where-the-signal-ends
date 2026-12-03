@@ -5,6 +5,7 @@ extends Node
 ## Preset per fase ada di AtmospherePresets (scripts/world/atmosphere_presets.gd).
 
 const ATMO_SHADER := preload("res://shaders/world_atmosphere.gdshader")
+const FOLIAGE_WIND_SHADER := preload("res://shaders/foliage_wind.gdshader")
 const PRESETS := preload("res://scripts/world/atmosphere_presets.gd")
 
 var _shader_mat: ShaderMaterial
@@ -23,15 +24,19 @@ func setup(_p_player: Node3D, _parent_3d: Node3D) -> void:
 	_build_shader_layer()
 
 
-func register_sway_sprite(sp: Sprite3D, amplitude: float = 1.6) -> void:
-	if sp == null or not is_instance_valid(sp):
+func register_sway_sprite(sp: Sprite3D, amplitude: float = 1.6, trunk_cutoff: float = 0.56) -> void:
+	if sp == null or not is_instance_valid(sp) or sp.texture == null:
 		return
-	_sway_nodes.append({
-		"sprite": sp,
-		"amp": amplitude,
-		"speed": _rng.randf_range(1.15, 1.95),
-		"seed": _rng.randf_range(0.0, TAU),
-	})
+	# Gunakan shader angin khusus daun: batang bawah diam 100%, hanya tajuk daun atas yang bergoyang!
+	var mat := ShaderMaterial.new()
+	mat.shader = FOLIAGE_WIND_SHADER
+	mat.set_shader_parameter("albedo_tex", sp.texture)
+	mat.set_shader_parameter("trunk_cutoff", clampf(trunk_cutoff, 0.15, 0.96))
+	mat.set_shader_parameter("sway_amount", clampf(amplitude * 0.011, 0.006, 0.032))
+	mat.set_shader_parameter("flutter_amount", clampf(amplitude * 0.0032, 0.002, 0.010))
+	mat.set_shader_parameter("wind_speed", _rng.randf_range(1.15, 1.75))
+	mat.set_shader_parameter("wind_phase", _rng.randf_range(0.0, TAU))
+	sp.material_override = mat
 
 
 func _build_shader_layer() -> void:

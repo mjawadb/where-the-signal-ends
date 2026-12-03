@@ -39,12 +39,12 @@ func _prepare_ending_data(final_stress: int) -> void:
 		_badge_text = "GOOD ENDING  •  STRES AKHIR: %d%%" % final_stress
 		_badge_color = Color(0.22, 0.72, 0.42)
 		_closing_title = "SINYAL HATI TERHUBUNG"
-		_closing_body = "Kembali ke kota bukan lagi mimpi buruk. Raka kini tahu batas sehat antara kerja dan hidup—kadang untuk benar-benar terhubung dengan diri sendiri, kita perlu memutus sinyal sejenak."
+		_closing_body = "Kembali ke kota bukan lagi mimpi buruk. Raka kini tahu batas sehat antara kerja dan hidup. Kadang untuk benar-benar terhubung dengan diri sendiri, kita perlu memutus sinyal sejenak."
 		AudioManager.play_sfx("pickup", -2.0, 0.0)
 		_panels = [
 			{
 				"tag": "GOOD ENDING • PAGI TERAKHIR DI DESA",
-				"text": "Dito, Pak Budi, Bu Sari, Pak RT, dan Bang Jaka melepas kepergian Raka di tepi jalan desa. Tidak ada lagi raut tegang di wajah Raka—hanya senyum tulus setelah 7 hari benar-benar hidup di dunia nyata.",
+				"text": "Dito, Pak Budi, Bu Sari, Pak RT, dan Bang Jaka melepas kepergian Raka di tepi jalan desa. Tidak ada lagi raut tegang di wajah Raka, hanya senyum tulus setelah 7 hari benar-benar hidup di dunia nyata.",
 				"texture": "res://assets/art/cutscenes/day_1_panel_1.jpg"
 			},
 			{
@@ -87,7 +87,7 @@ func _prepare_ending_data(final_stress: int) -> void:
 		_badge_text = "BAD ENDING  •  STRES AKHIR: %d%%" % final_stress
 		_badge_color = Color(0.86, 0.22, 0.22)
 		_closing_title = "TERJEBAK DI DALAM SINYAL"
-		_closing_body = "Liburan tak berarti jika pikiran tetap di kantor. Ulangi cuti 7 harimu—manfaatkan Jurnal Kabin, teh hangat, memancing, dan mode pesawat agar stresmu turun di bawah 25%!"
+		_closing_body = "Liburan tak berarti jika pikiran tetap di kantor. Ulangi cuti 7 harimu, manfaatkan Jurnal Kabin, teh hangat, memancing, dan mode pesawat agar stresmu turun di bawah 25%!"
 		AudioManager.play_sfx("boss_notif", -1.5, 0.04)
 		_panels = [
 			{
@@ -102,7 +102,7 @@ func _prepare_ending_data(final_stress: int) -> void:
 			},
 			{
 				"tag": "BAD ENDING • BURNOUT WARNING",
-				"text": "Di tengah jalan pulang yang sepi, layar spreadsheet kembali menyala terang di wajahnya—seolah ia tidak pernah benar-benar meninggalkan kantor.",
+				"text": "Di tengah jalan pulang yang sepi, layar spreadsheet kembali menyala terang di wajahnya, seolah ia tidak pernah benar-benar meninggalkan kantor.",
 				"texture": "res://assets/art/cutscenes/day_1_panel_3.jpg"
 			}
 		]

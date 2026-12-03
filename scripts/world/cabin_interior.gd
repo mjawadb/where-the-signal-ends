@@ -74,7 +74,7 @@ func open_journal_direct() -> void:
 func open_breathing_direct() -> void:
 	if is_instance_valid(_breath_ui):
 		_breath_ui.start_breathing(func():
-			GameManager.apply_relax_relief(3)
+			GameManager.apply_relax_relief(2)
 			GameManager.change_energy(15)
 			GameManager.total_breath_sessions += 1
 			GameManager.log_activity("Latihan napas tenang & teh hangat di Kabin")
@@ -400,7 +400,7 @@ func _on_station_interacted(prop_id: String, _prop_node: Node) -> void:
 			else:
 				_breath_ui.start_breathing(func():
 					_breathed_day = GameManager.current_day
-					GameManager.apply_relax_relief(3)
+					GameManager.apply_relax_relief(2)
 					GameManager.change_energy(15)
 					GameManager.total_breath_sessions += 1
 					GameManager.log_activity("Latihan napas tenang & teh hangat di Kabin")

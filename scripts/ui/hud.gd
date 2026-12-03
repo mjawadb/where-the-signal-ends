@@ -223,31 +223,31 @@ func _on_signal_changed(sig: String) -> void:
 	match sig:
 		"4G":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.25, 0.22))
-			tip_note_label.text = "Sinyal 4G kuat — rawan spam bos!"
+			tip_note_label.text = "Sinyal 4G kuat, rawan spam bos!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.95, 0.50, 0.45))
 			active_bars = 4
 			active_color = Color(0.25, 0.75, 0.45, 1.0)
 		"2 Bar":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.72, 0.20))
-			tip_note_label.text = "Sinyal 2 bar — notifikasi kadang masuk"
+			tip_note_label.text = "Sinyal 2 bar, notifikasi kadang masuk"
 			tip_note_label.add_theme_color_override("font_color", Color(0.96, 0.78, 0.38))
 			active_bars = 2
 			active_color = Color(0.92, 0.65, 0.16, 1.0)
 		"1 Bar":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.58, 0.18))
-			tip_note_label.text = "Sinyal 1 bar — jarang ada chat tembus"
+			tip_note_label.text = "Sinyal 1 bar, jarang ada chat tembus"
 			tip_note_label.add_theme_color_override("font_color", Color(0.96, 0.70, 0.35))
 			active_bars = 1
 			active_color = Color(0.88, 0.42, 0.22, 1.0)
 		"No Service":
 			signal_badge.add_theme_color_override("font_color", Color(0.25, 0.72, 0.38))
-			tip_note_label.text = "Tanpa sinyal — aman dari kantor!"
+			tip_note_label.text = "Tanpa sinyal, aman dari kantor!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.45, 0.88, 0.56))
 			active_bars = 0
 			active_color = Color(0.75, 0.28, 0.28, 1.0)
 		_:
 			signal_badge.add_theme_color_override("font_color", Color(0.35, 0.68, 0.92))
-			tip_note_label.text = "Mode Pesawat aktif — cuti tenang!"
+			tip_note_label.text = "Mode Pesawat aktif, cuti tenang!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.55, 0.85, 0.98))
 			active_bars = 0
 			active_color = Color(0.35, 0.65, 0.92, 1.0)

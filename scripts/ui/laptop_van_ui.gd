@@ -391,7 +391,7 @@ func _build_rental_form() -> void:
 	left.add_theme_constant_override("separation", 8)
 	row.add_child(left)
 	left.add_child(_make_image(VAN_IMAGE, Vector2(400, 220)))
-	left.add_child(_label("Van Retro Kemping — Hijau Mint", 18, INK))
+	left.add_child(_label("Van Retro Kemping (Hijau Mint)", 18, INK))
 	var specs := _label("•  Muat 2 orang\n•  Kasur lipat & kompor portable\n•  Bensin penuh, siap jalan jauh", 13, MUTED)
 	left.add_child(specs)
 
@@ -552,7 +552,7 @@ func _build_ui() -> void:
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dot.add_theme_stylebox_override("panel", _style(col, INK, 2, 7, 0))
 		th.add_child(dot)
-	var tab := _label("   JelajahIn — Cari Liburan", 13, INK)
+	var tab := _label("   JelajahIn | Cari Liburan", 13, INK)
 	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	th.add_child(tab)
 	var x_btn := _button("X", Color(0.90, 0.36, 0.32), Color.WHITE)
@@ -629,7 +629,7 @@ func _build_results_page() -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	v.add_child(_label("3 destinasi alam dengan rating bintang tertinggi", 18, INK))
-	v.add_child(_label("Hasil untuk \"" + SEARCH_QUERY + "\" — diurutkan dari rating tertinggi", 12, MUTED))
+	v.add_child(_label("Hasil untuk \"" + SEARCH_QUERY + "\", diurutkan dari rating tertinggi", 12, MUTED))
 	_results_grid = HBoxContainer.new()
 	_results_grid.add_theme_constant_override("separation", 16)
 	_results_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL

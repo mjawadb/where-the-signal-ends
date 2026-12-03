@@ -41,19 +41,17 @@ func handle_interaction(prop_id: String, _prop_node: Node) -> bool:
 			if not world.has_visited_overlook_today():
 				world.mark_overlook_visited()
 				AudioManager.play_sfx("pickup", -4.0, 0.04)
-				GameManager.change_stress(-3)
+				var ov_rel := GameManager.apply_relax_relief(2)
+				GameManager.change_energy(8)
 				if GameManager.day_phase != "MALAM":
 					GameManager.set_day_phase("SORE", "17:05", "Hari ke-5 • Senja Puncak")
 					apply_lighting("SORE")
-					GameManager.set_todo("Mancing Sore di Dermaga Danau (+21.8, -32) atau istirahat malam di Kabin")
-				GameManager.show_dialogue("Puncak Hutan Utara", [
-					"Dari sini terlihat bentangan pohon pinus, kabin kecil, hingga desa di kejauhan...",
-					"Di tempat tanpa sinyal, dunia justru terasa paling utuh. (Stres -3)"
-				], Callable())
+					GameManager.set_todo("Mancing Sore di Dermaga Danau Ranu Asri atau istirahat malam di Kabin")
+				var first_lines := OverlookPOVController.get_phase_monologue("overlook", GameManager.day_phase, true, ov_rel)
+				world.enter_overlook_pov("Raka", first_lines)
 			else:
-				GameManager.show_dialogue("Puncak Hutan Utara", [
-					"Angin puncak bertiup lembut. Pemandangan sore dari sini benar-benar menenangkan."
-				], Callable())
+				var repeat_lines := OverlookPOVController.get_phase_monologue("overlook", GameManager.day_phase, false, 0)
+				world.enter_overlook_pov("Raka", repeat_lines)
 			return true
 
 		"lake_dock":
@@ -62,9 +60,9 @@ func handle_interaction(prop_id: String, _prop_node: Node) -> bool:
 					_fished_today = true
 					GameManager.set_day_phase("MALAM", "20:00", "Hari ke-5 • Malam Tenang")
 					apply_lighting("MALAM")
-					GameManager.set_todo("Makan malam lalu masuk Kabin (-26, -7.8) untuk menulis jurnal & tidur!")
+					GameManager.set_todo("Makan malam lalu masuk Kabin untuk menulis jurnal & tidur!")
 					GameManager.show_dialogue("Raka", [
-						"Ikan besar berhasil didapat di cahaya senja! (Stres -7)"
+						"Ikan besar berhasil didapat di cahaya senja! Hati terasa makin lega."
 					], Callable())
 				)
 				return true
@@ -75,15 +73,15 @@ func handle_interaction(prop_id: String, _prop_node: Node) -> bool:
 
 func _complete_return() -> void:
 	_returned_crate = true
-	world._boss_cooldown = 5.0
+	world._boss_cooldown = 2.2
 	GameManager.remove_items_matching("Peti Perkakas & Beras Desa")
 	AudioManager.play_sfx("pickup", -2.5, 0.04)
-	GameManager.change_stress(-4)
+	GameManager.change_stress(-3)
 	GameManager.set_day_phase("SIANG", "12:30", "Hari ke-5 • Desa Damai")
 	apply_lighting("SIANG")
-	GameManager.set_todo("Nikmati Puncak Hutan (+2, -46) & Mancing Sore di Dermaga Danau")
+	GameManager.set_todo("Nikmati Puncak Hutan Utara & Mancing Sore di Dermaga Danau")
 	GameManager.show_dialogue("Pak RT & Pak Budi", [
 		"Semua barang kembali utuh, dan yang paling berharga: kita nggak kehilangan rasa percaya satu sama lain.",
 		"Bang Jaka sekarang resmi ikut membantu bengkel Pak Budi. Kadang orang salah langkah cuma butuh jembatan kedua, bukan hukuman yang mematikan.",
-		"Terima kasih banyak, Mas Raka. Nikmatilah Puncak Hutan dan Danau hari ini — kamu sudah mengajar kami arti tenang di tengah badai!"
+		"Terima kasih banyak, Mas Raka. Nikmatilah Puncak Hutan dan Danau hari ini, kamu sudah mengajar kami arti tenang di tengah badai!"
 	], Callable())

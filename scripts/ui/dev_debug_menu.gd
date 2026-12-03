@@ -164,17 +164,17 @@ func _build_ui() -> void:
 	var md_row := HBoxContainer.new()
 	md_row.add_theme_constant_override("separation", 5)
 	v.add_child(md_row)
-	_add_btn(md_row, "Rendah (15)", func():
+	_add_btn(md_row, "Rendah (25)", func():
 		AudioManager.set_cheerful_world_override(false)
-		GameManager.change_stress(15 - GameManager.stress)
+		GameManager.change_stress(25 - GameManager.stress)
 	)
-	_add_btn(md_row, "Sedang (45)", func():
+	_add_btn(md_row, "Sedang (52)", func():
 		AudioManager.set_cheerful_world_override(false)
-		GameManager.change_stress(45 - GameManager.stress)
+		GameManager.change_stress(52 - GameManager.stress)
 	)
-	_add_btn(md_row, "Tinggi (88)", func():
+	_add_btn(md_row, "Tinggi (82)", func():
 		AudioManager.set_cheerful_world_override(false)
-		GameManager.change_stress(88 - GameManager.stress)
+		GameManager.change_stress(82 - GameManager.stress)
 	)
 
 	# 5. Teleport Lokasi

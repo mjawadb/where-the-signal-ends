@@ -87,7 +87,7 @@ func start_minigame(on_complete: Callable) -> void:
 	_action_btn.visible = true
 	_action_btn.text = "  KIPAS BARA SEKARANG! [SPASI]  "
 	_done_btn.visible = false
-	_feedback_lbl.text = "Kipas pelan sesuai ritme — hindari zona merah agar abu tidak beterbangan!"
+	_feedback_lbl.text = "Kipas pelan sesuai ritme, hindari zona merah agar abu tidak beterbangan!"
 	_feedback_lbl.add_theme_color_override("font_color", Color(0.96, 0.88, 0.56))
 	_update_bars()
 
@@ -135,7 +135,7 @@ func _tick_stage2(delta: float) -> void:
 		_wind_timer = _rng.randf_range(1.6, 3.0)
 		_wind_gust = _rng.randf_range(-0.18, 0.22)
 		if _wind_gust > 0.12:
-			_feedback_lbl.text = "Angin malam kencang! Api mendadak membesar — lepas SPASI sebentar!"
+			_feedback_lbl.text = "Angin malam kencang! Api mendadak membesar, lepas SPASI sebentar!"
 			_feedback_lbl.add_theme_color_override("font_color", Color(1.0, 0.66, 0.30))
 		elif _wind_gust < -0.10:
 			_feedback_lbl.text = "Angin sejuk berhembus! Tahan SPASI agar bara tetap hangat!"
@@ -155,7 +155,7 @@ func _tick_stage2(delta: float) -> void:
 		_feedback_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.32))
 	elif dist <= _view.sweet_green_half:
 		_cook_progress = minf(1.0, _cook_progress + 0.115 * delta)
-		_feedback_lbl.text = "Mantap! Suhu pas di zona hijau — matang merata!"
+		_feedback_lbl.text = "Mantap! Suhu pas di zona hijau, matang merata!"
 		_feedback_lbl.add_theme_color_override("font_color", Color(0.42, 0.96, 0.56))
 	elif _heat >= _view.heat_danger_start:
 		_cook_progress = minf(1.0, _cook_progress + 0.06 * delta)
@@ -247,7 +247,7 @@ func _begin_stage2() -> void:
 
 		var dish_name := "IKAN BAKAR DANAU RANU ASRI" if _using_fish else "JAGUNG BAKAR MANIS DESA"
 		_title_lbl.text = "TAHAP 2: MEMANGGANG " + dish_name
-		_sub_lbl.text = "TAHAN [SPASI] / Tombol untuk membesarkan api, LEPAS untuk mendinginkan. Jaga di zona HIJAU/EMAS — jangan gosong!"
+		_sub_lbl.text = "TAHAN [SPASI] / Tombol untuk membesarkan api, LEPAS untuk mendinginkan. Jaga di zona HIJAU/EMAS biar tidak gosong!"
 		_burn_row.visible = true
 		_action_btn.text = "  TAHAN UNTUK BESARKAN API [SPASI]  "
 		_feedback_lbl.text = "Tahan & lepas SPASI dengan lembut agar matang merata!"

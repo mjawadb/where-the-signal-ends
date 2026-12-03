@@ -1,30 +1,54 @@
 class_name MainMenu
 extends Control
-## Main Menu bergaya Komik Panel 1 — "Where the Signal Ends"
-## Klik START -> Judul & balon chat memudar keluar dengan smooth, lalu komik prolog langsung berjalan mulus.
+## Main Menu bergaya Komik Panel 1 + Panel Miring ("Where the Signal Ends").
+## Panel kanan miring memuat Judul + 3 tombol (PLAY, SETTINGS, CREDITS).
+## Klik PLAY -> seluruh panel miring bergeser mulus keluar layar, lalu komik prolog langsung dimulai.
 
 const BG_PANEL_1 := preload("res://assets/art/cutscenes/day_1_panel_1.jpg")
 const DAY1_SCENE_PATH := "res://scenes/world/day1_room.tscn"
 
+const FONT_BOLD := preload("res://assets/fonts/FredokaBold.ttf")
+const FONT_MEDIUM := preload("res://assets/fonts/FredokaMedium.ttf")
+
 var _bg_tex: TextureRect
-var _ui_overlay: Control
-var _title_lbl: Label
-var _start_bubble: Control
-var _settings_bubble: Control
+var _slash_panel: Control
+var _title_box: VBoxContainer
+var _menu_buttons: Array[Control] = []
 var _settings_panel: PanelContainer
-var _bob_tweens: Array[Tween] = []
+var _credits_panel: PanelContainer
+var _vp_size: Vector2 = Vector2(1280.0, 720.0)
 var _started: bool = false
 
 
 func _ready() -> void:
 	var vp := get_viewport_rect().size
 	if vp.x <= 0.0 or vp.y <= 0.0:
-		vp = Vector2(1280, 720)
-	position = Vector2.ZERO
-	size = vp
+		vp = Vector2(1280.0, 720.0)
+	_vp_size = vp
 
 	_build_ui(vp)
+	_play_entrance_transition(vp)
 	AudioManager.set_world_stress_bgm(85)
+
+
+func _play_entrance_transition(vp: Vector2) -> void:
+	var fade_in := ColorRect.new()
+	fade_in.position = Vector2.ZERO
+	fade_in.size = vp
+	fade_in.color = Color(0.04, 0.04, 0.05, 1.0)
+	fade_in.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fade_in)
+
+	if is_instance_valid(_slash_panel):
+		_slash_panel.position.x = vp.x * 0.55
+		_slash_panel.modulate.a = 0.0
+
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(fade_in, "modulate:a", 0.0, 0.90).set_trans(Tween.TRANS_SINE)
+	if is_instance_valid(_slash_panel):
+		tw.tween_property(_slash_panel, "position:x", 0.0, 0.85).set_delay(0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(_slash_panel, "modulate:a", 1.0, 0.55).set_delay(0.18)
+	tw.chain().tween_callback(fade_in.queue_free)
 
 
 func _build_ui(vp: Vector2) -> void:
@@ -37,123 +61,156 @@ func _build_ui(vp: Vector2) -> void:
 	_bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	add_child(_bg_tex)
 
-	# 2. Wadah UI Judul + 2 Balon Chat
-	_ui_overlay = Control.new()
-	_ui_overlay.position = Vector2.ZERO
-	_ui_overlay.size = vp
-	add_child(_ui_overlay)
+	# 2. Panel Miring Kanan (Slash Panel) berisi Judul + PLAY / SETTINGS / CREDITS
+	_slash_panel = Control.new()
+	_slash_panel.position = Vector2.ZERO
+	_slash_panel.size = vp
+	_slash_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_slash_panel)
 
-	# Judul Game di jendela kereta
-	_title_lbl = Label.new()
-	_title_lbl.text = "WHERE THE SIGNAL ENDS"
-	_title_lbl.position = Vector2(160, 148)
-	_title_lbl.size = Vector2(960, 88)
-	_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title_lbl.add_theme_font_size_override("font_size", 54)
-	_title_lbl.add_theme_color_override("font_color", Color.WHITE)
-	_title_lbl.add_theme_color_override("font_outline_color", Color(0.06, 0.07, 0.10, 1.0))
-	_title_lbl.add_theme_constant_override("outline_size", 10)
-	_ui_overlay.add_child(_title_lbl)
+	var top_cut_x := vp.x * 0.71
+	var bot_cut_x := vp.x * 0.44
+	var far_x := vp.x + 160.0
 
-	# Balon Chat Kiri: START -> ekor mengarah ke wanita di sebelah kiri
-	_start_bubble = _create_chat_bubble(
-		"START",
-		Vector2(292, 315),
-		Vector2(224, 92),
-		"down_left",
-		_on_start_pressed
-	)
-	_ui_overlay.add_child(_start_bubble)
+	# Bayangan lembut di kiri garis potong miring
+	var shadow_poly := Polygon2D.new()
+	shadow_poly.polygon = PackedVector2Array([
+		Vector2(top_cut_x - 22.0, -10.0),
+		Vector2(far_x, -10.0),
+		Vector2(far_x, vp.y + 10.0),
+		Vector2(bot_cut_x - 22.0, vp.y + 10.0),
+	])
+	shadow_poly.color = Color(0.03, 0.04, 0.07, 0.45)
+	_slash_panel.add_child(shadow_poly)
 
-	# Balon Chat Kanan Bawah: SETTINGS -> ekor mengarah ke wanita di sebelah kanan
-	_settings_bubble = _create_chat_bubble(
-		"SETTINGS",
-		Vector2(738, 438),
-		Vector2(246, 92),
-		"up_right",
-		_on_settings_pressed
-	)
-	_ui_overlay.add_child(_settings_bubble)
+	# Badan panel miring gelap elegan
+	var panel_poly := Polygon2D.new()
+	panel_poly.polygon = PackedVector2Array([
+		Vector2(top_cut_x, -10.0),
+		Vector2(far_x, -10.0),
+		Vector2(far_x, vp.y + 10.0),
+		Vector2(bot_cut_x, vp.y + 10.0),
+	])
+	panel_poly.color = Color(0.09, 0.11, 0.16, 0.95)
+	_slash_panel.add_child(panel_poly)
 
-	# Animasi melayang halus pada balon chat
-	var bob1 := create_tween().set_loops()
-	bob1.tween_property(_start_bubble, "position:y", 309.0, 1.4).set_trans(Tween.TRANS_SINE)
-	bob1.tween_property(_start_bubble, "position:y", 315.0, 1.4).set_trans(Tween.TRANS_SINE)
-	_bob_tweens.append(bob1)
+	# Aksen strip miring tipis di sisi dalam panel
+	var inner_stripe := Polygon2D.new()
+	inner_stripe.polygon = PackedVector2Array([
+		Vector2(top_cut_x + 14.0, -10.0),
+		Vector2(top_cut_x + 28.0, -10.0),
+		Vector2(bot_cut_x + 28.0, vp.y + 10.0),
+		Vector2(bot_cut_x + 14.0, vp.y + 10.0),
+	])
+	inner_stripe.color = Color(0.96, 0.84, 0.42, 0.22)
+	_slash_panel.add_child(inner_stripe)
 
-	var bob2 := create_tween().set_loops()
-	bob2.tween_property(_settings_bubble, "position:y", 444.0, 1.55).set_trans(Tween.TRANS_SINE)
-	bob2.tween_property(_settings_bubble, "position:y", 438.0, 1.55).set_trans(Tween.TRANS_SINE)
-	_bob_tweens.append(bob2)
+	# Garis batas miring emas-krem tegas
+	var slash_line := Line2D.new()
+	slash_line.points = PackedVector2Array([
+		Vector2(top_cut_x, -10.0),
+		Vector2(bot_cut_x, vp.y + 10.0),
+	])
+	slash_line.width = 6.0
+	slash_line.default_color = Color(0.98, 0.86, 0.44, 1.0)
+	_slash_panel.add_child(slash_line)
 
-	# 3. Popup Settings Ringkas
+	# Blok Judul Game di bagian kanan atas panel miring
+	_title_box = VBoxContainer.new()
+	_title_box.position = Vector2(vp.x - 418.0, 68.0)
+	_title_box.size = Vector2(378.0, 175.0)
+	_title_box.add_theme_constant_override("separation", 4)
+	_slash_panel.add_child(_title_box)
+
+	var tag_lbl := Label.new()
+	tag_lbl.text = "BACK TO BASIC  |  FOREACH() DEV."
+	tag_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tag_lbl.add_theme_font_override("font", FONT_MEDIUM)
+	tag_lbl.add_theme_font_size_override("font_size", 12)
+	tag_lbl.add_theme_color_override("font_color", Color(0.96, 0.84, 0.44, 0.92))
+	_title_box.add_child(tag_lbl)
+
+	var title_top := Label.new()
+	title_top.text = "WHERE THE"
+	title_top.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title_top.add_theme_font_override("font", FONT_BOLD)
+	title_top.add_theme_font_size_override("font_size", 32)
+	title_top.add_theme_color_override("font_color", Color(0.95, 0.94, 0.90, 1.0))
+	title_top.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.09, 1.0))
+	title_top.add_theme_constant_override("outline_size", 6)
+	_title_box.add_child(title_top)
+
+	var title_main := Label.new()
+	title_main.text = "SIGNAL ENDS"
+	title_main.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title_main.add_theme_font_override("font", FONT_BOLD)
+	title_main.add_theme_font_size_override("font_size", 46)
+	title_main.add_theme_color_override("font_color", Color(1.0, 0.88, 0.42, 1.0))
+	title_main.add_theme_color_override("font_outline_color", Color(0.05, 0.06, 0.09, 1.0))
+	title_main.add_theme_constant_override("outline_size", 8)
+	_title_box.add_child(title_main)
+
+	# 3 Tombol Menu Utama berjajar rapi mengikuti kemiringan panel (PLAY, SETTINGS, CREDITS)
+	var btn_specs: Array[Dictionary] = [
+		{"text": "PLAY", "pos": Vector2(vp.x - 368.0, 292.0), "primary": true, "cb": _on_start_pressed},
+		{"text": "SETTINGS", "pos": Vector2(vp.x - 412.0, 386.0), "primary": false, "cb": _on_settings_pressed},
+		{"text": "CREDITS", "pos": Vector2(vp.x - 456.0, 480.0), "primary": false, "cb": _on_credits_pressed},
+	]
+	for spec in btn_specs:
+		var btn_node := _create_slash_button(
+			str(spec["text"]),
+			spec["pos"],
+			Vector2(318.0, 68.0),
+			bool(spec["primary"]),
+			spec["cb"]
+		)
+		_slash_panel.add_child(btn_node)
+		_menu_buttons.append(btn_node)
+
+	# 3. Popup Settings & Credits
 	_build_settings_popup(vp)
+	_build_credits_popup(vp)
 
 
-func _create_chat_bubble(label_text: String, pos: Vector2, b_size: Vector2, tail_dir: String, callback: Callable) -> Control:
+func _create_slash_button(label_text: String, pos: Vector2, b_size: Vector2, is_primary: bool, callback: Callable) -> Control:
 	var holder := Control.new()
 	holder.position = pos
 	holder.size = b_size
 	holder.pivot_offset = b_size * 0.5
 
-	var fill_col := Color(0.06, 0.07, 0.09, 0.96)
-	var stroke_col := Color(0.95, 0.96, 0.98, 0.92)
-
-	# Ekor balon chat komik + stroke luarnya
-	var tail_pts := PackedVector2Array()
-	var tail_stroke_pts := PackedVector2Array()
-
-	if tail_dir == "down_left":
-		tail_pts = PackedVector2Array([
-			Vector2(26, b_size.y - 4),
-			Vector2(4, b_size.y + 22),
-			Vector2(54, b_size.y - 4)
-		])
-		tail_stroke_pts = PackedVector2Array([
-			Vector2(22, b_size.y - 4),
-			Vector2(0, b_size.y + 27),
-			Vector2(59, b_size.y - 4)
-		])
-	else:
-		tail_pts = PackedVector2Array([
-			Vector2(b_size.x - 54, 4),
-			Vector2(b_size.x - 4, -22),
-			Vector2(b_size.x - 26, 4)
-		])
-		tail_stroke_pts = PackedVector2Array([
-			Vector2(b_size.x - 59, 4),
-			Vector2(b_size.x, -27),
-			Vector2(b_size.x - 22, 4)
-		])
-
-	var tail_stroke := Polygon2D.new()
-	tail_stroke.polygon = tail_stroke_pts
-	tail_stroke.color = stroke_col
-	holder.add_child(tail_stroke)
-
-	# Badan kotak balon chat dengan stroke tebal
 	var btn := Button.new()
 	btn.text = label_text
 	btn.position = Vector2.ZERO
 	btn.size = b_size
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.add_theme_font_size_override("font_size", 28)
-	btn.add_theme_color_override("font_color", Color.WHITE)
-	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.88, 0.36))
-	btn.add_theme_color_override("font_pressed_color", Color(0.95, 0.72, 0.22))
+	btn.add_theme_font_override("font", FONT_BOLD)
+	btn.add_theme_font_size_override("font_size", 25 if is_primary else 22)
 
 	var st_norm := StyleBoxFlat.new()
-	st_norm.bg_color = fill_col
-	st_norm.border_color = stroke_col
 	st_norm.set_border_width_all(3)
-	st_norm.set_corner_radius_all(22)
+	st_norm.set_corner_radius_all(14)
 
-	var st_hover := st_norm.duplicate()
-	st_hover.bg_color = Color(0.11, 0.13, 0.18, 0.98)
-	st_hover.border_color = Color(1.0, 0.88, 0.36, 1.0)
+	var st_hover := StyleBoxFlat.new()
 	st_hover.set_border_width_all(4)
+	st_hover.set_corner_radius_all(14)
+
+	if is_primary:
+		st_norm.bg_color = Color(0.98, 0.85, 0.36, 1.0)
+		st_norm.border_color = Color(0.24, 0.17, 0.12, 1.0)
+		st_hover.bg_color = Color(1.0, 0.91, 0.50, 1.0)
+		st_hover.border_color = Color(1.0, 1.0, 1.0, 1.0)
+		btn.add_theme_color_override("font_color", Color(0.16, 0.12, 0.09, 1.0))
+		btn.add_theme_color_override("font_hover_color", Color(0.10, 0.08, 0.06, 1.0))
+		btn.add_theme_color_override("font_pressed_color", Color(0.16, 0.12, 0.09, 1.0))
+	else:
+		st_norm.bg_color = Color(0.14, 0.17, 0.24, 0.96)
+		st_norm.border_color = Color(0.95, 0.94, 0.88, 0.88)
+		st_hover.bg_color = Color(0.20, 0.24, 0.33, 1.0)
+		st_hover.border_color = Color(0.98, 0.86, 0.44, 1.0)
+		btn.add_theme_color_override("font_color", Color(0.96, 0.95, 0.90, 1.0))
+		btn.add_theme_color_override("font_hover_color", Color(1.0, 0.88, 0.42, 1.0))
+		btn.add_theme_color_override("font_pressed_color", Color(0.95, 0.78, 0.28, 1.0))
 
 	btn.add_theme_stylebox_override("normal", st_norm)
 	btn.add_theme_stylebox_override("hover", st_hover)
@@ -162,23 +219,19 @@ func _create_chat_bubble(label_text: String, pos: Vector2, b_size: Vector2, tail
 	btn.mouse_entered.connect(func():
 		if _started:
 			return
-		tail_stroke.color = Color(1.0, 0.88, 0.36, 1.0)
-		create_tween().tween_property(holder, "scale", Vector2(1.05, 1.05), 0.10)
+		var tw := create_tween().set_parallel(true)
+		tw.tween_property(holder, "scale", Vector2(1.04, 1.04), 0.10)
+		tw.tween_property(holder, "position:x", pos.x - 10.0, 0.10)
 	)
 	btn.mouse_exited.connect(func():
 		if _started:
 			return
-		tail_stroke.color = stroke_col
-		create_tween().tween_property(holder, "scale", Vector2.ONE, 0.10)
+		var tw := create_tween().set_parallel(true)
+		tw.tween_property(holder, "scale", Vector2.ONE, 0.10)
+		tw.tween_property(holder, "position:x", pos.x, 0.10)
 	)
 	btn.pressed.connect(callback)
 	holder.add_child(btn)
-
-	# Isi ekor ditaruh di atas border kotak agar menyatu mulus seperti balon komik asli
-	var tail_fill := Polygon2D.new()
-	tail_fill.polygon = tail_pts
-	tail_fill.color = fill_col
-	holder.add_child(tail_fill)
 
 	return holder
 
@@ -189,36 +242,18 @@ func _on_start_pressed() -> void:
 	_started = true
 
 	AudioManager.play_sfx("ui_click", -3.0, 0.03)
-
-	# Hentikan animasi melayang & blokir klik susulan
-	_ui_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for tw in _bob_tweens:
-		if tw != null and tw.is_valid():
-			tw.kill()
-	_bob_tweens.clear()
-
-	# 1. Transisi keluar smooth untuk judul & kedua balon chat (background kereta tetap diam utuh)
-	var exit_tw := create_tween().set_parallel(true)
-
-	if _settings_panel.visible:
-		exit_tw.tween_property(_settings_panel, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
-
-	# Judul memudar sambil sedikit melayang naik
-	exit_tw.tween_property(_title_lbl, "modulate:a", 0.0, 0.36).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	exit_tw.tween_property(_title_lbl, "position:y", _title_lbl.position.y - 22.0, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
-	# Kedua balon chat pop-out mengecil lembut & memudar
-	exit_tw.tween_property(_start_bubble, "scale", Vector2(0.82, 0.82), 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	exit_tw.tween_property(_start_bubble, "modulate:a", 0.0, 0.32).set_trans(Tween.TRANS_SINE)
-
-	exit_tw.tween_property(_settings_bubble, "scale", Vector2(0.82, 0.82), 0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	exit_tw.tween_property(_settings_bubble, "modulate:a", 0.0, 0.34).set_trans(Tween.TRANS_SINE)
-
-	await exit_tw.finished
 	_settings_panel.visible = false
-	_ui_overlay.visible = false
+	_credits_panel.visible = false
 
-	# 2. Langsung tempel & jalankan ComicCutscene di atas frame kereta yang sama (0 blank screen)
+	# Animasi menggeser seluruh panel miring (garis potong, judul, dan 3 tombol) keluar ke kanan!
+	var slide_tw := create_tween().set_parallel(true)
+	slide_tw.tween_property(_slash_panel, "position:x", _vp_size.x * 0.72, 0.78).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	slide_tw.tween_property(_slash_panel, "modulate:a", 0.0, 0.45).set_delay(0.36).set_trans(Tween.TRANS_SINE)
+
+	await slide_tw.finished
+	_slash_panel.visible = false
+
+	# Langsung mulai ComicCutscene di atas frame kereta yang sama (0 blank screen)
 	var panels: Array[Dictionary] = [
 		{
 			"tag": "PANEL 1 • MALAM DI KERETA KOMUTER",
@@ -232,7 +267,7 @@ func _on_start_pressed() -> void:
 		},
 		{
 			"tag": "PANEL 3 • KESABARAN YANG SUDAH SIRNA",
-			"text": "Keringat dingin menetes di pelipis Raka. Di tengah himpitan kerumunan dan tatapan canggung orang-orang di sekitar, dada terasa sesak—bahkan perjalanan pulang pun tidak lagi menjadi miliknya sendiri.",
+			"text": "Keringat dingin menetes di pelipis Raka. Di tengah himpitan kerumunan dan tatapan canggung orang-orang di sekitar, dada terasa sesak. Bahkan perjalanan pulang pun tidak lagi menjadi miliknya sendiri.",
 			"texture": "res://assets/art/cutscenes/day_1_panel_3.jpg"
 		},
 		{
@@ -253,7 +288,16 @@ func _on_settings_pressed() -> void:
 	if _started:
 		return
 	AudioManager.play_sfx("ui_click", -4.0, 0.04)
+	_credits_panel.visible = false
 	_settings_panel.visible = not _settings_panel.visible
+
+
+func _on_credits_pressed() -> void:
+	if _started:
+		return
+	AudioManager.play_sfx("ui_click", -4.0, 0.04)
+	_settings_panel.visible = false
+	_credits_panel.visible = not _credits_panel.visible
 
 
 func _build_settings_popup(vp: Vector2) -> void:
@@ -264,7 +308,7 @@ func _build_settings_popup(vp: Vector2) -> void:
 	_settings_panel.visible = false
 
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.07, 0.08, 0.11, 0.96)
+	st.bg_color = Color(0.07, 0.08, 0.11, 0.97)
 	st.border_color = Color(0.95, 0.84, 0.42, 0.90)
 	st.set_border_width_all(3)
 	st.set_corner_radius_all(16)
@@ -279,6 +323,7 @@ func _build_settings_popup(vp: Vector2) -> void:
 	var head := Label.new()
 	head.text = "SETTINGS"
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_font_override("font", FONT_BOLD)
 	head.add_theme_font_size_override("font_size", 22)
 	head.add_theme_color_override("font_color", Color(1.0, 0.88, 0.36))
 	v.add_child(head)
@@ -354,5 +399,102 @@ func _build_settings_popup(vp: Vector2) -> void:
 	close_btn.pressed.connect(func():
 		AudioManager.play_sfx("ui_click", -4.0, 0.04)
 		_settings_panel.visible = false
+	)
+	v.add_child(close_btn)
+
+
+func _build_credits_popup(vp: Vector2) -> void:
+	_credits_panel = PanelContainer.new()
+	var p_size := Vector2(600, 495)
+	_credits_panel.size = p_size
+	_credits_panel.position = (vp - p_size) * 0.5
+	_credits_panel.visible = false
+
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.07, 0.09, 0.13, 0.97)
+	st.border_color = Color(0.95, 0.84, 0.42, 0.92)
+	st.set_border_width_all(3)
+	st.set_corner_radius_all(18)
+	st.set_content_margin_all(24)
+	_credits_panel.add_theme_stylebox_override("panel", st)
+	add_child(_credits_panel)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	_credits_panel.add_child(v)
+
+	var head := Label.new()
+	head.text = "CREDITS  |  FOREACH() DEV."
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_font_override("font", FONT_BOLD)
+	head.add_theme_font_size_override("font_size", 22)
+	head.add_theme_color_override("font_color", Color(1.0, 0.88, 0.36))
+	v.add_child(head)
+
+	var team_hdr := Label.new()
+	team_hdr.text = "Tim Pengembang"
+	team_hdr.add_theme_font_override("font", FONT_BOLD)
+	team_hdr.add_theme_font_size_override("font_size", 15)
+	team_hdr.add_theme_color_override("font_color", Color(0.70, 0.88, 0.98))
+	v.add_child(team_hdr)
+
+	var members: Array[Array] = [
+		["1. Muhammad Jawad Bufthem", "Game Programmer"],
+		["2. Dean Satrio Arung Gesang", "Game Programmer"],
+		["3. Abraham Calvin Paju", "Audio Designer"],
+		["4. Hilmiya Royya", "Illustrator"],
+		["5. Dini Ramadhani Az Zahra", "Illustrator"],
+	]
+	for pair in members:
+		var row := HBoxContainer.new()
+		v.add_child(row)
+
+		var name_l := Label.new()
+		name_l.text = str(pair[0])
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_l.add_theme_font_override("font", FONT_MEDIUM)
+		name_l.add_theme_font_size_override("font_size", 14)
+		name_l.add_theme_color_override("font_color", Color(0.96, 0.95, 0.92))
+		row.add_child(name_l)
+
+		var role_l := Label.new()
+		role_l.text = str(pair[1])
+		role_l.add_theme_font_override("font", FONT_BOLD)
+		role_l.add_theme_font_size_override("font_size", 13)
+		role_l.add_theme_color_override("font_color", Color(0.98, 0.86, 0.44))
+		row.add_child(role_l)
+
+	var sep := HSeparator.new()
+	v.add_child(sep)
+
+	var audio_hdr := Label.new()
+	audio_hdr.text = "Sumber Musik & Efek Suara (SFX)"
+	audio_hdr.add_theme_font_override("font", FONT_BOLD)
+	audio_hdr.add_theme_font_size_override("font_size", 15)
+	audio_hdr.add_theme_color_override("font_color", Color(0.70, 0.88, 0.98))
+	v.add_child(audio_hdr)
+
+	var audio_body := Label.new()
+	audio_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	audio_body.add_theme_font_override("font", FONT_MEDIUM)
+	audio_body.add_theme_font_size_override("font_size", 13)
+	audio_body.add_theme_color_override("font_color", Color(0.86, 0.88, 0.92))
+	audio_body.text = (
+		"• Musik Latar (BGM) & Komposisi Tema: Dirancang oleh Abraham Calvin Paju (Audio Designer) bersama sintesis instrumen prosedural WAV dalam game.\n"
+		+ "• Efek Suara (SFX) Interaksi, Napas, Api Unggun, Mancing, & Suara Warga: Dibuat secara prosedural khusus untuk Where the Signal Ends serta dipadukan dengan referensi audio bebas royalti (CC0 / Freesound)."
+	)
+	v.add_child(audio_body)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(spacer)
+
+	var close_btn := Button.new()
+	close_btn.text = "Tutup"
+	close_btn.custom_minimum_size = Vector2(0, 38)
+	close_btn.add_theme_font_override("font", FONT_BOLD)
+	close_btn.pressed.connect(func():
+		AudioManager.play_sfx("ui_click", -4.0, 0.04)
+		_credits_panel.visible = false
 	)
 	v.add_child(close_btn)

@@ -1,7 +1,7 @@
 class_name VillageDialogues
 extends RefCounted
-## Kumpulan dialog warga yang berbobot, reflektif, dan kontekstual terhadap tema "Back to Basic"
-## (perbandingan ritme hidup kota vs desa, makna istirahat, batas kerja, & koneksi antarmanusia).
+## Kumpulan dialog warga yang hangat, lebih panjang, dan reflektif terhadap tema "Back to Basic"
+## (ritme hidup kota vs desa, makna jeda, batas kerja yang sehat, & koneksi antarmanusia).
 
 static var _talk_counts: Dictionary = {}
 
@@ -18,167 +18,314 @@ static func show_villager_dialogue(prop_id: String, day: int, phase: String, str
 
 	match prop_id:
 		"npc_pak_budi":
-			var lines_budi: Array[String] = []
 			if count % 2 == 0:
-				lines_budi = [
-					"Di bengkel ini saya sering lihat mesin jebol gara-gara pemiliknya mikir kendaraan nggak butuh berhenti.",
-					"Lucunya, manusia juga sering memperlakukan kepalanya lebih kejam daripada mesin van, Mas Raka.",
-					"Berhenti sejenak itu bukan tanda kalah sama keadaan — justru itu cara memastikan kamu masih punya tenaga buat pulang dengan utuh."
-				]
+				_play_turns([
+					{"who": "Pak Budi", "lines": [
+						"Di bengkel ini, hampir setiap minggu saya bongkar mesin yang jebol bukan karena kualitasnya jelek, Mas Raka.",
+						"Kebanyakan jebol karena pemiliknya mikir kendaraan itu harus selalu kuat melaju kencang tanpa pernah dikasih waktu dingin.",
+						"Lucunya, manusia juga sering memperlakukan kepalanya lebih kejam daripada mesin van tua."
+					]},
+					{"who": "Raka", "lines": [
+						_raka_reply_for("npc_pak_budi", stress),
+						"Di kantor, kalau kita bilang capek, rasanya langsung takut dianggap kurang berdedikasi atau gampang digantikan."
+					]},
+					{"who": "Pak Budi", "lines": [
+						"Nah itu penyakit paling berbahaya: mengira harga dirimu cuma diukur dari seberapa parah kamu mengorbankan badan sendiri.",
+						"Ingat ya, Mas, menepi sebentar buat isi oli dan dinginkan radiator itu bukan tanda kalah. Justru itu satu-satunya cara supaya kamu bisa pulang dengan utuh."
+					]}
+				])
 			else:
-				lines_budi = [
-					"Tahu kenapa orang kota gampang cemas pas sesuatu melambat? Karena kalian terbiasa mengukur harga diri dari seberapa cepat semuanya selesai.",
-					"Di desa, kalau baut karatan, kita rendam dulu semalaman. Nggak semua masalah selesai kalau dipaksa malam ini juga."
-				]
-			_speak_with_reply("Pak Budi", lines_budi, "Raka", _raka_reply_for("npc_pak_budi", stress))
+				_play_turns([
+					{"who": "Pak Budi", "lines": [
+						"Tahu nggak, Mas, kenapa orang kota gampang panik begitu sesuatu berjalan pelan?",
+						"Karena di sana semua hal dikejar hitungan menit. Pesan harus dibalas detik itu juga, kiriman harus sampai hari itu juga.",
+						"Di bengkel sini, kalau saya ketemu baut berkarat yang keras banget, nggak saya paksa pakai tenaga kasar. Bisa patah dratnya."
+					]},
+					{"who": "Raka", "lines": [
+						"Terus biasanya Bapak apakan baut yang macet begitu?",
+						"Kalau di tempat kerja saya, biasanya langsung disuruh lembur sampai bautnya menyerah..."
+					]},
+					{"who": "Pak Budi", "lines": [
+						"Hahaha, saya tetesin oli pelan-pelan, lalu saya tinggal ngopi dulu sampai besok pagi. Begitu dipegang lagi, eh, langsung muter mulus!",
+						"Nggak semua masalah hidup harus dipaksa selesai malam ini juga, Mas Raka. Kadang yang kurang bukan tenaga kita, cuma waktu jeda."
+					]}
+				])
 			return true
 
 		"npc_bu_sari":
-			var lines_sari: Array[String] = []
 			if count % 2 == 0:
-				lines_sari = [
-					"Saya perhatikan tamu-tamu dari kota sering makan sambil matanya menempel ke ponsel. Perutnya kenyang, tapi pikirannya tetap lapar.",
-					"Di warung ini, nasi liwet panas paling enak disantap waktu kamu benar-benar sadar lagi mengunyah, bukan sambil baca pesan kerjaan.",
-					"Meja makan di warung maupun di kabin selalu terbuka, Mas. Anggap saja tempat menaruh beban sebelum malam turun."
-				]
+				_play_turns([
+					{"who": "Bu Sari", "lines": [
+						"Saya sering perhatikan tamu-tamu dari kota yang mampir ke warung ini, Mas Raka.",
+						"Tangan kanannya nyendok nasi liwet panas, tapi tangan kirinya pegang ponsel, matanya terus gulir layar sambil keningnya berkerut.",
+						"Perutnya memang penuh, tapi begitu selesai makan, wajahnya tetap kelihatan letih. Pikirannya masih tertinggal di ruang rapat."
+					]},
+					{"who": "Raka", "lines": [
+						"Aduh... Bu Sari kayak lagi nyindir kebiasaan makan siang saya di meja kantor setiap hari nih.",
+						"Rasanya baru di desa ini saya benar-benar mencium aroma daun pisang dan sambal hangat tanpa sambil mengetik balasan chat."
+					]},
+					{"who": "Bu Sari", "lines": [
+						"Makan itu bukan sekadar isi bensin biar kuat kerja lagi, Mas. Makan hangat itu cara paling sederhana buat bilang 'terima kasih' ke badan sendiri.",
+						"Meja di warung ini dan meja di kabin bukit selalu terbuka buat Mas Raka. Duduklah, kunyah pelan-pelan, dan taruh dulu beban kepalamu."
+					]}
+				])
 			else:
-				lines_sari = [
-					"Mas Raka pernah sadar nggak, kapan terakhir kali makan tanpa merasa bersalah karena meninggalkan laptop lima menit?",
-					"Rezeki nggak akan lari cuma gara-gara kamu duduk menikmati teh hangat lima belas menit, Mas."
-				]
-			_speak_with_reply("Bu Sari", lines_sari, "Raka", _raka_reply_for("npc_bu_sari", stress))
+				_play_turns([
+					{"who": "Bu Sari", "lines": [
+						"Mas Raka pernah menghitung nggak, kapan terakhir kali duduk minum teh hangat lima belas menit tanpa merasa bersalah?",
+						"Banyak anak muda sekarang malah cemas kalau lagi santai, seolah-olah kalau nggak sibuk hidupnya langsung tertinggal."
+					]},
+					{"who": "Raka", "lines": [
+						"Jujur, Bu... hari pertama di kabin pun tangan saya masih refleks cari HP tiap lima menit. Rasanya aneh banget saat nggak ada yang menyuruh-nyuruh."
+					]},
+					{"who": "Bu Sari", "lines": [
+						"Rezeki dan masa depan nggak akan lari cuma gara-gara kamu tarik napas lima belas menit, Mas.",
+						"Justru kalau hatimu tenang dan perutmu hangat, langkahmu ke depan nanti bakal jauh lebih jernih."
+					]}
+				])
 			return true
 
 		"npc_pak_rt":
-			var lines_rt: Array[String] = []
 			if count % 2 == 0:
-				lines_rt = [
-					"Orang sering tanya kenapa desa ini tetap tenang meski jauh dari pusat keramaian dan sinyal kencang.",
-					"Rahasianya sederhana, Mas: di sini, kalau tetangga lagi susah, yang datang duluan itu orangnya — bukan notifikasi grup chat.",
-					"Kehadiran fisik tanpa gangguan layar itu barang mahal sekarang. Nikmatilah selama Mas Raka di sini."
-				]
+				_play_turns([
+					{"who": "Pak RT", "lines": [
+						"Banyak tamu dari kota heran kenapa suasana desa ini terasa adem banget, padahal rumah kami sederhana dan sinyalnya pun sering hilang-hilangan.",
+						"Dulu saya juga sempat mikir kami ketinggalan zaman. Tapi makin ke sini saya sadar, justru kami menyimpan sesuatu yang makin langka di kota.",
+						"Di sini, kalau ada tetangga yang sakit atau kesusahan, yang datang duluan ke depan pintu itu orangnya bawa termos teh, bukan cuma stiker sedih di grup chat."
+					]},
+					{"who": "Raka", "lines": [
+						"Iya, Pak RT... di kota, ratusan pesan masuk setiap hari, tapi pas benar-benar capek rasanya tetap sendirian di kamar kos."
+					]},
+					{"who": "Pak RT", "lines": [
+						"Kehadiran yang utuh tanpa diganggu notifikasi itu barang paling mahal di zaman sekarang, Mas Raka.",
+						"Selama cuti di sini, nggak usah mikir harus jadi orang hebat dulu. Cukup jadi tetangga yang saling menyapa pagi-pagi."
+					]}
+				])
 			else:
-				lines_rt = [
-					"Kadang yang bikin seseorang kelelahan di kota bukan banyaknya kerjaan, tapi perasaan harus selalu siap sedia 24 jam buat semua orang.",
-					"Desa ini nggak menuntutmu jadi serba cepat, Mas Raka. Cukup jadi tetangga yang saling menyapa."
-				]
-			GameManager.show_dialogue("Pak RT", lines_rt, Callable())
+				_play_turns([
+					{"who": "Pak RT", "lines": [
+						"Menurut pengamatan saya nih, Mas, yang bikin orang kota cepat habis tenaganya sering kali bukan banyaknya pekerjaan itu sendiri.",
+						"Melainkan rasa harus selalu siap sedia dua puluh empat jam buat siapa saja yang mengirim pesan.",
+						"Padahal penjaga pos ronda saja punya jadwal gantian shift, masa pikiran manusia disuruh jaga malam terus tanpa pernah libur?"
+					]},
+					{"who": "Raka", "lines": [
+						"Haha, bener banget, Pak RT! Pos ronda aja ada jadwal giliran, sementara notifikasi kantor nggak kenal jam tidur."
+					]},
+					{"who": "Pak RT", "lines": [
+						"Nah itu dia! Pelan-pelan belajar bikin batas ya, Mas Raka. Orang yang berani menutup pintu saat waktunya istirahat itu bukan egois, dia cuma menjaga agar besok masih bisa membantu orang lain."
+					]}
+				])
 			return true
 
 		"npc_nenek_ratna":
-			var lines_ratna: Array[String] = []
 			if phase != "MALAM":
-				lines_ratna = [
-					"Anak-anak muda zaman sekarang seperti takut sekali pada keheningan, Nak Raka.",
-					"Begitu suasana sepi lima detik saja, tangannya langsung refleks mencari layar bercahaya untuk mengisi kepala dengan suara orang lain.",
-					"Padahal, justru saat dunia di luar diam, suara hatimu sendiri yang selama ini ketimbun bising baru berani bicara pelan."
-				]
+				_play_turns([
+					{"who": "Nenek Ratna", "lines": [
+						"Anak-anak muda zaman sekarang seperti takut sekali bertemu dengan keheningan, Nak Raka.",
+						"Begitu suasana sepi lima detik saja, baik di antrean, di teras, maupun sebelum tidur, tangannya langsung refleks menyalakan layar kecil untuk mengisi kepala dengan keramaian orang lain.",
+						"Nenek sering bertanya-tanya, apa yang sebenarnya sedang kalian hindari saat layar itu dimatikan?"
+					]},
+					{"who": "Raka", "lines": [
+						"Saya baru kepikiran sekarang, Nek... jangan-jangan selama ini saya selalu isi kepala dengan kerjaan dan berita terus karena takut mendengar betapa lelahnya diri sendiri."
+					]},
+					{"who": "Nenek Ratna", "lines": [
+						"Bisa jadi begitu, Nak. Suara hati itu sifatnya pemalu, dia nggak mau teriak-teriak bersaing sama dering ponsel.",
+						"Dia baru berani bicara pelan waktu dunia di sekitarmu diam. Jadi kalau bukit kabin terasa sunyi, jangan buru-buru kabur darinya ya. Dengarkan saja dulu."
+					]}
+				])
 			else:
-				lines_ratna = [
-					"Lihat lampu-lampu jalan bukit di malam hari ini, Nak. Cahayanya nggak menyilaukan seperti neon kota, tapi cukup menuntun langkah pulang.",
-					"Malam diciptakan supaya manusia berhenti mengejar hari kemarin dan berdamai sebelum esok datang."
-				]
-			_speak_with_reply("Nenek Ratna", lines_ratna, "Raka", _raka_reply_for("npc_nenek_ratna", stress))
+				_play_turns([
+					{"who": "Nenek Ratna", "lines": [
+						"Coba lihat lampu-lampu jalan desa malam ini, Nak Raka. Cahayanya nggak menyilaukan seperti papan reklame kota yang bikin mata perih.",
+						"Cahayanya hangat, kecil, tapi cukup untuk menunjukkan jalan pulang satu langkah demi satu langkah."
+					]},
+					{"who": "Raka", "lines": [
+						"Enak banget dilihatnya, Nek... rasanya malam di sini benar-benar mengajak orang untuk melambat."
+					]},
+					{"who": "Nenek Ratna", "lines": [
+						"Memang itu gunanya malam, Nak, supaya manusia berhenti mengejar hari kemarin, memaafkan hal-hal yang belum sempurna, dan tidur dengan hati yang ringan sebelum esok datang."
+					]}
+				])
 			return true
 
 		"npc_kids":
-			GameManager.show_dialogue("Bima & Rani", [
-				"Kak Raka! Tadi kami lomba menebak bentuk awan di atas sawah — katanya awan sore itu mirip naga tidur!",
-				"Waktu main nggak pakai HP itu rasanya hari jalan lebih panjang ya, Kak? Kok orang dewasa sering kelihatan buru-buru terus sih?",
-				"Jangan lupa main ke alun-alun lagi sebelum pulang ke kota ya, Kak Raka!"
-			], Callable())
+			_play_turns([
+				{"who": "Bima & Rani", "lines": [
+					"Kak Raka! Tadi kami tiduran di rumput sambil lomba menebak bentuk awan di atas sawah, kata Rani awan sore ini mirip naga yang lagi ngantuk!",
+					"Di sini nggak ada sinyal kencang buat main game online, tapi anehnya sehari rasanya panjang banget dan seru terus!",
+					"Kak Raka, kenapa sih orang-orang dewasa dari kota mukanya sering kelihatan cemberut dan jalan cepat-cepat terus?"
+				]},
+				{"who": "Raka", "lines": [
+					"Haha, pertanyaan telak banget itu, Bima, Rani... mungkin karena orang dewasa sering lupa caranya main tanpa mikir ini bakal jadi apa besok.",
+					"Melihat kalian lari-larian bebas tanpa HP gini bikin Kakak ingat lagi betapa serunya jadi anak kecil dulu."
+				]},
+				{"who": "Bima & Rani", "lines": [
+					"Kalau gitu Kak Raka harus janji ya: pas balik ke kota nanti, sisain waktu buat lihat awan juga, jangan cuma lihat layar laptop terus!"
+				]}
+			])
 			return true
 
 		"npc_mbah_darmo":
-			var lines_darmo: Array[String] = []
 			if count % 2 == 0:
-				lines_darmo = [
-					"Benih padi yang baru ditanam pagi ini nggak bakal bisa dipanen sore nanti, biarpun diteriaki rapat darurat sama mandor paling galak sedunia.",
-					"Alam punya hukum tumbuhnya sendiri, Le. Pohon pinus tumbuh pelan, tapi akarnya kuat menahan badai.",
-					"Kamu bekerja keras boleh, tapi jangan lupa kasih waktu buat jiwamu ikut bertumbuh, bukan cuma target kantormu."
-				]
+				_play_turns([
+					{"who": "Mbah Darmo", "lines": [
+						"Benih padi yang baru ditanam pagi ini nggak bakal bisa dipanen sore nanti, Le, biarpun diteriaki rapat darurat sama mandor paling galak sedunia.",
+						"Alam itu punya hukum tumbuhnya sendiri. Rumput liar memang tumbuh cepat, tapi sekali angin besar datang langsung rebah.",
+						"Sebaliknya, pohon pinus di hutan utara sana tumbuhnya pelan sekali, tapi akarnya menghujam dalam menahan badai puluhan tahun."
+					]},
+					{"who": "Raka", "lines": [
+						"Nasihatnya ngena sekali, Mbah... di kota, semua orang dipaksa tumbuh secepat mungkin sampai lupa memeriksa akarnya masih kuat atau nggak."
+					]},
+					{"who": "Mbah Darmo", "lines": [
+						"Bekerja keras itu mulia, Le Raka. Tapi jangan sampai cuma target kantormu yang tumbuh tinggi sementara jiwamu sendiri kerontang nggak pernah disiram.",
+						"Kasih tanahmu waktu buat bernapas, nanti panennya jauh lebih manis."
+					]}
+				])
 			else:
-				lines_darmo = [
-					"Kalau pagi-pagi kabut masih turun di pematang sawah, saya nggak langsung cangkul tanah. Saya duduk dulu mendengar burung bangun.",
-					"Orang kota sering mengira diam itu nggak produktif. Padahal tanpa jeda, sawah pun bakal kehabisan hara."
-				]
-			_speak_with_reply("Mbah Darmo", lines_darmo, "Raka", _raka_reply_for("npc_mbah_darmo", stress))
+				_play_turns([
+					{"who": "Mbah Darmo", "lines": [
+						"Kalau pagi-pagi kabut masih turun di pematang sawah, saya nggak langsung ayunkan cangkul, Le.",
+						"Saya duduk dulu di pinggir selokan, dengar suara burung bangun dan air mengalir melewati batu."
+					]},
+					{"who": "Raka", "lines": [
+						"Nggak takut pekerjaannya jadi selesai lebih sore, Mbah?"
+					]},
+					{"who": "Mbah Darmo", "lines": [
+						"Orang kota sering mengira diam lima menit itu nggak produktif. Padahal tanpa masa bera atau masa istirahat tanah, sawah paling subur pun bakal kehabisan hara dan mati.",
+						"Begitu juga kepalamu, Le. Jeda itu bagian dari kerja yang paling penting."
+					]}
+				])
 			return true
 
 		"npc_farmer_slamet":
-			GameManager.show_dialogue("Pak Slamet", [
-				"Kata Mbah Darmo, beda orang bekerja sampai cukup dengan bekerja tanpa ujung itu cuma satu: tahu kapan harus pulang.",
-				"Di sawah, begitu matahari condong ke barat, cangkul ditaruh. Besok pasti masih ada hari lagi.",
-				"Semoga selama di kabin, Mas Raka ketemu lagi rasanya punya batas jam kerja yang sehat ya!"
-			], Callable())
+			_play_turns([
+				{"who": "Pak Slamet", "lines": [
+					"Kata Mbah Darmo dulu, beda antara orang yang bekerja sampai 'cukup' dengan orang yang bekerja tanpa ujung itu cuma satu, Mas: tahu kapan harus pulang.",
+					"Di sawah sini, secapek apa pun atau seberapa banyak pun rumput yang masih tersisa, begitu matahari condong ke barat, cangkul langsung kami taruh.",
+					"Soalnya kami percaya, besok matahari masih terbit lagi. Kalau badan rusak hari ini, besok malah nggak bisa menanam apa-apa."
+				]},
+				{"who": "Raka", "lines": [
+					"Di dunia kerja kantor, kata 'cukup' itu rasanya kayak kata yang hilang dari kamus, Pak Slamet. Selesai satu tugas, tiga tugas baru langsung muncul."
+				]},
+				{"who": "Pak Slamet", "lines": [
+					"Makanya harus kita sendiri yang memasang patok batasnya, Mas Raka. Semoga selama cuti di kabin bukit ini, Mas nemu lagi rasanya menutup hari dengan tenang tanpa rasa bersalah."
+				]}
+			])
 			return true
 
 		"npc_kang_dimas":
-			var lines_dimas: Array[String] = [
-				"Jembatan kecil ini sering saya anggap batas dua dunia, Mas.",
-				"Di selatan sana sinyal 4G penuh — semua urusan kota gampang masuk. Di utara sini mulai turun ke 2 bar, 1 bar, sampai No Service di hutan.",
-				"Anehnya, makin sedikit bar sinyal di layar HP, makin jelas obrolan saya sama keluarga di rumah."
-			]
-			_speak_with_reply("Kang Dimas", lines_dimas, "Raka", "Benar juga, Kang... di kota sinyal penuh, tapi rasanya malah paling sulit terhubung dengan diri sendiri.")
+			_play_turns([
+				{"who": "Kang Dimas", "lines": [
+					"Jembatan kayu di tengah lembah ini sering saya anggap perbatasan dua dunia yang sangat berbeda, Mas Raka.",
+					"Di selatan sana sinyal 4G penuh, jadi semua urusan kota, kabar heboh, dan pesan kerjaan gampang banget menyerbu masuk.",
+					"Begitu kaki melangkah ke utara jembatan ini, bar sinyal mulai turun ke dua bar, satu bar di Bukit Kabin, sampai nol besar di Hutan Pinus dan Danau."
+				]},
+				{"who": "Raka", "lines": [
+					"Aneh juga ya, Kang... awalnya saya panik pas lihat sinyal menghilang. Tapi makin lama malah terasa lega setiap kali menyeberang ke utara."
+				]},
+				{"who": "Kang Dimas", "lines": [
+					"Betul sekali, Mas! Makin sedikit bar sinyal di layar HP, makin jernih obrolan saya sama istri dan anak di rumah.",
+					"Kadang kita memang harus memutus sinyal dunia luar sebentar supaya sinyal dengan diri sendiri bisa tersambung lagi."
+				]}
+			])
 			return true
 
 		"npc_dito":
 			var is_ap: bool = world != null and world.get("airplane_active") == true
 			if is_ap:
-				GameManager.show_dialogue("Dito", [
-					"Wih, Mode Pesawatnya sudah nyala! Gimana rasanya, Mas? Sunyi tapi justru bikin napas lega kan?",
-					"Cuti 'Back to Basic' itu intinya bukan membuang teknologi selamanya, tapi mengembalikan siapa tuannya: kita yang pegang HP, bukan HP yang menjajah hidup kita."
-				], Callable())
+				_play_turns([
+					{"who": "Dito", "lines": [
+						"Wih, Mode Pesawatnya sudah nyala beneran! Gimana rasanya, Mas Raka? Sunyi, tapi dada kerasa jauh lebih longgar kan?",
+						"Banyak orang salah paham soal tema 'Back to Basic', dikira kita harus musuhan sama teknologi dan pindah ke gua selamanya."
+					]},
+					{"who": "Raka", "lines": [
+						"Iya juga ya, Dit... ternyata bukan soal membenci ponsel atau kerjaan. Tapi soal berani bilang 'sekarang waktunya aku hidup dulu'."
+					]},
+					{"who": "Dito", "lines": [
+						"Tepat banget!! Intinya cuma mengembalikan siapa tuannya: kita yang pegang HP sebagai alat, bukan HP yang menjajah seluruh jam hidup kita!"
+					]}
+				])
 			else:
-				var lines_dito: Array[String] = [
-					"Mas Raka tahu nggak hal tersulit bagi orang kota pas pertama kali menginap di Bukit Kabin?",
-					"Bukan soal nggak ada AC atau sinyal lemah — tapi rasa bersalah waktu nggak ngapa-ngapain.",
-					"Padahal di desa ini, duduk di depan perapian, mancing di danau, dan nulis jurnal malam hari sudah cukup bikin hidup terasa lengkap."
-				]
-				_speak_with_reply("Dito", lines_dito, "Raka", _raka_reply_for("npc_dito", stress))
+				_play_turns([
+					{"who": "Dito", "lines": [
+						"Mas Raka tahu nggak, hal paling susah bagi tamu dari kota waktu pertama kali menginap di Bukit Kabin sini?",
+						"Bukan soal nggak ada AC, bukan soal jalannya menanjak, dan bukan juga soal sinyal yang cuma satu bar.",
+						"Yang paling bikin mereka gelisah justru rasa bersalah saat nggak sedang mengejar target apa-apa."
+					]},
+					{"who": "Raka", "lines": [
+						"Kena banget itu, Dit... kemarin pas HP tenang sebentar saja, kepalaku malah otomatis mikir jangan-jangan ada email penting yang kelewat atau bos lagi marah."
+					]},
+					{"who": "Dito", "lines": [
+						"Pelan-pelan aja, Mas. Otak yang terbiasa mode darurat memang butuh beberapa hari buat percaya kalau dia sudah aman.",
+						"Coba duduk di depan perapian, mancing santai di danau, atau duduk di bangku Puncak Hutan. Lama-lama Mas bakal sadar, hidup sederhana begini ternyata sudah sangat cukup."
+					]}
+				])
 			return true
 
 		"npc_kang_asep":
-			var lines_asep: Array[String] = [
-				"Banyak tamu datang ke Danau Ranu Asri sambil mengeluh bosan menunggu umpan dimakan ikan.",
-				"Padahal memancing itu latihan paling jujur buat ngilangin kebiasaan pengen serba instan, Kang.",
-				"Di sini sinyalnya nol besar. Yang ada cuma riak air, angin gunung, dan pikiranmu sendiri yang pelan-pelan jernih. (Maks 2x mancing/hari)"
-			]
-			_speak_with_reply("Kang Asep", lines_asep, "Raka", "Iya, Kang... di pinggir danau ini baru kerasa tenangnya menunggu tanpa dikejar timer rapat.")
+			_play_turns([
+				{"who": "Kang Asep", "lines": [
+					"Banyak tamu dari kota datang ke Dermaga Ranu Asri ini cuma bertahan sepuluh menit, Kang Raka. Katanya bosan nunggu umpan dimakan ikan.",
+					"Saya cuma senyum aja. Memancing itu sebenarnya bukan lomba siapa paling cepat dapat lauk, tapi latihan paling jujur buat menyembuhkan kebiasaan pengen serba instan.",
+					"Di pinggir danau ini sinyalnya nol besar. Kamu nggak bisa mempercepat air mengalir, dan kamu nggak bisa kirim pesan mendesak ke ikannya."
+				]},
+				{"who": "Raka", "lines": [
+					"Hahaha, bener juga, Kang! Nggak bisa kita kirim chat 'URGENT' ke ikan di dasar danau ya."
+				]},
+				{"who": "Kang Asep", "lines": [
+					"Yang ada cuma riak air, angin pegunungan, dan pikiranmu sendiri yang pelan-pelan mengendap jernih seperti air danau pagi hari.",
+					"Kalau kepala mulai penuh lagi, mampir aja mancing santai di dermaga ini ya, Kang! (Maksimal 2x mancing per hari biar danau tetap lestari)"
+				]}
+			])
 			return true
 
 		"npc_bang_jaka":
-			GameManager.show_dialogue("Bang Jaka", [
-				"Dulu di pabrik kota, saya kira kalau kerja sampai lupa waktu dan pulang malam terus, hidup keluarga pasti bakal aman.",
-				"Begitu di-PHK mendadak, baru sadar saya cuma dianggap angka absensi. Hampir saja keputusasaan bikin saya merusak hidup orang lain di sini.",
-				"Pak Budi dan warga desa menerima saya apa adanya sebagai manusia. Itu hal yang nggak pernah saya dapat selama lima tahun di kota."
-			], Callable())
+			_play_turns([
+				{"who": "Bang Jaka", "lines": [
+					"Dulu waktu masih kerja di pabrik kota, saya kira kalau saya lembur terus sampai lupa waktu dan pulang tengah malam tiap hari, hidup keluarga saya pasti aman.",
+					"Begitu terkena PHK sepihak bulan lalu, baru kerasa pahitnya: di sana saya ternyata cuma dianggap angka di daftar absensi.",
+					"Waktu ibu sakit dan tabungan habis, kepala saya gelap total... hampir saja keputusasaan bikin saya menghancurkan kepercayaan orang-orang baik di desa ini."
+				]},
+				{"who": "Raka", "lines": [
+					"Saya paham betul rasanya terpojok sampai napas rasanya habis, Bang. Tapi Abang berani mengakui salah dan memilih jalan jujur hari ini, dan itu butuh keberanian besar."
+				]},
+				{"who": "Bang Jaka", "lines": [
+					"Pak Budi, Bu Sari, Pak RT, dan Mas Raka menerima saya kembali sebagai manusia seutuhnya, bukan cuma kesalahan saya semalam.",
+					"Kehangatan seperti itu nggak pernah saya temukan selama lima tahun mengejar hidup di kota. Terima kasih banyak, Mas Raka."
+				]}
+			])
 			return true
 
 	return false
 
 
-static func _speak_with_reply(speaker: String, lines: Array[String], reply_who: String, reply_txt: String) -> void:
-	if reply_txt.is_empty():
-		GameManager.show_dialogue(speaker, lines, Callable())
+static func _play_turns(turns: Array) -> void:
+	_play_turn_at(turns, 0)
+
+
+static func _play_turn_at(turns: Array, idx: int) -> void:
+	if idx >= turns.size():
 		return
-	GameManager.show_dialogue(speaker, lines, func():
-		GameManager.show_dialogue(reply_who, [reply_txt], Callable())
-	)
+	var item: Dictionary = turns[idx]
+	var who: String = str(item.get("who", "Warga"))
+	var raw_lines: Array = item.get("lines", [])
+	var typed_lines: Array[String] = []
+	for s in raw_lines:
+		typed_lines.append(str(s))
+	if idx + 1 < turns.size():
+		GameManager.show_dialogue(who, typed_lines, func():
+			_play_turn_at(turns, idx + 1)
+		)
+	else:
+		GameManager.show_dialogue(who, typed_lines, Callable())
 
 
 static func _raka_reply_for(prop_id: String, stress: int) -> String:
 	match prop_id:
 		"npc_pak_budi":
-			return "Olah... benar juga, Pak. Selama ini saya bangga dianggap tahan banting, padahal sebenarnya cuma kehabisan oli." if stress >= 40 else "Terima kasih pengingatnya, Pak Budi. Kepala saya memang baru terasa ringan beberapa hari terakhir ini."
-		"npc_bu_sari":
-			return "Bener banget, Bu Sari... di kantor makan siang pun sering sambil balas chat revisi. Rasanya baru kali ini makan beneran terasa nikmat."
-		"npc_nenek_ratna":
-			return "Saya baru sadar... ternyata selama ini saya isi sepi dengan kerjaan terus karena takut mendengar betapa lelahnya diri sendiri."
-		"npc_mbah_darmo":
-			return "Nasihatnya ngena sekali, Mbah. Tidak semua hal di hidup harus dipaksa selesai secepat target harian."
-		"npc_dito":
-			return "Kena banget itu, Dit... kemarin pas HP tenang sedikit saja, kepalaku malah otomatis mikir jangan-jangan ada yang kelewat."
+			if stress >= 40:
+				return "Oalah... benar juga, Pak Budi. Selama ini saya malah bangga dianggap tahan banting, padahal sebenarnya cuma kehabisan oli dan hampir mogok di tengah jalan."
+			return "Terima kasih pengingatnya, Pak Budi. Kepala saya memang baru terasa jauh lebih ringan dan adem beberapa hari terakhir di desa ini."
 	return ""
 
 
@@ -187,55 +334,102 @@ static func _show_day7_farewell(prop_id: String, stress: int) -> bool:
 	var mid := stress <= 60
 	match prop_id:
 		"npc_dito":
-			var msg := "Wajah Mas Raka kelihatan beda banget dibanding hari pertama turun dari van! Jauh lebih cerah dan santai!" if calm else ("Hari ketujuh sudah tiba ya, Mas. Walau beban kota belum 100% hilang, setidaknya sekarang Mas tahu jalan pulangnya." if mid else "Mas Raka kelihatan masih tegang ya... jangan lupa pegang pelajaran tenang dari bukit ini pas balik ke kantor nanti!")
-			GameManager.show_dialogue("Dito", [
-				msg,
-				"Van sudah siap di Jalan Selatan (-14, 51.5). Jangan lupa sapa warga yang lain sebelum tancap gas!"
-			], Callable())
+			var msg := "Wajah Mas Raka kelihatan beda banget dibanding hari pertama turun dari van! Jauh lebih cerah, santai, dan nggak kelihatan dikejar waktu lagi!"
+			if not calm and mid:
+				msg = "Hari ketujuh sudah tiba ya, Mas. Walau beban kerja di kota mungkin belum 100% hilang, setidaknya sekarang Mas tahu tombol remnya ada di mana."
+			elif not calm and not mid:
+				msg = "Mas Raka kelihatan masih menyimpan ketegangan ya... tolong pegang erat pelajaran tenang dari bukit ini begitu nanti kembali menghadapi hiruk-pikuk kantor!"
+			_play_turns([
+				{"who": "Dito", "lines": [
+					msg,
+					"Kabin bukit bakal terasa sepi tanpa langkah pagi Mas Raka sama Si Oyen yang nungguin di teras.",
+					"Van sewaan sudah siap di Jalan Selatan. Jangan lupa pamitan ke warga lain sebelum tancap gas ya!"
+				]},
+				{"who": "Raka", "lines": [
+					"Terima kasih banyak sudah jadi teman ngobrol terbaik di bukit ini, Dit. Aku pasti bakal kangen teh hangat sore dan suasana tenang di sini."
+				]}
+			])
 			return true
+
 		"npc_pak_budi":
-			GameManager.show_dialogue("Pak Budi", [
-				"Mesin van sudah saya setel rapi, olinya baru, remnya pakem, siap melaju pulang ke kota.",
-				"Ingat pesan saya, Mas Raka: kalau nanti hidup terasa panas lagi, berhentilah menepi sebelum mesinnya jebol. Pintu bengkel ini selalu terbuka!"
-			], Callable())
+			_play_turns([
+				{"who": "Pak Budi", "lines": [
+					"Mesin van sudah saya setel rapi, olinya baru, remnya pakem, siap mengantar Mas Raka pulang dengan selamat ke kota.",
+					"Ingat pesan orang bengkel ini ya: kalau suatu hari hidup terasa terlalu panas dan berasap lagi, berhentilah menepi sebelum mesinnya jebol.",
+					"Pintu bengkel dan bukit desa ini selalu terbuka kapan pun Mas Raka butuh tempat buat bernapas lagi."
+				]},
+				{"who": "Raka", "lines": [
+					"Terima kasih banyak, Pak Budi! Gara-gara van mogok di sini, saya malah menemukan hal yang jauh lebih berharga daripada jadwal liburan di brosur."
+				]}
+			])
 			return true
+
 		"npc_bu_sari":
-			GameManager.show_dialogue("Bu Sari", [
-				"Sudah waktunya pulang ya, Mas Raka... rasanya kabin atas bukit bakal sepi lagi nih!",
-				"Saya bungkusin rempeyek sama teh kering buat teman nyetir. Jangan lupa makan teratur di kota nanti ya, Mas!"
-			], Callable())
+			_play_turns([
+				{"who": "Bu Sari", "lines": [
+					"Sudah hari ketujuh saja ya, Mas Raka... rasanya baru kemarin Mas datang ke warung dengan muka pucat mencari tukang bengkel.",
+					"Ini saya bungkuskan rempeyek kacang sama daun teh gunung kering buat teman di perjalanan nanti.",
+					"Janji sama Ibu ya: di kota nanti, kalau waktunya makan siang, taruh HP-nya dulu sebentar. Badanmu itu rumah satu-satunya yang kamu punya."
+				]},
+				{"who": "Raka", "lines": [
+					"Siap, Bu Sari! Janji saya nggak akan makan siang sambil balas chat revisi lagi. Terima kasih banyak atas semua masakan hangatnya!"
+				]}
+			])
 			return true
+
 		"npc_pak_rt":
-			GameManager.show_dialogue("Pak RT", [
-				"Atas nama seluruh warga desa, terima kasih banyak, Mas Raka! Dari bantu Bima, ronda malam, sampai mendamaikan Bang Jaka.",
-				"Kalau penat kota datang lagi, ingat saja jalan ke desa ini. Di sini Mas selalu punya rumah kedua."
-			], Callable())
+			_play_turns([
+				{"who": "Pak RT", "lines": [
+					"Atas nama seluruh warga desa, terima kasih banyak untuk tujuh hari yang luar biasa, Mas Raka!",
+					"Dari membantu layang-layang Bima, ikut ronda malam di hutan, sampai membantu Bang Jaka menemukan jalan pulang yang jujur.",
+					"Kalau suatu hari penat kota datang lagi, ingat saja jalan menyeberangi jembatan desa ini. Di sini Mas selalu punya rumah kedua."
+				]},
+				{"who": "Raka", "lines": [
+					"Justru saya yang berterima kasih, Pak RT. Warga desa ini sudah mengingatkan saya lagi bagaimana rasanya hidup sebagai manusia, bukan cuma karyawan."
+				]}
+			])
 			return true
+
 		"npc_nenek_ratna":
 			GameManager.show_dialogue("Nenek Ratna", [
-				"Pulanglah dengan hati yang lapang, Nak. Jangan biarkan layar kecil di sakumu mencuri seluruh harimu lagi.",
-				"Hati-hati di jalan, semoga kelak kembali membawa kabar bahagia."
+				"Pulanglah dengan hati yang lapang dan langkah yang tidak tergesa-gesa, Nak Raka.",
+				"Jangan biarkan layar kecil di sakumu mencuri seluruh harimu lagi. Simpan baik-baik keheningan desa ini di dalam dadamu.",
+				"Hati-hati di jalan, Nak. Semoga kelak kamu kembali ke sini membawa cerita yang lebih bahagia."
 			], Callable())
 			return true
+
 		"npc_bang_jaka":
-			GameManager.show_dialogue("Bang Jaka", [
-				"Selamat jalan, Mas Raka! Berkat ketenangan Mas waktu itu, saya bisa mulai hidup baru yang jujur di bengkel Pak Budi.",
-				"Mas bukan cuma memperbaiki masalah desa ini — Mas ikut menyelamatkan hidup saya juga."
-			], Callable())
+			_play_turns([
+				{"who": "Bang Jaka", "lines": [
+					"Selamat jalan, Mas Raka! Pagi ini saya sudah mulai bantu Pak Budi merapikan perkakas bengkel dan antar pesanan warga.",
+					"Berkat ketenangan Mas waktu di gubuk malam itu, saya bisa memulai hidup baru yang jujur tanpa harus sembunyi-sembunyi lagi.",
+					"Mas Raka bukan cuma membantu menyelesaikan masalah desa ini, tapi juga ikut menyelamatkan hidup saya dan ibu saya."
+				]},
+				{"who": "Raka", "lines": [
+					"Semangat terus ya, Bang Jaka! Salam hangat buat ibu di rumah. Saya senang sekali melihat Abang tersenyum lepas hari ini."
+				]}
+			])
 			return true
+
 		"npc_kang_asep":
 			GameManager.show_dialogue("Kang Asep", [
-				"Hati-hati di jalan pulang, Kang Raka! Jangan lupa kesabaran danau ini pas nanti menghadapi macet dan rapat kantor ya!"
+				"Hati-hati di jalan pulang, Kang Raka! Rasanya dermaga bakal kangen sama teman mancing yang makin lama makin sabar ini.",
+				"Jangan lupa bawa pulang ketenangan air Danau Ranu Asri pas nanti menghadapi macet kota dan rapat dadakan ya, Kang!"
 			], Callable())
 			return true
+
 		"npc_mbah_darmo":
 			GameManager.show_dialogue("Mbah Darmo", [
-				"Ingat musimnya padi, Le: ada saat menanam, ada saat menyiangi, ada saat diam menunggu. Selamat jalan kembali ke kota!"
+				"Ingat selalu hukumnya padi di sawah, Le Raka: ada musim menanam, ada musim merawat, dan ada musim membiarkan tanah beristirahat.",
+				"Selamat jalan kembali ke kota. Jadilah pohon pinus yang akarnya tenang, bukan rumput yang mudah roboh diterpa angin."
 			], Callable())
 			return true
+
 		"npc_kids":
 			GameManager.show_dialogue("Bima & Rani", [
-				"Dadah Kak Raka!! Kapan-kapan liburan lagi ke sini ya, nanti kita main layang-layang yang lebih tinggi lagi!"
+				"Dadah Kak Raka!! Terima kasih sudah ambilkan layang-layang Bima dan main sama kami di alun-alun!",
+				"Kapan-kapan cuti ke desa lagi ya, Kak! Nanti kita lomba terbangkan layang-layang lebih tinggi lagi, tanpa HP!"
 			], Callable())
 			return true
+
 	return false

@@ -37,6 +37,11 @@ func _ready() -> void:
 	interaction_area.area_entered.connect(_on_interact_area_entered)
 	interaction_area.area_exited.connect(_on_interact_area_exited)
 
+	var status_vfx := RakaStatusVFX.new()
+	status_vfx.name = "RakaStatusVFX"
+	add_child(status_vfx)
+	status_vfx.setup(sprite)
+
 
 func set_character_texture(tex: Texture2D, px_size: float = 0.0050) -> void:
 	if tex != null and is_instance_valid(sprite):

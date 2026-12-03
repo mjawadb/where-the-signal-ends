@@ -36,7 +36,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				GameManager.set_day_phase("SIANG", "11:30", "Hari ke-3 • Siang Sejuk")
 				world.mark_meal_eaten("SIANG")
 				apply_lighting("SIANG")
-				GameManager.set_todo("Ambil Layang-layang (-8.5, 22.0) & petik 3 Daun Teh di Hutan Utara")
+				GameManager.set_todo("Ambil Layang-layang Bima dekat sungai & petik 3 Daun Teh di Hutan Utara")
 				var place_name := "Meja Warung Bu Sari" if prop_id == "warung_meal" else "Meja Makan Kabin"
 				GameManager.show_dialogue("Raka", [
 					"Sarapan bubur hangat di " + place_name + " bikin badan segar! (Stres -2, Semangat +35)",
@@ -62,7 +62,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 			if _kite_found and not _kite_returned:
 				_kite_returned = true
 				GameManager.remove_items_matching("Layang-Layang Bima")
-				GameManager.change_stress(-3)
+				GameManager.change_stress(-2)
 				GameManager.change_energy(8)
 				AudioManager.play_sfx("pickup", -3.0, 0.04)
 				InteractableProp.set_prompt(props, "npc_kids", "[E] Sapa Bima & Rani")
@@ -73,7 +73,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 			else:
 				GameManager.show_dialogue("Bima & Rani", [
 					"Kak Raka tau nggak, di sini nggak ada sinyal kencang tapi sore selalu ramai tawa anak-anak!",
-					"Oh iya, kemarin layang-layang Bima putus menyangkut di pohon tepi sungai sebelah barat jembatan (-8.5, 22.0). Kakak mau bantu ambilkan?"
+					"Oh iya, kemarin layang-layang Bima putus menyangkut di pohon tepi sungai sebelah barat jembatan. Kakak mau bantu ambilkan?"
 				], Callable())
 			return true
 
@@ -117,7 +117,7 @@ func _collect_tea(prop_node: Node) -> void:
 	AudioManager.play_sfx("pickup", -3.5, 0.06)
 	if _tea_count >= 3:
 		GameManager.add_item("Daun Teh Hutan (3/3)")
-		GameManager.set_todo("Kembali ke Perapian / Dito di Kabin (-19, -8) untuk seduh Teh Sore!")
+		GameManager.set_todo("Kembali ke Perapian / Dito di Bukit Kabin untuk seduh Teh Sore!")
 	else:
 		GameManager.set_todo("Petik Daun Teh di Hutan Utara (%d/3)" % _tea_count)
 
@@ -125,14 +125,14 @@ func _collect_tea(prop_node: Node) -> void:
 func _brew_tea_and_start_evening() -> void:
 	_stage = 2
 	GameManager.remove_items_matching("Daun Teh Hutan (3/3)")
-	GameManager.change_stress(-4)
+	GameManager.change_stress(-3)
 	GameManager.change_energy(10)
 	AudioManager.play_sfx("pickup", -3.0, 0.05)
 	GameManager.set_day_phase("SORE", "16:45", "Hari ke-3 • Sore Senja")
 	apply_lighting("SORE")
-	GameManager.set_todo("Mancing Senja di Dermaga Danau Ranu Asri (+21.8, -32)")
+	GameManager.set_todo("Mancing Senja di Dermaga Danau Ranu Asri")
 	GameManager.show_dialogue("Dito", [
-		"Harum teh gunung buatan sendiri! Kepala terasa makin ringan (-4 Stres)!",
+		"Harum teh gunung buatan sendiri! Kepala terasa makin ringan (Stres -3)!",
 		"Langit mulai menguning oranye. Pas sekali kalau sekarang jalan ke Dermaga Danau Ranu Asri untuk mancing sore!"
 	], Callable())
 
@@ -141,8 +141,8 @@ func _collect_mushroom(prop_node: Node) -> void:
 	prop_node.mark_collected()
 	_mush_count += 1
 	AudioManager.play_sfx("pickup", -3.0, 0.06)
-	GameManager.change_stress(-1)
 	if _mush_count >= 3:
+		GameManager.change_stress(-2)
 		InteractableProp.set_group_active(props, ["mush_1", "mush_2", "mush_3", "mush_4"], false)
 		GameManager.add_item("Jamur Bercahaya (3/3)")
 		GameManager.set_todo("Misi Malam selesai! Pulang makan & tidur di Kabin -> Hari ke-4")

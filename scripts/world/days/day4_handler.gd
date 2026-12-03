@@ -33,13 +33,13 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 		"npc_pak_budi":
 			if _ronda_started:
 				GameManager.show_dialogue("Pak Budi", [
-					"Ronda Malam sudah dimulai, Mas! Ikuti jejak berlumpur ke Gubuk Hutan Utara (-38, -46)!"
+					"Ronda Malam sudah dimulai, Mas! Ikuti jejak berlumpur ke Gubuk Hutan Utara!"
 				], Callable())
 				return true
 			_asked_budi = true
 			GameManager.show_dialogue("Pak Budi", [
 				"Pagi ini kepala saya ikut pusing, Mas Raka... kotak perkakas andalan bengkel dan karung beras Bu Sari hilang semalam.",
-				"Anehnya, yang hilang cuma barang kebutuhan dasar dan perkakas kerja — televisi atau uang kas warung malah nggak disentuh.",
+				"Anehnya, yang hilang cuma barang kebutuhan dasar dan perkakas kerja, sedangkan televisi atau uang kas warung malah nggak disentuh.",
 				"Kata Nenek Ratna, ada bayangan berjaket gelap melintas menyeberangi jembatan ke arah utara sebelum subuh."
 			], func():
 				_check_investigation_ready()
@@ -49,7 +49,7 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 		"npc_bu_sari":
 			if _ronda_started:
 				GameManager.show_dialogue("Bu Sari", [
-					"Hati-hati menyusuri hutan malam ini ya, Mas Raka! Pelakunya kelihatannya sembunyi di gubuk barat laut (-38, -46)."
+					"Hati-hati menyusuri hutan malam ini ya, Mas Raka! Pelakunya kelihatannya sembunyi di gubuk barat laut."
 				], Callable())
 				return true
 			_asked_sari = true
@@ -72,13 +72,13 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				else:
 					GameManager.show_dialogue("Pak RT", [
 						"Baik, keterangan Pak Budi dan Bu Sari sudah jelas: pelakunya lari ke arah jembatan utara!",
-						"Matahari mulai turun. Ayo nyalakan lentera — saatnya RONDA MALAM menyusuri jejak berlumpur!"
+						"Matahari mulai turun. Ayo nyalakan lentera, saatnya RONDA MALAM menyusuri jejak berlumpur!"
 					], func():
 						_start_night_ronda()
 					)
 			elif not world.crate_recovered:
 				GameManager.show_dialogue("Pak RT", [
-					"Ikuti jejak sepatu berlumpur menuju Gubuk Tua di ujung Hutan Barat Laut (-38, -46)!",
+					"Ikuti jejak sepatu berlumpur menuju Gubuk Tua di ujung Hutan Barat Laut!",
 					"Bang Jaka atau si pencuri pasti masih bersembunyi di depan gubuk sana. Hati-hati!"
 				], Callable())
 			else:
@@ -111,9 +111,9 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				world.crate_recovered = true
 				AudioManager.play_sfx("pickup", -3.0, 0.04)
 				GameManager.add_item("Peti Perkakas & Beras Desa")
-				GameManager.change_stress(-3)
+				GameManager.change_stress(-2)
 				GameManager.log_activity("Mengamankan Peti Perkakas & Beras Desa")
-				GameManager.set_todo("Konflik selesai! Masuk Kabin (-26, -7.8) untuk menulis jurnal & tidur -> Hari 5")
+				GameManager.set_todo("Konflik selesai! Masuk Kabin untuk menulis jurnal & tidur -> Hari 5")
 				GameManager.show_dialogue("Raka", [
 					"Peti berisi perkakas Pak Budi & beras Bu Sari aman! Sekarang kembali ke Kabin untuk menulis jurnal dan istirahat."
 				], Callable())
@@ -125,9 +125,9 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				_clues_found += 1
 				AudioManager.play_sfx("interact", -3.0, 0.05)
 				GameManager.show_dialogue("Raka", [
-					"Jejak sepatu berlumpur ke-%d ditemukan! Arahnya terus masuk ke Gubuk Tua di ujung Barat Laut (-38, -46)." % _clues_found
+					"Jejak sepatu berlumpur ke-%d ditemukan! Arahnya terus masuk ke Gubuk Tua di ujung Barat Laut." % _clues_found
 				], func():
-					GameManager.set_todo("Ronda Malam: Temui sosok di Gubuk Hutan Utara (-38, -46) (Jejak %d/3)" % _clues_found)
+					GameManager.set_todo("Ronda Malam: Temui sosok di Gubuk Hutan Utara (Jejak %d/3)" % _clues_found)
 				)
 				return true
 
@@ -140,7 +140,7 @@ func _check_investigation_ready() -> void:
 	if _asked_budi and _asked_sari:
 		GameManager.set_day_phase("SORE", "17:10", "Hari ke-4 • Sore Siaga")
 		apply_lighting("SORE")
-		GameManager.set_todo("Lapor ke Pak RT di Pos Ronda (-5, 33) untuk mulai RONDA MALAM")
+		GameManager.set_todo("Lapor ke Pak RT di Pos Ronda untuk mulai RONDA MALAM")
 
 
 func _start_night_ronda() -> void:
@@ -153,7 +153,7 @@ func _start_night_ronda() -> void:
 		props["npc_bang_jaka"].prompt_text = "[E] Temui Sosok di Gubuk"
 	InteractableProp.set_prop_active(props, "npc_bang_jaka", true)
 	InteractableProp.set_prop_active(props, "stolen_crate", true)
-	GameManager.set_todo("RONDA MALAM: Ikuti jejak berlumpur ke Gubuk Hutan Utara (-38, -46)!")
+	GameManager.set_todo("RONDA MALAM: Ikuti jejak berlumpur ke Gubuk Hutan Utara!")
 
 
 func _start_thief_whack_minigame() -> void:
@@ -175,7 +175,7 @@ func _start_thief_whack_minigame() -> void:
 				"Besok pagi kita kembalikan peti ini baik-baik. Saya bantu bicara ke Pak RT dan Pak Budi supaya Abang bisa mulai kerja jujur di bengkel!"
 			], func():
 				InteractableProp.set_prompt(props, "npc_bang_jaka", "[E] Tenangkan Bang Jaka")
-				GameManager.set_todo("Ambil Peti Barang Desa di sebelah gubuk (-39.5, -44.5) lalu masuk Kabin")
+				GameManager.set_todo("Ambil Peti Barang Desa di sebelah gubuk lalu masuk Kabin")
 			)
 		)
 	)

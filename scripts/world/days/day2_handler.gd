@@ -84,7 +84,7 @@ func handle_interaction(prop_id: String, _prop_node: Node) -> bool:
 				], Callable())
 			else:
 				GameManager.show_dialogue("Papan Bengkel Pak Budi", [
-					"Bengkel Desa — Pak Budi. Papan tutupnya sudah dilepas."
+					"Bengkel Desa Pak Budi. Papan tutupnya sudah dilepas."
 				], Callable())
 			return true
 
@@ -334,7 +334,7 @@ func _meet_budi_and_teleport_to_van() -> void:
 func _play_van_dialogue() -> void:
 	GameManager.show_dialogue("Pak Budi", [
 		"Untung cuma selang pengapian dan dinamo yang minta pensiun dini. Bisa beres kok, Mas.",
-		"Tapi komponen penggantinya baru datang kira-kira lima hari lagi dari kota — di sini kiriman nggak seinstan paket kilat."
+		"Tapi komponen penggantinya baru datang kira-kira lima hari lagi dari kota, soalnya di sini kiriman nggak seinstan paket kilat."
 	], func():
 		GameManager.show_dialogue("Raka", [
 			"LIMA HARI?! Padahal jatah cuti saya cuma seminggu penuh...",

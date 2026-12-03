@@ -40,6 +40,8 @@ const SFX_PATHS: Dictionary = {
 	"breath_inhale": "res://assets/audio/sfx/sfx_breath_inhale.wav",
 	"breath_hold": "res://assets/audio/sfx/sfx_breath_hold.wav",
 	"breath_exhale": "res://assets/audio/sfx/sfx_breath_exhale.wav",
+	"angel_choir": "res://assets/audio/sfx/sfx_angel_choir.wav",
+	"stone_rise": "res://assets/audio/sfx/sfx_stone_rise.wav",
 }
 
 const BGM_ROOM_PATH := "res://assets/audio/bgm/bgm_room_night.wav"
@@ -191,9 +193,9 @@ func set_world_stress_bgm(stress_val: int, cheerful_override: bool = false) -> v
 func _pick_world_track(stress_val: int, cheerful: bool) -> String:
 	if _world_phase == "MALAM" and ResourceLoader.exists(BGM_WORLD_NIGHT):
 		return BGM_WORLD_NIGHT
-	if cheerful or stress_val < 25:
+	if cheerful or stress_val <= 37:
 		return BGM_STRESS_LOW if ResourceLoader.exists(BGM_STRESS_LOW) else BGM_VILLAGE_PATH
-	if stress_val <= 60:
+	if stress_val < 72:
 		return BGM_STRESS_MID if ResourceLoader.exists(BGM_STRESS_MID) else BGM_VILLAGE_PATH
 	return BGM_STRESS_HIGH if ResourceLoader.exists(BGM_STRESS_HIGH) else BGM_VILLAGE_PATH
 

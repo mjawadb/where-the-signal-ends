@@ -133,7 +133,7 @@ func _build_forest_and_trees(lighting: DayNightLighting) -> void:
 		Vector3(-8.5, 2.45, -30.5), Vector3(-1.5, 2.45, -29.5), Vector3(4.5, 2.45, -31.0),
 		Vector3(-49.0, 2.45, -43.0), Vector3(-44.5, 2.45, -48.0), Vector3(-31.0, 2.45, -41.5),
 		Vector3(-25.5, 2.45, -43.5), Vector3(-18.0, 2.45, -44.0), Vector3(-11.0, 2.45, -42.5),
-		Vector3(-4.5, 2.45, -39.5), Vector3(2.5, 2.45, -39.0), Vector3(8.5, 2.45, -38.5),
+		Vector3(-4.5, 2.45, -39.5), Vector3(6.2, 2.45, -40.2), Vector3(8.5, 2.45, -38.5),
 		Vector3(-47.0, 2.45, -54.5), Vector3(-41.0, 2.45, -55.0), Vector3(-34.5, 2.45, -54.5),
 		Vector3(-28.0, 2.45, -53.0), Vector3(-21.5, 2.45, -54.0), Vector3(-15.0, 2.45, -53.5),
 		Vector3(-8.5, 2.45, -54.5), Vector3(-2.0, 2.45, -54.0), Vector3(5.0, 2.45, -53.5),
@@ -255,8 +255,9 @@ func _add_prop(
 	root.add_child(sp)
 
 	if _atmosphere != null and (node_name.begins_with("TropTree_") or node_name.begins_with("PineTree_") or node_name.begins_with("FlowerBush_")):
-		var sway_amp := 2.4 if node_name.begins_with("FlowerBush_") else 1.35
-		_atmosphere.register_sway_sprite(sp, sway_amp)
+		var sway_amp := 1.8 if node_name.begins_with("FlowerBush_") else (1.55 if node_name.begins_with("TropTree_") else 1.25)
+		var trunk_cut := 0.90 if node_name.begins_with("FlowerBush_") else (0.56 if node_name.begins_with("TropTree_") else 0.78)
+		_atmosphere.register_sway_sprite(sp, sway_amp, trunk_cut)
 
 	if shadow_scale != Vector3.ZERO:
 		var sh := Sprite3D.new()
