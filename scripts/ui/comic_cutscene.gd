@@ -19,6 +19,7 @@ var _fade_curtain: ColorRect
 var _can_advance: bool = false
 var _advance_requested: bool = false
 var _is_done: bool = false
+var _instant_open: bool = false
 
 
 func _ready() -> void:
@@ -28,17 +29,22 @@ func _ready() -> void:
 
 ## panels: Array of Dictionary -> [{"tag": "...", "text": "...", "texture": "res://..."}]
 ## keep_black_at_end: true jika setelah cutscene mau lanjut ke layar hitam / transisi scene
-func play_sequence(panels: Array[Dictionary], keep_black_at_end: bool = true) -> void:
+## instant_open: true jika dipanggil langsung dari MainMenu tanpa kedip hitam di awal
+func play_sequence(panels: Array[Dictionary], keep_black_at_end: bool = true, instant_open: bool = false) -> void:
 	if panels.is_empty():
 		finished.emit()
 		return
 
+	_instant_open = instant_open
 	GameManager.is_ui_locked = true
 
-	_fade_curtain.color.a = 1.0
-	var open_tw := create_tween()
-	open_tw.tween_property(_fade_curtain, "color:a", 0.0, 0.70)
-	await open_tw.finished
+	if _instant_open:
+		_fade_curtain.color.a = 0.0
+	else:
+		_fade_curtain.color.a = 1.0
+		var open_tw := create_tween()
+		open_tw.tween_property(_fade_curtain, "color:a", 0.0, 0.70)
+		await open_tw.finished
 
 	for i in range(panels.size()):
 		await _show_panel(panels[i], i, panels.size())
@@ -65,6 +71,7 @@ func _show_panel(data: Dictionary, index: int, total: int) -> void:
 	_can_advance = false
 	_advance_requested = false
 	var is_first := (index == 0)
+	var seamless_first := (is_first and _instant_open)
 
 	if not is_first:
 		var out_tw := create_tween().set_parallel(true)
@@ -83,17 +90,23 @@ func _show_panel(data: Dictionary, index: int, total: int) -> void:
 
 	var vp_size := get_viewport().get_visible_rect().size
 	_panel_texture_rect.pivot_offset = vp_size * 0.5
-	var start_scale := 1.08 if (index % 2 == 0) else 1.02
-	var end_scale := 1.01 if (index % 2 == 0) else 1.08
+
+	# Jika seamless dari MainMenu, mulai dari skala 1.0 agar menyambung mulus tanpa lompat
+	var start_scale := 1.0 if seamless_first else (1.08 if (index % 2 == 0) else 1.02)
+	var end_scale := 1.06 if seamless_first else (1.01 if (index % 2 == 0) else 1.08)
 	_panel_texture_rect.scale = Vector2(start_scale, start_scale)
 
-	_art_stage.modulate.a = 0.0
 	_tag_label.modulate.a = 1.0
 	_narration_label.modulate.a = 1.0
 	_next_hint_label.modulate.a = 1.0
 
 	var in_tw := create_tween().set_parallel(true)
-	in_tw.tween_property(_art_stage, "modulate:a", 1.0, 0.50).set_trans(Tween.TRANS_SINE)
+	if seamless_first:
+		_art_stage.modulate.a = 1.0
+	else:
+		_art_stage.modulate.a = 0.0
+		in_tw.tween_property(_art_stage, "modulate:a", 1.0, 0.50).set_trans(Tween.TRANS_SINE)
+
 	in_tw.tween_property(_panel_texture_rect, "scale", Vector2(end_scale, end_scale), 5.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 	var text_len: int = _narration_label.text.length()
@@ -232,6 +245,6 @@ func _build_ui() -> void:
 
 	_fade_curtain = ColorRect.new()
 	_fade_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_fade_curtain.color = Color(0.0, 0.0, 0.0, 1.0)
+	_fade_curtain.color = Color(0.0, 0.0, 0.0, 0.0)
 	_fade_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade_curtain)

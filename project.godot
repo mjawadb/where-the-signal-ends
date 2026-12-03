@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Where the Signal Ends"
-run/main_scene="res://scenes/world/day1_room.tscn"
+run/main_scene="uid://bgfyv1n4wgpf3"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://autoload/game_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
+PauseMenu="*uid://btsmpxwghyfpu"
 
 [display]
 

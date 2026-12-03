@@ -73,6 +73,8 @@ var _pre_boss_path: String = ""
 var _cheerful_override: bool = false
 var _world_phase: String = "PAGI"
 
+var _bgm_vol_mult: float = 1.0
+var _sfx_vol_mult: float = 1.0
 
 func _ready() -> void:
 	_rng.randomize()
@@ -327,3 +329,35 @@ func duck_bgm(ducked: bool) -> void:
 	var target_db := -24.0 if ducked else _bgm_base_db
 	var tw := create_tween()
 	tw.tween_property(_active_bgm, "volume_db", target_db, 0.35)
+
+
+func set_bgm_volume(linear_val: float) -> void:
+	_bgm_vol_mult = clampf(linear_val, 0.0, 1.0)
+	if is_instance_valid(_active_bgm) and _active_bgm.playing:
+		_active_bgm.volume_db = _calc_bgm_db(_bgm_base_db)
+
+
+func get_bgm_volume() -> float:
+	return _bgm_vol_mult
+
+
+func set_sfx_volume(linear_val: float) -> void:
+	_sfx_vol_mult = clampf(linear_val, 0.0, 1.0)
+	if is_instance_valid(_fire_loop_player) and _fire_loop_player.playing:
+		_fire_loop_player.volume_db = _calc_sfx_db(-12.0)
+
+
+func get_sfx_volume() -> float:
+	return _sfx_vol_mult
+
+
+func _calc_bgm_db(base_db: float) -> float:
+	if _bgm_vol_mult <= 0.001:
+		return -80.0
+	return base_db + linear_to_db(_bgm_vol_mult)
+
+
+func _calc_sfx_db(base_db: float) -> float:
+	if _sfx_vol_mult <= 0.001:
+		return -80.0
+	return base_db + linear_to_db(_sfx_vol_mult)
