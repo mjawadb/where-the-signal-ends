@@ -22,9 +22,17 @@ func _ready() -> void:
 	atmo.setup(null, self)
 	atmo.set_fixed_preset("ROOM_DAY1")
 
+	var player_node := get_node_or_null("Player25D")
+	if is_instance_valid(player_node):
+		player_node.default_surface = "hard"
+
 	transition_layer.visible = true
 	transition_box.visible = false
-	transition_rect.modulate.a = 1.0
+	transition_rect.modulate.a = 0.0
+
+	var blind_curtain := _WindowBlindCurtain.new()
+	transition_layer.add_child(blind_curtain)
+	GameManager.clear_black_curtain_instant()
 
 	prop_laptop.interacted.connect(_on_prop_interacted)
 	prop_backpack.interacted.connect(_on_prop_interacted)
@@ -42,10 +50,17 @@ func _ready() -> void:
 	AudioManager.set_world_stress_bgm(85)
 	AudioManager.play_bgm_room()
 
-	var room_fade := create_tween()
-	room_fade.tween_property(transition_rect, "modulate:a", 0.0, 0.85)
-	await room_fade.finished
+	GameManager.is_ui_locked = true
+	var vp_h := get_viewport().get_visible_rect().size.y
+	if vp_h <= 0.0:
+		vp_h = 720.0
+	var blind_tw := create_tween()
+	blind_tw.tween_interval(0.16)
+	blind_tw.tween_property(blind_curtain, "position:y", -(vp_h + blind_curtain.teeth_height + 16.0), 1.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await blind_tw.finished
+	blind_curtain.queue_free()
 	transition_layer.visible = false
+	GameManager.is_ui_locked = false
 
 	GameManager.show_dialogue("Raka", [
 		"Huh... akhirnya cuti 7 hari disetujui juga. Kepala rasanya mau meledak lihat spreadsheet terus.",
@@ -159,11 +174,38 @@ func _go_to_day2() -> void:
 	transition_layer.visible = true
 
 	var tw := create_tween()
-	tw.tween_property(transition_rect, "modulate:a", 1.0, 0.95)
-	tw.tween_interval(0.35)
+	tw.tween_property(transition_rect, "modulate:a", 1.0, 0.95).set_trans(Tween.TRANS_SINE)
+	tw.tween_interval(0.25)
 	tw.tween_callback(func():
 		AudioManager.duck_bgm(false)
 		GameManager.is_ui_locked = false
 		GameManager.start_village_journey()
-		get_tree().change_scene_to_file("res://scenes/world/main_world.tscn")
+		GameManager.transition_to_scene("res://scenes/world/main_world.tscn", 0.0, 0.85, false)
 	)
+
+
+class _WindowBlindCurtain extends Control:
+	var teeth_height: float = 46.0
+
+	func _init() -> void:
+		set_anchors_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _draw() -> void:
+		var sz := size
+		if sz.x <= 0.0 or sz.y <= 0.0:
+			sz = get_viewport_rect().size
+		var col := Color(0.02, 0.02, 0.03, 1.0)
+		draw_rect(Rect2(Vector2.ZERO, sz), col, true)
+		var teeth_count := 10
+		var step_w := sz.x / float(teeth_count)
+		for i in range(teeth_count):
+			var x0 := float(i) * step_w
+			var x1 := x0 + step_w
+			var xm := (x0 + x1) * 0.5
+			var poly := PackedVector2Array([
+				Vector2(x0 - 1.0, sz.y - 2.0),
+				Vector2(x1 + 1.0, sz.y - 2.0),
+				Vector2(xm, sz.y + teeth_height),
+			])
+			draw_colored_polygon(poly, col)

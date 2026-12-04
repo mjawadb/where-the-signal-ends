@@ -36,7 +36,13 @@ func enter_day() -> void:
 	apply_lighting("PAGI")
 	GameManager.set_todo("Bicara dengan Dito di depan kabin")
 
-	await get_tree().create_timer(0.85).timeout
+	if not world.is_inside_cabin():
+		await get_tree().create_timer(0.85).timeout
+		if GameManager.current_day == 3 and _stage == Stage.INTRO_DITO:
+			play_morning_orientation()
+
+
+func play_morning_orientation() -> void:
 	if GameManager.current_day == 3 and _stage == Stage.INTRO_DITO:
 		_start_dito_cabin_dialogue()
 
@@ -115,6 +121,8 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 				_start_tea_brewing_at_warung()
 				return true
 			if prop_id == "warung_meal":
+				if not world.can_eat_now():
+					return false
 				AudioManager.play_sfx("pickup", -4.0, 0.05)
 				GameManager.change_energy(30)
 				GameManager.change_stress(-2)
@@ -126,6 +134,8 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 			return false
 
 		"cabin_meal":
+			if not world.can_eat_now():
+				return false
 			AudioManager.play_sfx("pickup", -4.0, 0.05)
 			GameManager.change_energy(25)
 			GameManager.change_stress(-1)

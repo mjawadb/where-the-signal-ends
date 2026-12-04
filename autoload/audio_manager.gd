@@ -12,6 +12,23 @@ const FOOTSTEP_PATHS: Array[String] = [
 	"res://assets/audio/sfx/sfx_footstep_5.ogg"
 ]
 
+const GRASS_FOOTSTEP_PATHS: Array[String] = [
+	"res://assets/audio/sfx/sfx_footstep_grass_0.ogg",
+	"res://assets/audio/sfx/sfx_footstep_grass_1.ogg",
+	"res://assets/audio/sfx/sfx_footstep_grass_2.ogg",
+	"res://assets/audio/sfx/sfx_footstep_grass_3.ogg",
+	"res://assets/audio/sfx/sfx_footstep_grass_4.ogg",
+	"res://assets/audio/sfx/sfx_footstep_grass_5.ogg",
+]
+
+const SURFACE_FOOTSTEP_PATHS: Dictionary = {
+	"grass": GRASS_FOOTSTEP_PATHS,
+	"dirt": GRASS_FOOTSTEP_PATHS,
+	"hard": FOOTSTEP_PATHS,
+	"wood": FOOTSTEP_PATHS,
+	"stone": FOOTSTEP_PATHS,
+}
+
 const SFX_PATHS: Dictionary = {
 	"ui_click": "res://assets/audio/sfx/sfx_ui_click.wav",
 	"interact": "res://assets/audio/sfx/sfx_interact.wav",
@@ -54,6 +71,8 @@ const BGM_BOSS_BATTLE := "res://assets/audio/bgm/bgm_boss_battle.wav"
 const BGM_THIEF_CHASE := "res://assets/audio/bgm/bgm_thief_chase.wav"
 
 var _footsteps: Array[AudioStream] = []
+var _surface_footsteps: Dictionary = {}
+var _last_step_by_surface: Dictionary = {}
 var _streams: Dictionary = {}
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _bgm_a: AudioStreamPlayer
@@ -86,6 +105,17 @@ func _ready() -> void:
 			var st := load(path) as AudioStream
 			if st != null:
 				_footsteps.append(st)
+
+	for surf_key in SURFACE_FOOTSTEP_PATHS:
+		var pool: Array[AudioStream] = []
+		var paths: Array = SURFACE_FOOTSTEP_PATHS[surf_key]
+		for p in paths:
+			var spath := str(p)
+			if ResourceLoader.exists(spath):
+				var st := load(spath) as AudioStream
+				if st != null:
+					pool.append(st)
+		_surface_footsteps[str(surf_key)] = pool
 
 	for key in SFX_PATHS:
 		var path: String = SFX_PATHS[key]
@@ -141,14 +171,20 @@ func play_sfx(key: String, volume_db: float = -4.0, pitch_jitter: float = 0.04) 
 	_play_stream(_streams[key], volume_db, pitch_jitter)
 
 
-func play_footstep() -> void:
-	if _footsteps.is_empty():
+func play_footstep(surface: String = "grass") -> void:
+	var key := surface if _surface_footsteps.has(surface) else "grass"
+	var pool: Array = _surface_footsteps.get(key, _footsteps)
+	if pool.is_empty():
+		pool = _footsteps
+	if pool.is_empty():
 		return
-	var idx := _rng.randi_range(0, _footsteps.size() - 1)
-	if _footsteps.size() > 1 and idx == _last_step_idx:
-		idx = (idx + 1) % _footsteps.size()
-	_last_step_idx = idx
-	_play_stream(_footsteps[idx], -20.0, 0.06)
+	var prev := int(_last_step_by_surface.get(key, -1))
+	var idx := _rng.randi_range(0, pool.size() - 1)
+	if pool.size() > 1 and idx == prev:
+		idx = (idx + 1) % pool.size()
+	_last_step_by_surface[key] = idx
+	var vol := -18.0 if (key == "grass" or key == "dirt") else -19.5
+	_play_stream(pool[idx] as AudioStream, vol, 0.06)
 
 
 func play_bgm_room() -> void:

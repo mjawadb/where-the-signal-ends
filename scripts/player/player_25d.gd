@@ -9,10 +9,13 @@ extends CharacterBody3D
 @export var sprite_pixel_size: float = 0.0050
 @export var sprite_base_y: float = 0.94
 @export var sprite_shaded: bool = false
+@export var default_surface: String = "grass"
 
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var shadow_sprite: Sprite3D = $ShadowBlob
 @onready var interaction_area: Area3D = $InteractionArea
+
+var _surface_sampler: Callable = Callable()
 
 var _walk_time: float = 0.0
 var _step_cooldown: float = 0.0
@@ -47,6 +50,10 @@ func set_character_texture(tex: Texture2D, px_size: float = 0.0050) -> void:
 	if tex != null and is_instance_valid(sprite):
 		sprite.texture = tex
 		sprite.pixel_size = px_size
+
+
+func set_surface_sampler(cb: Callable) -> void:
+	_surface_sampler = cb
 
 
 func get_shadow_node() -> Sprite3D:
@@ -130,7 +137,10 @@ func _animate_walk(delta: float) -> void:
 
 	_step_cooldown -= delta
 	if _step_cooldown <= 0.0:
-		AudioManager.play_footstep()
+		var surf := default_surface
+		if _surface_sampler.is_valid():
+			surf = str(_surface_sampler.call(global_position))
+		AudioManager.play_footstep(surf)
 		_step_cooldown = 0.23 if _is_sprinting else 0.33
 
 

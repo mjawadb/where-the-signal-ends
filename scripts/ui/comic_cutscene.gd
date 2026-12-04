@@ -245,6 +245,6 @@ func _build_ui() -> void:
 
 	_fade_curtain = ColorRect.new()
 	_fade_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_fade_curtain.color = Color(0.0, 0.0, 0.0, 0.0)
+	_fade_curtain.color = Color(0.02, 0.02, 0.03, 0.0)
 	_fade_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade_curtain)

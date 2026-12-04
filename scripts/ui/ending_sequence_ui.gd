@@ -19,17 +19,25 @@ func start_ending(stress_override: int = -1) -> void:
 	var final_stress := GameManager.stress if stress_override < 0 else stress_override
 	_prepare_ending_data(final_stress)
 
+	var intro_black := ColorRect.new()
+	intro_black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	intro_black.color = Color(0.02, 0.02, 0.03, 0.0)
+	add_child(intro_black)
+	var pre_tw := create_tween()
+	pre_tw.tween_property(intro_black, "color:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	await pre_tw.finished
+
 	# 1. Putar 3 panel komik sinematik (full-frame + subtitle)
 	var cutscene := ComicCutscene.new()
 	cutscene.layer = 56
 	add_child(cutscene)
 	# keep_black_at_end = true agar berakhir mulus di layar gelap sebelum kartu statistik muncul
 	await cutscene.play_sequence(_panels, true)
-	cutscene.queue_free()
 
-	# 2. Tampilkan Kartu Epilog & Laporan Statistik 7 Hari + Tombol Replay
+	# 2. Tampilkan Kartu Epilog & Laporan Statistik 7 Hari + Tombol Replay di atas layar gelap terlebih dahulu
 	GameManager.is_ui_locked = true
-	_show_epilogue_summary()
+	_show_epilogue_summary(cutscene)
+	intro_black.queue_free()
 
 
 func _prepare_ending_data(final_stress: int) -> void:
@@ -108,13 +116,14 @@ func _prepare_ending_data(final_stress: int) -> void:
 		]
 
 
-func _show_epilogue_summary() -> void:
+func _show_epilogue_summary(old_cutscene: ComicCutscene = null) -> void:
 	var bg := ColorRect.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color(0.03, 0.03, 0.04, 1.0)
+	bg.color = Color(0.02, 0.02, 0.03, 1.0)
 	add_child(bg)
 
 	var card := PanelContainer.new()
+	card.modulate.a = 0.0
 	card.set_anchors_preset(Control.PRESET_CENTER)
 	card.offset_left = -360.0
 	card.offset_right = 360.0
@@ -175,12 +184,19 @@ func _show_epilogue_summary() -> void:
 	replay_btn.text = "Main Ulang Dari Hari ke-1"
 	replay_btn.custom_minimum_size = Vector2(240, 42)
 	replay_btn.pressed.connect(func():
+		replay_btn.disabled = true
 		AudioManager.play_sfx("ui_click", -4.0, 0.04)
 		GameManager.is_ui_locked = false
 		GameManager.current_day = 1
 		GameManager.stress = 85
 		GameManager.energy = 80
 		GameManager.airplane_mode_unlocked = false
-		get_tree().change_scene_to_file("res://scenes/world/day1_room.tscn")
+		GameManager.transition_to_scene("res://scenes/world/day1_room.tscn", 0.55, 0.0, true)
 	)
 	btn_center.add_child(replay_btn)
+
+	if is_instance_valid(old_cutscene):
+		old_cutscene.queue_free()
+	var card_tw := create_tween()
+	card_tw.tween_interval(0.15)
+	card_tw.tween_property(card, "modulate:a", 1.0, 0.65).set_trans(Tween.TRANS_SINE)

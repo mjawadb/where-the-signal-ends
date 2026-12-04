@@ -15,6 +15,20 @@ func enter_day() -> void:
 	apply_lighting("PAGI")
 	GameManager.set_todo("Kembalikan Peti Barang Desa ke Pak RT / Pak Budi")
 
+	if not world.is_inside_cabin():
+		await get_tree().create_timer(0.85).timeout
+		if GameManager.current_day == 5 and not _returned_crate:
+			play_morning_orientation()
+
+
+func play_morning_orientation() -> void:
+	if GameManager.current_day != 5 or _returned_crate:
+		return
+	GameManager.show_dialogue("Raka", [
+		"Selamat pagi Hari ke-5... suasana bukit pagi ini terasa lebih ringan.",
+		"Saatnya turun ke Alun-Alun Desa menemui Pak RT dan Pak Budi untuk membereskan urusan kemarin, lalu menikmati puncak hutan & danau!"
+	], Callable())
+
 
 func can_sleep() -> Dictionary:
 	if not _returned_crate:

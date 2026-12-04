@@ -72,8 +72,14 @@ func open_journal_direct() -> void:
 
 
 func open_breathing_direct() -> void:
+	if _breathed_day == GameManager.current_day:
+		GameManager.show_dialogue("Teko Teh Hangat", [
+			"Kamu sudah menikmati sesi teh hangat & latihan napas hari ini. Rasanya badan sudah cukup rileks!"
+		], Callable())
+		return
 	if is_instance_valid(_breath_ui):
 		_breath_ui.start_breathing(func():
+			_breathed_day = GameManager.current_day
 			GameManager.apply_relax_relief(2)
 			GameManager.change_energy(15)
 			GameManager.total_breath_sessions += 1
@@ -101,6 +107,21 @@ func enter_cabin() -> void:
 			"Hangatnya di dalam kabin... perapian menyala dan meja jurnal sudah siap.",
 			"(Tulis Jurnal minimal 20 kata di meja kiri, seduh teh napas di perapian, atau tidur di kasur kanan!)"
 		], Callable())
+
+
+func wake_up_in_cabin() -> void:
+	if not _is_inside:
+		return
+	_player.position = Vector3(1.55, 0.0, 0.45)
+	if _player.has_node("Sprite3D"):
+		(_player.get_node("Sprite3D") as Sprite3D).flip_h = true
+	_player.set_physics_process(true)
+	_player.set_process_unhandled_input(true)
+	_cam.current = true
+	_apply_cabin_phase_visuals(GameManager.day_phase)
+	var sig := "Mode Pesawat" if _world.airplane_active else "1 Bar"
+	GameManager.set_zone_display("Dalam Kabin Bukit | Nyaman", sig)
+	GameManager.set_todo("Keluar dari pintu kabin untuk memulai hari ke-%d" % GameManager.current_day)
 
 
 func exit_cabin(silent: bool = false) -> void:
@@ -353,6 +374,7 @@ func _build_interior_player() -> void:
 	_player.sprite_pixel_size = 0.0046
 	_player.sprite_base_y = 0.85
 	_player.sprite_shaded = false
+	_player.default_surface = "wood"
 	add_child(_player)
 	if _player.has_method("get_shadow_node"):
 		var sh: Sprite3D = _player.get_shadow_node()

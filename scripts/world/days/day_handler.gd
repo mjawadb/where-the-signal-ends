@@ -18,6 +18,10 @@ func enter_day() -> void:
 	pass
 
 
+func play_morning_orientation() -> void:
+	pass
+
+
 func tick(_delta: float) -> void:
 	pass
 

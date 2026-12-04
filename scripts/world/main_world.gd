@@ -49,6 +49,8 @@ var _waypoint_hud: QuestWaypointHUD
 var _morning_overlay: CanvasLayer
 var _morning_title: Label
 var _morning_sub: Label
+var _pending_orientation_day: int = 0
+var _pre_cabin_todo: String = ""
 
 
 func _ready() -> void:
@@ -58,6 +60,8 @@ func _ready() -> void:
 	lighting.setup(world_env, sun_light, player)
 	if player.has_method("get_shadow_node"):
 		lighting.register_shadow(player.get_shadow_node(), Vector3(0.0, 0.025, 0.0), Vector3(1.05, 1.0, 0.90), 0.55)
+	if player.has_method("set_surface_sampler"):
+		player.set_surface_sampler(Callable(self, "sample_world_surface"))
 
 	_atmosphere = WorldAtmosphere.new()
 	_atmosphere.name = "WorldAtmosphere"
@@ -350,6 +354,48 @@ func start_daily_fishing(on_after_catch: Callable = Callable()) -> void:
 	)
 
 
+func is_inside_cabin() -> bool:
+	return is_instance_valid(_cabin_interior) and _cabin_interior.is_inside_cabin()
+
+
+func sample_world_surface(pos: Vector3) -> String:
+	# Map utama hanya punya 2 SFX lantai:
+	# - "wood" (sfx_footstep_0..5.ogg, sama dengan Day 1): jembatan, dermaga, alun-alun brick, teras batu, puncak, & jalan utama
+	# - "grass" (sfx_footstep_grass_0..5.ogg): rumput hijau, jalur tanah, sawah, hutan, & taman bunga alun-alun
+
+	# 1. Jembatan Sungai & Dermaga Danau Ranu Asri
+	if (absf(pos.x) <= 3.5 and pos.z >= 10.6 and pos.z <= 18.4) or (pos.x >= 14.4 and pos.x <= 23.6 and pos.z >= -33.5 and pos.z <= -30.5):
+		return "wood"
+
+	# 2a. 2 kotak taman rumput hijau di tengah alun-alun tetap pakai "grass"
+	if pos.z >= 38.0 and pos.z <= 40.4 and ((pos.x >= -13.4 and pos.x <= -8.6) or (pos.x >= 13.1 and pos.x <= 17.9)):
+		return "grass"
+
+	# 2b. Jalan utama (aspal & trotoar selatan)
+	if pos.z >= 47.6 and pos.z <= 58.4:
+		return "wood"
+
+	# 2c. Alun-alun paving brick Desa Selatan & jalur brick vertikal selatan-jembatan
+	if (pos.x >= -15.5 and pos.x <= 20.5 and pos.z >= 31.8 and pos.z <= 41.6) or (absf(pos.x) <= 3.2 and pos.z >= 17.4 and pos.z <= 48.6):
+		return "wood"
+
+	# 2d. Teras batu rumah warga sekitar alun-alun
+	if (pos.x >= -21.85 and pos.x <= -18.15 and pos.z >= 40.1 and pos.z <= 42.3) \
+			or (pos.x >= -13.85 and pos.x <= -10.15 and pos.z >= 30.5 and pos.z <= 32.7) \
+			or (pos.x >= 6.6 and pos.x <= 11.4 and pos.z >= 30.7 and pos.z <= 32.9) \
+			or (pos.x >= 16.15 and pos.x <= 19.85 and pos.z >= 30.9 and pos.z <= 33.1):
+		return "wood"
+
+	# 2e. Pelataran batu melingkar Puncak Bukit Utara
+	var dx_summit := (pos.x - 2.0) / 6.75
+	var dz_summit := (pos.z + 46.0) / 4.6
+	if dx_summit * dx_summit + dz_summit * dz_summit <= 1.0:
+		return "wood"
+
+	# 3. Semua tanah hijau, rumput, jalur tanah, sawah, & hutan -> "grass"
+	return "grass"
+
+
 func enter_cabin_interior() -> void:
 	if is_instance_valid(_day_handler) and GameManager.current_day == 2:
 		if _day_handler.get("is_found_pak_budi") == false:
@@ -370,6 +416,16 @@ func _on_exited_cabin() -> void:
 	player.set_process_unhandled_input(true)
 	cam.current = true
 	_update_player_zone(true)
+
+	if _pending_orientation_day == GameManager.current_day:
+		_pending_orientation_day = 0
+		if _pre_cabin_todo != "":
+			GameManager.set_todo(_pre_cabin_todo)
+			_pre_cabin_todo = ""
+		if is_instance_valid(_day_handler):
+			await get_tree().create_timer(0.28).timeout
+			if is_instance_valid(_day_handler) and not is_inside_cabin():
+				_day_handler.play_morning_orientation()
 
 
 func can_eat_now() -> bool:
@@ -437,8 +493,7 @@ func _handle_cabin_sleep() -> void:
 			GameManager.show_dialogue("Raka", [check.get("reason", "Belum waktunya tidur.")], Callable())
 			return
 
-	if is_instance_valid(_cabin_interior) and _cabin_interior.is_inside_cabin():
-		_cabin_interior.exit_cabin(true)
+	# Tetap di dalam kabin saat tidur; pemain baru keluar lewat pintu kabin keesokan paginya
 	_advance_to_next_day(GameManager.current_day + 1)
 
 
@@ -446,23 +501,8 @@ func _advance_to_next_day(next_day: int) -> void:
 	GameManager.is_ui_locked = true
 	AudioManager.play_sfx("sleep", -4.0, 0.03)
 
-	var titles := {
-		3: "HARI KE-3 • LANGIT BUKIT YANG TENANG",
-		4: "HARI KE-4 • MISTERI KEMALINGAN DESA",
-		5: "HARI KE-5 • MODE PESAWAT & REKONSILIASI",
-		6: "HARI KE-6 • MALAM API UNGGUN",
-		7: "HARI KE-7 • WAKTUNYA PULANG",
-	}
-	var subs := {
-		3: "Sarapan hangat, layang-layang desa, memancing senja & jamur bercahaya",
-		4: "Menyusuri jejak malam bersama Pak RT menuju hutan utara",
-		5: "Memutus notifikasi kerja & mengembalikan kedamaian warga",
-		6: "Malam terakhir bersama di bawah cahaya bintang",
-		7: "Membawa pulang ketenangan, menuju Van Selatan",
-	}
-
-	_morning_title.text = titles.get(next_day, "HARI KE-%d" % next_day)
-	_morning_sub.text = subs.get(next_day, "Pagi baru yang sejuk...")
+	_morning_title.text = "HARI KE-%d" % next_day
+	_morning_sub.visible = false
 	_morning_overlay.visible = true
 	var root := _morning_overlay.get_child(0) as Control
 	root.modulate.a = 0.0
@@ -482,6 +522,10 @@ func _advance_to_next_day(next_day: int) -> void:
 		elif next_day == 7:
 			GameManager.change_stress(-2)
 		_setup_day_state(next_day)
+		if is_inside_cabin():
+			_pending_orientation_day = next_day
+			_pre_cabin_todo = GameManager.current_todo
+			_cabin_interior.wake_up_in_cabin()
 	)
 	tw.tween_interval(1.6)
 	tw.tween_property(root, "modulate:a", 0.0, 0.65)

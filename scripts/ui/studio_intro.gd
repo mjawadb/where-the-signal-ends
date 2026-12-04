@@ -276,7 +276,7 @@ func _go_to_main_menu() -> void:
 	out_tw.tween_property(_fade_curtain, "modulate:a", 1.0, 1.00).set_trans(Tween.TRANS_SINE)
 	out_tw.tween_property(_skip_lbl, "modulate:a", 0.0, 0.35)
 	out_tw.chain().tween_callback(func():
-		get_tree().change_scene_to_file(MAIN_MENU_PATH)
+		GameManager.transition_to_scene(MAIN_MENU_PATH, 0.0, 0.60, false)
 	)
 
 

@@ -1,39 +1,95 @@
 class_name WorldScenery
-extends Node
-## Membangun seluruh bangunan proporsional, sumur desa, pagar kayu, bangku taman,
+extends Node3D
+## Membangun/mengikat seluruh bangunan, sumur desa, pagar kayu, bangku taman,
 ## kebun sayur, semak bunga, hutan pinus lebat, dan lampu jalan malam beserta bayangan 3D.
+## Jika node sudah ada langsung di main_world.tscn, cukup mengikat bayangan, lampu, dan shader angin.
 
 const TEX_CABIN := preload("res://assets/art/props/prop_cabin.svg")
 const TEX_WARUNG := preload("res://assets/art/props/prop_warung.svg")
 const TEX_HOUSE := preload("res://assets/art/props/prop_village_house.svg")
-const TEX_POS_RONDA := preload("res://assets/art/props/prop_pos_ronda.svg")
+const TEX_POS_RONDA := preload("res://assets/art/props/prop_pos_ronda.png")
 const TEX_OLD_SHACK := preload("res://assets/art/props/prop_old_shack.svg")
-const TEX_STREET_LAMP := preload("res://assets/art/props/prop_street_lamp.svg")
-const TEX_PICNIC_TABLE := preload("res://assets/art/props/prop_picnic_table.svg")
+const TEX_STREET_LAMP := preload("res://assets/art/props/prop_street_lamp.png")
+const TEX_PICNIC_TABLE := preload("res://assets/art/props/prop_picnic_table.png")
 const TEX_TREE_TROP := preload("res://assets/art/props/prop_tree_1.png")
 const TEX_TREE_PINE := preload("res://assets/art/props/prop_tree_3.png")
 const TEX_TREE_TROP2 := preload("res://assets/art/props/prop_tree_2.png")
 const TEX_PADDY := preload("res://assets/art/props/prop_rice_paddy.svg")
 const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
-const TEX_WELL := preload("res://assets/art/props/prop_village_well.svg")
-const TEX_BENCH := preload("res://assets/art/props/prop_wooden_bench.svg")
+const TEX_WELL := preload("res://assets/art/props/prop_village_well.png")
+const TEX_BENCH := preload("res://assets/art/props/prop_wooden_bench.png")
 const TEX_FENCE := preload("res://assets/art/props/prop_wooden_fence.svg")
 const TEX_BUSH_FLOWER := preload("res://assets/art/props/prop_bush_flower.png")
 const TEX_BUSH := preload("res://assets/art/props/prop_bush.png")
-const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.svg")
+const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.png")
 
 
 var _atmosphere: WorldAtmosphere
+var _current_group: Node3D = null
 
 
 func build(lighting: DayNightLighting, atmosphere: WorldAtmosphere = null) -> void:
 	_atmosphere = atmosphere
-	_build_buildings(lighting)
-	_build_village_furniture_and_fences(lighting)
-	_build_sawah_bundles(lighting)
-	_build_forest_and_trees(lighting)
-	_build_flower_bushes(lighting)
-	_build_street_lamps(lighting)
+	if get_child_count() > 0:
+		_bind_existing_children(self, lighting)
+		return
+	_build_in_group("Buildings", func(): _build_buildings(lighting))
+	_build_in_group("FurnitureAndFences", func(): _build_village_furniture_and_fences(lighting))
+	_build_in_group("Sawah", func(): _build_sawah_bundles(lighting))
+	_build_in_group("Trees", func(): _build_forest_and_trees(lighting))
+	_build_in_group("Bushes", func(): _build_flower_bushes(lighting))
+	_build_in_group("StreetLamps", func(): _build_street_lamps(lighting))
+
+
+func _build_in_group(group_name: String, fn: Callable) -> void:
+	var grp := Node3D.new()
+	grp.name = group_name
+	add_child(grp)
+	_current_group = grp
+	fn.call()
+	_current_group = null
+
+
+func _bind_existing_children(parent_node: Node, lighting: DayNightLighting) -> void:
+	for child in parent_node.get_children():
+		if child.get_node_or_null("Visual") != null:
+			_bind_existing_prop(child as Node3D, lighting)
+		elif child.get_child_count() > 0:
+			_bind_existing_children(child, lighting)
+
+
+func _bind_existing_prop(root: Node3D, lighting: DayNightLighting) -> void:
+	if root == null:
+		return
+	var node_name := root.name
+	var sp := root.get_node_or_null("Visual") as Sprite3D
+	if sp != null and _atmosphere != null and _is_foliage_name(node_name):
+		var is_bush := node_name.begins_with("FlowerBush_") or node_name.begins_with("NewBush_")
+		var is_trop := node_name.begins_with("TropTree_") or node_name.begins_with("NewTree_")
+		var sway_amp := 1.8 if is_bush else (1.55 if is_trop else 1.25)
+		var trunk_cut := 0.90 if is_bush else (0.56 if is_trop else 0.78)
+		_atmosphere.register_sway_sprite(sp, sway_amp, trunk_cut)
+
+	var sh := root.get_node_or_null("Shadow") as Sprite3D
+	if sh != null and lighting != null:
+		var sh_scale: Vector3 = root.get_meta("shadow_scale", Vector3(1.4, 1.0, 1.0))
+		var sh_weight: float = float(root.get_meta("shadow_weight", 0.65))
+		lighting.register_shadow(sh, Vector3(0.0, 0.025, 0.0), sh_scale, sh_weight)
+
+	var light := root.get_node_or_null("Light") as OmniLight3D
+	var pool := root.get_node_or_null("LightPool") as Sprite3D
+	if light != null and pool != null and lighting != null:
+		lighting.register_night_light(light, pool, 2.2)
+
+
+func _is_foliage_name(node_name: String) -> bool:
+	return (
+		node_name.begins_with("TropTree_")
+		or node_name.begins_with("PineTree_")
+		or node_name.begins_with("NewTree_")
+		or node_name.begins_with("FlowerBush_")
+		or node_name.begins_with("NewBush_")
+	)
 
 
 func _build_buildings(lighting: DayNightLighting) -> void:
@@ -220,9 +276,12 @@ func _build_street_lamps(lighting: DayNightLighting) -> void:
 		var holder := Node3D.new()
 		holder.name = "StreetLamp_%d" % i
 		holder.position = p
-		add_child(holder)
+		holder.set_meta("shadow_scale", Vector3(0.75, 1.0, 0.65))
+		holder.set_meta("shadow_weight", 0.45)
+		(_current_group if _current_group != null else self).add_child(holder)
 
 		var sp := Sprite3D.new()
+		sp.name = "Visual"
 		sp.texture = TEX_STREET_LAMP
 		sp.pixel_size = 0.0130
 		sp.position = Vector3(0.0, 1.54, 0.0)
@@ -232,11 +291,13 @@ func _build_street_lamps(lighting: DayNightLighting) -> void:
 		holder.add_child(sp)
 
 		var sh := Sprite3D.new()
+		sh.name = "Shadow"
 		sh.pixel_size = 0.0055
 		holder.add_child(sh)
 		lighting.register_shadow(sh, Vector3(0.0, 0.025, 0.0), Vector3(0.75, 1.0, 0.65), 0.45)
 
 		var light := OmniLight3D.new()
+		light.name = "Light"
 		light.position = Vector3(0.25, 2.65, 0.35)
 		light.light_color = Color(1.0, 0.85, 0.54, 1.0)
 		light.light_energy = 2.2
@@ -246,6 +307,7 @@ func _build_street_lamps(lighting: DayNightLighting) -> void:
 		holder.add_child(light)
 
 		var pool := Sprite3D.new()
+		pool.name = "LightPool"
 		pool.texture = TEX_LIGHT_POOL
 		pool.pixel_size = 0.028
 		pool.position = Vector3(0.25, 0.028, 0.15)
@@ -272,9 +334,13 @@ func _add_prop(
 	var root := Node3D.new()
 	root.name = node_name
 	root.position = Vector3(world_pos.x, 0.0, world_pos.z)
-	add_child(root)
+	if shadow_scale != Vector3.ZERO:
+		root.set_meta("shadow_scale", shadow_scale)
+		root.set_meta("shadow_weight", shadow_weight)
+	(_current_group if _current_group != null else self).add_child(root)
 
 	var sp := Sprite3D.new()
+	sp.name = "Visual"
 	sp.texture = tex
 	sp.pixel_size = px_size
 	sp.position = Vector3(0.0, world_pos.y, 0.0)
@@ -283,13 +349,7 @@ func _add_prop(
 	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	root.add_child(sp)
 
-	if _atmosphere != null and (
-		node_name.begins_with("TropTree_")
-		or node_name.begins_with("PineTree_")
-		or node_name.begins_with("NewTree_")
-		or node_name.begins_with("FlowerBush_")
-		or node_name.begins_with("NewBush_")
-	):
+	if _atmosphere != null and _is_foliage_name(node_name):
 		var is_bush := node_name.begins_with("FlowerBush_") or node_name.begins_with("NewBush_")
 		var sway_amp := 1.8 if is_bush else (1.55 if (node_name.begins_with("TropTree_") or node_name.begins_with("NewTree_")) else 1.25)
 		var trunk_cut := 0.90 if is_bush else (0.56 if (node_name.begins_with("TropTree_") or node_name.begins_with("NewTree_")) else 0.78)
@@ -297,13 +357,16 @@ func _add_prop(
 
 	if shadow_scale != Vector3.ZERO:
 		var sh := Sprite3D.new()
+		sh.name = "Shadow"
 		sh.pixel_size = 0.0075
 		root.add_child(sh)
 		lighting.register_shadow(sh, Vector3(0.0, 0.025, 0.0), shadow_scale, shadow_weight)
 
 	if collider_size != Vector3.ZERO:
 		var sb := StaticBody3D.new()
+		sb.name = "Collider"
 		var cs := CollisionShape3D.new()
+		cs.name = "Shape"
 		var box := BoxShape3D.new()
 		box.size = collider_size
 		cs.shape = box

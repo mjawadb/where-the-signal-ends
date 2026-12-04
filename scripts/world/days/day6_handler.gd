@@ -20,7 +20,13 @@ func enter_day() -> void:
 	apply_lighting("PAGI")
 	GameManager.set_todo("Kumpulkan 3 Kayu Bakar di hutan belakang kabin menuju danau (0/3)")
 
-	await get_tree().create_timer(0.85).timeout
+	if not world.is_inside_cabin():
+		await get_tree().create_timer(0.85).timeout
+		if GameManager.current_day == 6 and _wood_count == 0 and not _campfire_burning:
+			play_morning_orientation()
+
+
+func play_morning_orientation() -> void:
 	if GameManager.current_day == 6 and _wood_count == 0 and not _campfire_burning:
 		_start_day6_morning_dialogue()
 

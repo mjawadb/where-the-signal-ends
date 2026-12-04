@@ -46,6 +46,11 @@ var day1_has_food: bool = false
 var day1_window_checked: bool = false
 var day1_boss_tutorial_done: bool = false
 
+var _transition_layer: CanvasLayer
+var _transition_curtain: ColorRect
+var _transition_tween: Tween
+var _is_scene_transitioning: bool = false
+
 
 func _ready() -> void:
 	# Pasang NunitoSemiBold sebagai fallback simbol untuk seluruh ketebalan Fredoka (500/600/700)
@@ -60,6 +65,7 @@ func _ready() -> void:
 			var ff := load(fpath) as FontFile
 			if ff != null:
 				ff.fallbacks = fb
+	_build_transition_curtain()
 
 
 func reset_day1() -> void:
@@ -279,3 +285,64 @@ func trigger_boss_popup(popup_count: int = 4, duration: float = 12.0, callback: 
 
 func trigger_boss_typing(difficulty: String = "medium", callback: Callable = Callable()) -> void:
 	boss_popup_requested.emit(0, 0.0, callback, difficulty)
+
+
+func _build_transition_curtain() -> void:
+	_transition_layer = CanvasLayer.new()
+	_transition_layer.layer = 120
+	_transition_layer.visible = false
+	add_child(_transition_layer)
+
+	_transition_curtain = ColorRect.new()
+	_transition_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_transition_curtain.color = Color(0.02, 0.02, 0.03, 0.0)
+	_transition_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_transition_layer.add_child(_transition_curtain)
+
+
+func clear_black_curtain_instant() -> void:
+	if _transition_tween != null and _transition_tween.is_valid():
+		_transition_tween.kill()
+	_is_scene_transitioning = false
+	if is_instance_valid(_transition_curtain):
+		_transition_curtain.color.a = 0.0
+		_transition_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if is_instance_valid(_transition_layer):
+		_transition_layer.visible = false
+
+
+func transition_to_scene(scene_path: String, fade_out_sec: float = 0.45, fade_in_sec: float = 0.65, keep_for_custom_enter: bool = false) -> void:
+	if _is_scene_transitioning:
+		return
+	_is_scene_transitioning = true
+	if _transition_tween != null and _transition_tween.is_valid():
+		_transition_tween.kill()
+
+	_transition_layer.visible = true
+	_transition_curtain.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	if fade_out_sec > 0.0 and _transition_curtain.color.a < 0.99:
+		_transition_tween = create_tween()
+		_transition_tween.tween_property(_transition_curtain, "color:a", 1.0, fade_out_sec).set_trans(Tween.TRANS_SINE)
+		await _transition_tween.finished
+	else:
+		_transition_curtain.color.a = 1.0
+
+	await get_tree().process_frame
+	if not is_inside_tree():
+		_is_scene_transitioning = false
+		return
+
+	get_tree().change_scene_to_file(scene_path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	if keep_for_custom_enter:
+		return
+
+	if fade_in_sec > 0.0:
+		_transition_tween = create_tween()
+		_transition_tween.tween_property(_transition_curtain, "color:a", 0.0, fade_in_sec).set_trans(Tween.TRANS_SINE)
+		await _transition_tween.finished
+
+	clear_black_curtain_instant()

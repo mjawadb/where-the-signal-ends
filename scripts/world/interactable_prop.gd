@@ -36,6 +36,7 @@ const TEX_BANG_JAKA := preload("res://assets/art/characters/npc_bang_jaka.svg")
 @export var one_shot_collect: bool = false
 
 @onready var prompt_label: Label3D = $PromptLabel
+@onready var prompt_badge: Sprite3D = get_node_or_null("PromptBadge")
 
 var visual_sprite: Sprite3D = null
 var _collected: bool = false
@@ -43,9 +44,29 @@ var _highlighted: bool = false
 
 
 func _ready() -> void:
-	prompt_label.text = prompt_text
+	_sync_prompt_layout()
 	prompt_label.visible = false
 	prompt_label.scale = Vector3.ONE * 0.01
+	if is_instance_valid(prompt_badge):
+		prompt_badge.visible = false
+		prompt_badge.scale = Vector3.ONE * 0.01
+
+
+func _format_prompt_text(raw: String) -> String:
+	var s := raw.strip_edges()
+	if s.begins_with("[E]"):
+		s = s.substr(3).strip_edges()
+	elif s.begins_with("[e]"):
+		s = s.substr(3).strip_edges()
+	return s
+
+
+func _sync_prompt_layout() -> void:
+	prompt_label.text = _format_prompt_text(prompt_text)
+	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt_label.position = Vector3(0.0, 2.04, 0.0)
+	if is_instance_valid(prompt_badge):
+		prompt_badge.position = Vector3(0.0, 1.60, 0.0)
 
 
 func can_interact() -> bool:
@@ -55,20 +76,32 @@ func can_interact() -> bool:
 func set_highlighted(state: bool) -> void:
 	if _collected:
 		prompt_label.visible = false
+		if is_instance_valid(prompt_badge):
+			prompt_badge.visible = false
 		return
 	if _highlighted == state:
 		return
 	_highlighted = state
-	prompt_label.text = prompt_text
+	_sync_prompt_layout()
 	if state:
 		prompt_label.visible = true
-		var tw := create_tween()
+		if is_instance_valid(prompt_badge):
+			prompt_badge.visible = true
+		var tw := create_tween().set_parallel(true)
 		tw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_property(prompt_label, "scale", Vector3.ONE, 0.16)
+		if is_instance_valid(prompt_badge):
+			tw.tween_property(prompt_badge, "scale", Vector3.ONE, 0.16)
 	else:
-		var tw := create_tween()
+		var tw := create_tween().set_parallel(true)
 		tw.tween_property(prompt_label, "scale", Vector3.ONE * 0.01, 0.10)
-		tw.tween_callback(func(): prompt_label.visible = false)
+		if is_instance_valid(prompt_badge):
+			tw.tween_property(prompt_badge, "scale", Vector3.ONE * 0.01, 0.10)
+		tw.chain().tween_callback(func():
+			prompt_label.visible = false
+			if is_instance_valid(prompt_badge):
+				prompt_badge.visible = false
+		)
 
 
 func trigger_interact() -> void:
@@ -84,6 +117,8 @@ func mark_collected() -> void:
 	_collected = true
 	_highlighted = false
 	prompt_label.visible = false
+	if is_instance_valid(prompt_badge):
+		prompt_badge.visible = false
 	visible = false
 	monitoring = false
 	monitorable = false
@@ -265,6 +300,8 @@ static func set_prop_active(props: Dictionary, id: String, active: bool) -> void
 		p._highlighted = false
 		if is_instance_valid(p.prompt_label):
 			p.prompt_label.visible = false
+		if is_instance_valid(p.prompt_badge):
+			p.prompt_badge.visible = false
 	var col := p.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if col != null:
 		col.disabled = not active

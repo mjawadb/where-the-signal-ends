@@ -22,12 +22,23 @@ func enter_day() -> void:
 	apply_lighting("PAGI")
 	GameManager.set_todo("Temui Mbah Darmo di area sawah (ujung kanan desa, lewat Warung Bu Sari)")
 
-	await get_tree().create_timer(0.85).timeout
-	if GameManager.current_day == 4 and not _talked_darmo:
+	if not world.is_inside_cabin():
+		await get_tree().create_timer(0.85).timeout
+		if GameManager.current_day == 4 and not _talked_darmo:
+			play_morning_orientation()
+
+
+func play_morning_orientation() -> void:
+	if GameManager.current_day != 4 or _talked_darmo:
+		return
+	GameManager.show_dialogue("Pak RT", [
+		"Pagi, Mas Raka! Wah, pagi ini desa agak ramai. Tadi subuh ada kabar karung padi hilang dicuri lagi, ditambah parit sawah Mbah Darmo mampet!",
+		"Kalau Mas Raka sempat, tolong temui Mbah Darmo di persawahan ujung kanan desa (lewat Warung Bu Sari) ya!"
+	], func():
 		GameManager.show_dialogue("Raka", [
-			"Pagi-pagi dari arah persawahan di sisi kanan desa kedengaran suara Mbah Darmo seperti sedang kebingungan.",
-			"Coba turun ke desa lalu jalan lurus ke ujung kanan melewati Warung Bu Sari untuk menemuinya."
+			"Siap, Pak RT! Suara Mbah Darmo juga sudah kedengaran dari arah kanan desa. Aku segera turun ke persawahan."
 		], Callable())
+	)
 
 
 func can_sleep() -> Dictionary:
@@ -97,6 +108,8 @@ func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 			return true
 
 		"warung_meal", "cabin_meal":
+			if not world.can_eat_now():
+				return false
 			AudioManager.play_sfx("pickup", -4.0, 0.05)
 			GameManager.change_energy(35)
 			GameManager.change_stress(-2)

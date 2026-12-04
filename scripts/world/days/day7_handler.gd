@@ -28,7 +28,13 @@ func enter_day() -> void:
 	apply_lighting("PAGI")
 	GameManager.set_todo("Pamitan ke 5 warga (0/%d), lalu naik Van di depan Bengkel Pak Budi" % REQUIRED_FAREWELLS.size())
 
-	await get_tree().create_timer(0.85).timeout
+	if not world.is_inside_cabin():
+		await get_tree().create_timer(0.85).timeout
+		if GameManager.current_day == 7 and _farewelled.is_empty():
+			play_morning_orientation()
+
+
+func play_morning_orientation() -> void:
 	if GameManager.current_day == 7 and _farewelled.is_empty():
 		GameManager.show_dialogue("Raka", [
 			"Hari ketujuh... tas sudah beres dan van di depan Bengkel Pak Budi (pintu masuk desa) juga sudah selesai diperbaiki.",

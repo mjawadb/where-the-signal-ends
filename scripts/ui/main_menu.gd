@@ -281,7 +281,7 @@ func _on_start_pressed() -> void:
 	add_child(cutscene)
 	await cutscene.play_sequence(panels, true, true)
 
-	get_tree().change_scene_to_file(DAY1_SCENE_PATH)
+	await GameManager.transition_to_scene(DAY1_SCENE_PATH, 0.0, 0.0, true)
 
 
 func _on_settings_pressed() -> void:
@@ -481,7 +481,7 @@ func _build_credits_popup(vp: Vector2) -> void:
 	audio_body.add_theme_color_override("font_color", Color(0.86, 0.88, 0.92))
 	audio_body.text = (
 		"• Musik Latar (BGM) & Komposisi Tema: Dirancang oleh Abraham Calvin Paju (Audio Designer) bersama sintesis instrumen prosedural WAV dalam game.\n"
-		+ "• Efek Suara (SFX) Interaksi, Napas, Api Unggun, Mancing, & Suara Warga: Dibuat secara prosedural khusus untuk Where the Signal Ends serta dipadukan dengan referensi audio bebas royalti (CC0 / Freesound)."
+		+ "• Efek Suara (SFX) Interaksi, Napas, Api Unggun, Mancing, & Suara Warga: Dibuat secara prosedural khusus untuk Where the Signal Ends serta dipadukan dengan audio bebas royalti (CC0 / OpenGameArt / Freesound — termasuk SFX langkah rumput oleh swuing, CC-BY 3.0)."
 	)
 	v.add_child(audio_body)
 

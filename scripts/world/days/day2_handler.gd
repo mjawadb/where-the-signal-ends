@@ -258,9 +258,21 @@ func _start_sequence() -> void:
 	_refresh_todo()
 
 	GameManager.show_dialogue("Raka", [
-		"Serius?! Baru juga sampai desa... Bengkel, bengkel... mana ada bengkel di tengah sawah gini."
+		"Astaga... seriusan mogok di tengah jalan desa?! Baru juga narik napas dari macetnya kota, udah kena sial aja.",
+		"Bengkel, bengkel... mana ada bengkel di pinggir sawah gini. Tunggu—kenapa HP di saku tiba-tiba getar terus?! Jangan bilang..."
 	], func():
-		GameManager.trigger_boss_popup(2, 10.0, Callable())
+		GameManager.trigger_boss_popup(2, 10.0, func(success: bool):
+			if success:
+				GameManager.show_dialogue("Raka", [
+					"HAHH?! Orang udah jelas-jelas cuti masih aja ditelpon terus?! Astaga, Pak Hendra!!",
+					"Bener-bener gak bisa lihat karyawannya tenang semenit aja ya! Udah van mogok, sinyal 4G di sini masih ngejar juga... mending aku buruan cari tukang bengkel!"
+				], Callable())
+			else:
+				GameManager.show_dialogue("Raka", [
+					"ARGH!! Udah jelas-jelas lagi cuti masih aja dibombardir telpon & spam revisi?! Kepala rasanya mau pecah!",
+					"Astaga, baru juga nyampe desa udah naik darah lagi gara-gara kantor! Sebelum makin stres, aku harus cepet cari tukang bengkel!"
+				], Callable())
+		)
 	)
 
 
@@ -317,9 +329,13 @@ func _meet_budi_and_teleport_to_van() -> void:
 		tw.tween_property(rect, "color:a", 1.0, 0.45)
 		tw.tween_callback(func():
 			player.global_position = POS_FRONT_VAN
+			if is_instance_valid(player.sprite):
+				player.sprite.flip_h = true
 			if props.has("npc_pak_budi"):
 				props["npc_pak_budi"].position = POS_BUDI_FRONT_VAN
 				props["npc_pak_budi"].prompt_text = "[E] Bicara ke Pak Budi"
+				if is_instance_valid(props["npc_pak_budi"].visual_sprite):
+					props["npc_pak_budi"].visual_sprite.flip_h = false
 			cam.global_position = Vector3(POS_FRONT_VAN.x, 5.4, POS_FRONT_VAN.z + 11.2)
 		)
 		tw.tween_interval(0.25)
