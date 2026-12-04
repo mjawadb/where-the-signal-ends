@@ -12,6 +12,7 @@ const TEX_VAN_FIXED := preload("res://assets/art/props/prop_van_fixed.svg")
 const TEX_CAMPFIRE_OFF := preload("res://assets/art/props/prop_campfire_off.svg")
 const TEX_CAMPFIRE_ON := preload("res://assets/art/props/prop_campfire_on.svg")
 const TEX_TEA := preload("res://assets/art/props/item_tea_leaf.svg")
+const TEX_BUSH_TEA := preload("res://assets/art/props/prop_bush.png")
 const TEX_WOOD := preload("res://assets/art/props/item_firewood.svg")
 const TEX_MUSH := preload("res://assets/art/props/item_glow_mushroom.svg")
 const TEX_KITE := preload("res://assets/art/props/item_kite.svg")
@@ -108,9 +109,9 @@ static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_inter
 	_spawn_one(props, root, lighting, on_interacted, "npc_mbah_darmo", Vector3(27.8, 0.0, 31.5), "[E] Sapa Mbah Darmo", TEX_MBAH_DARMO, 0.0054, 0.74, Vector3(1.0, 1.0, 0.85), 0.55)
 	_spawn_one(props, root, lighting, on_interacted, "npc_farmer_slamet", Vector3(-27.8, 0.0, 33.0), "[E] Sapa Pak Slamet", TEX_SLAMET, 0.0044, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
 
-	# Lembah & Jembatan Sungai
 	_spawn_one(props, root, lighting, on_interacted, "npc_kang_dimas", Vector3(2.4, 0.0, 19.2), "[E] Sapa Kang Dimas", TEX_KANG_DIMAS, 0.0044, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
-	_spawn_one(props, root, lighting, on_interacted, "quest_kite", Vector3(-8.5, 0.0, 22.0), "[E] Ambil Layang-Layang Bima", TEX_KITE, 0.0058, 0.72, Vector3(0.75, 1.0, 0.65), 0.35, true)
+	_spawn_one(props, root, lighting, on_interacted, "quest_kite", Vector3(-6.2, 0.0, 20.2), "[E] Ambil Layang-Layang Bimo", TEX_KITE, 0.0058, 0.72, Vector3(0.75, 1.0, 0.65), 0.35, true)
+	_add_night_glow(props["quest_kite"], Color(1.0, 0.92, 0.45, 0.50))
 
 	# Bukit Kabin Terpencil
 	_spawn_one(props, root, lighting, on_interacted, "cabin_sleep", Vector3(-26.0, 0.0, -7.8), "[E] Masuk / Istirahat di Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
@@ -154,25 +155,41 @@ static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_inter
 	_spawn_one(props, root, lighting, on_interacted, "bench_5", Vector3(7.2, 0.0, 22.9), "[E] Duduk di Bangku Tepi Sungai", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 	_spawn_one(props, root, lighting, on_interacted, "bench_6", Vector3(-21.2, 0.0, -9.8), "[E] Duduk di Bangku Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 
-	var tea_pts: Array[Vector3] = [Vector3(-26.0, 0.0, -28.0), Vector3(-12.0, 0.0, -36.0), Vector3(2.0, 0.0, -34.0)]
+	var tea_pts: Array[Vector3] = [
+		Vector3(-27.2, 0.45, -27.5),
+		Vector3(-13.4, 0.45, -36.8),
+		Vector3(3.6, 0.45, -33.5)
+	]
 	for i in range(tea_pts.size()):
-		_spawn_one(props, root, lighting, on_interacted, "tea_%d" % (i + 1), tea_pts[i], "[E] Petik Daun Teh Segar", TEX_TEA, 0.0058, 0.42, Vector3(0.65, 1.0, 0.55), 0.30, true)
+		_spawn_one(props, root, lighting, on_interacted, "tea_%d" % (i + 1), tea_pts[i], "[E] Periksa Semak Rimba", TEX_BUSH_TEA, 0.0064, 0.0, Vector3(0.85, 1.0, 0.65), 0.35, false)
 
-	var wood_pts: Array[Vector3] = [Vector3(-28.0, 0.0, -33.0), Vector3(-15.0, 0.0, -42.0), Vector3(11.0, 0.0, -24.0)]
+	# 3 Tumpukan Kayu Bakar di area hutan di belakang kabin (jalur menuju danau & puncak)
+	var wood_pts: Array[Vector3] = [
+		Vector3(-28.0, 0.0, -24.0), # Dekat jalur masuk hutan di belakang kabin
+		Vector3(-12.0, 0.0, -32.0), # Di tengah jalur hutan menuju arah danau
+		Vector3(6.5, 0.0, -28.0)    # Di tepi hutan sebelum dermaga danau
+	]
 	for i in range(wood_pts.size()):
-		_spawn_one(props, root, lighting, on_interacted, "wood_%d" % (i + 1), wood_pts[i], "[E] Ambil Kayu Bakar Kering", TEX_WOOD, 0.0062, 0.38, Vector3(0.75, 1.0, 0.60), 0.30, true)
+		var wid := "wood_%d" % (i + 1)
+		_spawn_one(props, root, lighting, on_interacted, wid, wood_pts[i], "[E] Ambil Kayu Bakar Kering", TEX_WOOD, 0.0065, 0.38, Vector3(0.75, 1.0, 0.60), 0.30, true)
+		_add_night_glow(props[wid], Color(1.0, 0.82, 0.42, 0.45))
+
+	# clue_1 = Tumpukan ranting penyumbat parit tepat di pematang sawah sebelah Mbah Darmo!
+	var clue_pts: Array[Vector3] = [
+		Vector3(31.2, 0.0, 29.8),
+		Vector3(-14.0, 0.0, 0.0),
+		Vector3(-31.0, 0.0, -30.0)
+	]
+	for i in range(clue_pts.size()):
+		var id := "clue_%d" % (i + 1)
+		_spawn_one(props, root, lighting, on_interacted, id, clue_pts[i], "[E] Periksa Jejak Sepatu Berlumpur", TEX_CLUE, 0.0062, 0.44, Vector3(0.65, 1.0, 0.55), 0.30, true)
+		_add_night_glow(props[id], Color(1.0, 0.88, 0.45, 0.55))
 
 	var mush_pts: Array[Vector3] = [Vector3(-29.0, 0.0, -26.0), Vector3(-21.0, 0.0, -39.0), Vector3(-6.0, 0.0, -31.0), Vector3(9.0, 0.0, -38.0)]
 	for i in range(mush_pts.size()):
 		var id := "mush_%d" % (i + 1)
 		_spawn_one(props, root, lighting, on_interacted, id, mush_pts[i], "[E] Petik Jamur Bercahaya", TEX_MUSH, 0.0052, 0.44, Vector3(0.65, 1.0, 0.55), 0.30, true)
 		_add_night_glow(props[id], Color(0.45, 0.96, 0.92, 0.48))
-
-	var clue_pts: Array[Vector3] = [Vector3(-2.0, 0.0, 29.0), Vector3(-14.0, 0.0, 0.0), Vector3(-31.0, 0.0, -30.0)]
-	for i in range(clue_pts.size()):
-		var id := "clue_%d" % (i + 1)
-		_spawn_one(props, root, lighting, on_interacted, id, clue_pts[i], "[E] Periksa Jejak Sepatu Berlumpur", TEX_CLUE, 0.0055, 0.44, Vector3(0.65, 1.0, 0.55), 0.30, true)
-		_add_night_glow(props[id], Color(1.0, 0.88, 0.45, 0.48))
 
 	_spawn_one(props, root, lighting, on_interacted, "npc_bang_jaka", Vector3(-36.5, 0.0, -44.2), "[E] Temui Sosok di Gubuk", TEX_BANG_JAKA, 0.0044, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
 	_spawn_one(props, root, lighting, on_interacted, "stolen_crate", Vector3(-39.5, 0.0, -44.5), "[E] Amankan Peti Barang Desa", TEX_CRATE, 0.0062, 0.48, Vector3(0.95, 1.0, 0.75), 0.40, true)

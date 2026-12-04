@@ -11,13 +11,15 @@ const TEX_OLD_SHACK := preload("res://assets/art/props/prop_old_shack.svg")
 const TEX_STREET_LAMP := preload("res://assets/art/props/prop_street_lamp.svg")
 const TEX_PICNIC_TABLE := preload("res://assets/art/props/prop_picnic_table.svg")
 const TEX_TREE_TROP := preload("res://assets/art/props/prop_tree_1.png")
-const TEX_TREE_PINE := preload("res://assets/art/props/prop_tree_pine.svg")
+const TEX_TREE_PINE := preload("res://assets/art/props/prop_tree_3.png")
+const TEX_TREE_TROP2 := preload("res://assets/art/props/prop_tree_2.png")
 const TEX_PADDY := preload("res://assets/art/props/prop_rice_paddy.svg")
 const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
 const TEX_WELL := preload("res://assets/art/props/prop_village_well.svg")
 const TEX_BENCH := preload("res://assets/art/props/prop_wooden_bench.svg")
 const TEX_FENCE := preload("res://assets/art/props/prop_wooden_fence.svg")
-const TEX_BUSH := preload("res://assets/art/props/prop_bush_flower.svg")
+const TEX_BUSH_FLOWER := preload("res://assets/art/props/prop_bush_flower.png")
+const TEX_BUSH := preload("res://assets/art/props/prop_bush.png")
 const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.svg")
 
 
@@ -41,19 +43,19 @@ func _build_buildings(lighting: DayNightLighting) -> void:
 	_add_prop("PosRonda", TEX_POS_RONDA, Vector3(-5.2, 1.60, 30.8), 0.0140, lighting, Vector3(1.8, 1.0, 1.2), 0.7, Vector3(3.2, 2.4, 2.0))
 	_add_prop("WarungBuSari", TEX_WARUNG, Vector3(9.0, 1.68, 29.8), 0.0145, lighting, Vector3(2.1, 1.0, 1.3), 0.8, Vector3(3.9, 2.4, 2.2))
 	_add_prop("RumahNenekRatna", TEX_HOUSE, Vector3(18.0, 2.21, 29.8), 0.0150, lighting, Vector3(2.5, 1.0, 1.4), 0.8, Vector3(4.6, 2.8, 2.4))
-	_add_prop("WarungDiningTable", TEX_PICNIC_TABLE, Vector3(13.2, 0.62, 33.2), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
+	_add_prop("WarungDiningTable", TEX_PICNIC_TABLE, Vector3(13.6, 0.62, 33.2), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
 	_add_prop("VillageWell", TEX_WELL, Vector3(0.0, 1.33, 36.2), 0.0110, lighting, Vector3(1.3, 1.0, 1.1), 0.6, Vector3(1.7, 2.0, 1.5))
 
 	# Bukit Kabin Terpencil (NW)
 	_add_prop("SecludedCabin", TEX_CABIN, Vector3(-26.0, 1.92, -11.0), 0.0165, lighting, Vector3(2.4, 1.0, 1.4), 0.8, Vector3(4.2, 2.6, 2.4))
-	_add_prop("CabinDiningTable", TEX_PICNIC_TABLE, Vector3(-22.5, 0.62, -5.5), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
+	_add_prop("CabinDiningTable", TEX_PICNIC_TABLE, Vector3(-22.2, 0.62, -4.6), 0.0082, lighting, Vector3(1.1, 1.0, 0.8), 0.4, Vector3(1.6, 1.0, 1.1))
 
 	# Utara - Gubuk Hutan Tersembunyi
 	_add_prop("HiddenForestShack", TEX_OLD_SHACK, Vector3(-38.0, 1.72, -47.2), 0.0150, lighting, Vector3(2.1, 1.0, 1.3), 0.8, Vector3(3.8, 2.4, 2.2))
 
 
 func _build_village_furniture_and_fences(lighting: DayNightLighting) -> void:
-	# Kebun sayur warga & kabin (seperti referensi Screenshot 7!)
+	# Kebun sayur warga & kabin
 	var gardens: Array[Vector3] = [
 		Vector3(-16.5, 0.58, 30.8),
 		Vector3(22.5, 0.58, 30.8),
@@ -64,23 +66,23 @@ func _build_village_furniture_and_fences(lighting: DayNightLighting) -> void:
 
 	# Bangku taman kayu di alun-alun, tepi sungai, kabin, & puncak pemandangan
 	var benches: Array[Vector3] = [
-		Vector3(-3.4, 0.49, 36.2),
-		Vector3(3.4, 0.49, 36.2),
+		Vector3(-3.6, 0.49, 36.2),
+		Vector3(3.6, 0.49, 36.2),
 		Vector3(-11.0, 0.49, 40.6),
 		Vector3(15.5, 0.49, 40.6),
-		Vector3(-6.8, 0.49, 21.8),
-		Vector3(7.2, 0.49, 21.8),
+		Vector3(-7.2, 0.49, 21.6),
+		Vector3(7.4, 0.49, 21.6),
 		Vector3(-21.2, 0.49, -11.0),
 		Vector3(2.0, 0.49, -46.5),
 	]
 	for i in range(benches.size()):
 		_add_prop("Bench_%d" % i, TEX_BENCH, benches[i], 0.0082, lighting, Vector3(0.95, 1.0, 0.65), 0.3, Vector3(1.5, 0.9, 0.8))
 
-	# Pagar kayu sepanjang tepi sungai selatan (mencegah & mempercantik batas sungai!) + kabin + puncak
+	# Pagar kayu sepanjang tepi sungai selatan + kabin + puncak
 	var fences: Array[Vector3] = [
 		Vector3(-22.0, 0.52, 18.6), Vector3(-18.0, 0.52, 18.6), Vector3(-14.0, 0.52, 18.6),
-		Vector3(-10.0, 0.52, 18.6), Vector3(-5.6, 0.52, 18.6),
-		Vector3(5.6, 0.52, 18.6), Vector3(10.0, 0.52, 18.6), Vector3(14.0, 0.52, 18.6),
+		Vector3(-10.0, 0.52, 18.6), Vector3(-5.8, 0.52, 18.6),
+		Vector3(5.8, 0.52, 18.6), Vector3(10.0, 0.52, 18.6), Vector3(14.0, 0.52, 18.6),
 		Vector3(18.0, 0.52, 18.6), Vector3(22.0, 0.52, 18.6),
 		Vector3(-18.0, 0.52, -13.2), Vector3(-15.6, 0.52, -13.2),
 		Vector3(-0.4, 0.52, -48.0), Vector3(2.0, 0.52, -48.0), Vector3(4.4, 0.52, -48.0),
@@ -121,6 +123,20 @@ func _build_forest_and_trees(lighting: DayNightLighting) -> void:
 		var scale_var := 0.94 + float(i % 4) * 0.05
 		_add_prop("TropTree_%d" % i, TEX_TREE_TROP, Vector3(trop_trees[i].x, 2.24 * scale_var, trop_trees[i].z), 0.0138 * scale_var, lighting, Vector3(1.55, 1.0, 1.15), 0.75, Vector3(0.95, 2.2, 0.85))
 
+	# Variasi Pohon Baru (TEX_TREE_TROP2) untuk memperkaya keragaman siluet hutan & tepi jalur
+	var new_trees: Array[Vector3] = [
+		Vector3(-28.5, 2.24, 44.5), Vector3(22.5, 2.24, 44.5),
+		Vector3(-14.5, 2.24, 24.5), Vector3(17.5, 2.24, 24.5),
+		Vector3(-12.5, 2.24, 6.5), Vector3(14.5, 2.24, 6.2),
+		Vector3(-33.5, 2.24, -10.5), Vector3(-15.5, 2.24, -15.0),
+		Vector3(-26.0, 2.24, -26.5), Vector3(-14.5, 2.24, -25.0),
+		Vector3(-7.0, 2.24, -34.5), Vector3(6.8, 2.24, -26.5),
+		Vector3(-20.5, 2.24, -39.5), Vector3(10.5, 2.24, -42.5),
+	]
+	for i in range(new_trees.size()):
+		var scale_var := 0.92 + float(i % 4) * 0.06
+		_add_prop("NewTree_%d" % i, TEX_TREE_TROP2, Vector3(new_trees[i].x, 2.24 * scale_var, new_trees[i].z), 0.0138 * scale_var, lighting, Vector3(1.50, 1.0, 1.12), 0.75, Vector3(0.90, 2.2, 0.85))
+
 	# Hutan Pinus Utara Sangat Lebat (~62 pohon merata mengelilingi jalur setapak, kabin, & danau)
 	var pine_trees: Array[Vector3] = [
 		Vector3(-49.0, 2.45, -6.0), Vector3(-43.0, 2.45, -11.0), Vector3(-48.0, 2.45, -18.0),
@@ -150,7 +166,7 @@ func _build_forest_and_trees(lighting: DayNightLighting) -> void:
 
 
 func _build_flower_bushes(lighting: DayNightLighting) -> void:
-	# Puluhan rumpun semak & bunga liar (tanpa collider supaya bebas dilewati namun berbayang 3D!)
+	# Rumpun semak bunga liar (tanpa collider supaya bebas dilewati namun berbayang 3D!)
 	var bushes: Array[Vector3] = [
 		# Pulau taman Alun-Alun & halaman rumah
 		Vector3(-12.2, 0.37, 39.2), Vector3(-9.8, 0.37, 39.2),
@@ -159,12 +175,12 @@ func _build_flower_bushes(lighting: DayNightLighting) -> void:
 		Vector3(6.2, 0.37, 31.2), Vector3(15.0, 0.37, 31.2), Vector3(20.8, 0.37, 31.2),
 		Vector3(-22.8, 0.37, 40.8), Vector3(-17.2, 0.37, 40.8),
 		Vector3(-4.6, 0.37, 45.0), Vector3(4.6, 0.37, 45.0),
-		# Sepanjang jalan jembatan & sungai
-		Vector3(-4.2, 0.37, 27.0), Vector3(4.2, 0.37, 27.0),
-		Vector3(-4.2, 0.37, 21.0), Vector3(4.2, 0.37, 21.0),
+		# Sepanjang jalan jembatan & sungai (diberi jarak nyaman dari jalur jalan)
+		Vector3(-4.6, 0.37, 27.0), Vector3(4.6, 0.37, 27.0),
+		Vector3(-4.6, 0.37, 21.0), Vector3(4.6, 0.37, 21.0),
 		Vector3(-12.0, 0.37, 19.6), Vector3(12.0, 0.37, 19.6),
 		# Jalur bukit kabin & halaman kabin
-		Vector3(-6.0, 0.37, 4.5), Vector3(-13.5, 0.37, -0.5),
+		Vector3(-6.4, 0.37, 4.5), Vector3(-13.8, 0.37, -0.5),
 		Vector3(-29.0, 0.37, -11.5), Vector3(-22.5, 0.37, -12.0), Vector3(-17.5, 0.37, -5.5),
 		# Hutan utara, puncak & tepi danau
 		Vector3(-27.5, 0.37, -20.5), Vector3(-32.5, 0.37, -29.0), Vector3(-35.5, 0.37, -41.0),
@@ -173,7 +189,20 @@ func _build_flower_bushes(lighting: DayNightLighting) -> void:
 		Vector3(13.5, 0.37, -35.0),
 	]
 	for i in range(bushes.size()):
-		_add_prop("FlowerBush_%d" % i, TEX_BUSH, bushes[i], 0.0068, lighting, Vector3(0.65, 1.0, 0.45), 0.2, Vector3.ZERO)
+		var pos := Vector3(bushes[i].x, 0.25, bushes[i].z)
+		_add_prop("FlowerBush_%d" % i, TEX_BUSH_FLOWER, pos, 0.0046, lighting, Vector3(0.48, 1.0, 0.35), 0.2, Vector3.ZERO)
+
+	# Variasi Semak Rimba Baru (TEX_BUSH) di tepi jalur hutan & bukit kabin (membaur dengan semak teh rahasia!)
+	var new_bushes: Array[Vector3] = [
+		Vector3(-31.2, 0.45, -13.5), Vector3(-16.2, 0.45, -14.2),
+		Vector3(-29.5, 0.45, -24.0), Vector3(-23.5, 0.45, -28.5),
+		Vector3(-17.2, 0.45, -22.5), Vector3(-9.5, 0.45, -26.8),
+		Vector3(-17.8, 0.45, -37.5), Vector3(-5.2, 0.45, -36.5),
+		Vector3(2.8, 0.45, -27.5), Vector3(8.8, 0.45, -33.2),
+		Vector3(-24.8, 0.45, -41.8), Vector3(6.2, 0.45, -42.0),
+	]
+	for i in range(new_bushes.size()):
+		_add_prop("NewBush_%d" % i, TEX_BUSH, new_bushes[i], 0.0064, lighting, Vector3(0.85, 1.0, 0.65), 0.35, Vector3.ZERO)
 
 
 func _build_street_lamps(lighting: DayNightLighting) -> void:
@@ -254,9 +283,16 @@ func _add_prop(
 	sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	root.add_child(sp)
 
-	if _atmosphere != null and (node_name.begins_with("TropTree_") or node_name.begins_with("PineTree_") or node_name.begins_with("FlowerBush_")):
-		var sway_amp := 1.8 if node_name.begins_with("FlowerBush_") else (1.55 if node_name.begins_with("TropTree_") else 1.25)
-		var trunk_cut := 0.90 if node_name.begins_with("FlowerBush_") else (0.56 if node_name.begins_with("TropTree_") else 0.78)
+	if _atmosphere != null and (
+		node_name.begins_with("TropTree_")
+		or node_name.begins_with("PineTree_")
+		or node_name.begins_with("NewTree_")
+		or node_name.begins_with("FlowerBush_")
+		or node_name.begins_with("NewBush_")
+	):
+		var is_bush := node_name.begins_with("FlowerBush_") or node_name.begins_with("NewBush_")
+		var sway_amp := 1.8 if is_bush else (1.55 if (node_name.begins_with("TropTree_") or node_name.begins_with("NewTree_")) else 1.25)
+		var trunk_cut := 0.90 if is_bush else (0.56 if (node_name.begins_with("TropTree_") or node_name.begins_with("NewTree_")) else 0.78)
 		_atmosphere.register_sway_sprite(sp, sway_amp, trunk_cut)
 
 	if shadow_scale != Vector3.ZERO:

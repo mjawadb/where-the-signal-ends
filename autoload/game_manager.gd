@@ -167,6 +167,8 @@ func reward_villager_chat(npc_id: String) -> bool:
 		return false
 	talked_villagers_today.append(npc_id)
 	change_energy(6)
+	var relief := 3 if npc_id == "npc_oyen" else 2
+	change_stress(-relief)
 	return true
 
 
