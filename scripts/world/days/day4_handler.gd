@@ -1,159 +1,128 @@
 class_name Day4Handler
 extends DayHandler
 
-var _ronda_started: bool = false
-var _asked_budi: bool = false
-var _asked_sari: bool = false
-var _clues_found: int = 0
-var _jaka_confronted: bool = false
+var _talked_darmo: bool = false
+var _canal_checked: bool = false
+var _watch_started: bool = false
+var _thief_caught: bool = false
 var _whack_ui: ThiefWhackMinigame
 
 
 func enter_day() -> void:
-	_ronda_started = false
-	_asked_budi = false
-	_asked_sari = false
-	_clues_found = 0
-	_jaka_confronted = false
+	_talked_darmo = false
+	_canal_checked = false
+	_watch_started = false
+	_thief_caught = false
 	world.crate_recovered = false
 
-	GameManager.set_day_phase("PAGI", "07:45", "Hari ke-4 • Pagi Gaduh")
+	InteractableProp.set_prop_active(props, "clue_1", false)
+	InteractableProp.set_prop_active(props, "npc_bang_jaka", false)
+
+	GameManager.set_day_phase("PAGI", "07:45", "Hari ke-4 • Pagi di Sawah")
 	apply_lighting("PAGI")
-	GameManager.set_todo("Berita Kemalingan! Temui Pak Budi & Bu Sari di Alun-Alun")
+	GameManager.set_todo("Temui Mbah Darmo di area sawah (ujung kanan desa, lewat Warung Bu Sari)")
+
+	await get_tree().create_timer(0.85).timeout
+	if GameManager.current_day == 4 and not _talked_darmo:
+		GameManager.show_dialogue("Raka", [
+			"Pagi-pagi dari arah persawahan di sisi kanan desa kedengaran suara Mbah Darmo seperti sedang kebingungan.",
+			"Coba turun ke desa lalu jalan lurus ke ujung kanan melewati Warung Bu Sari untuk menemuinya."
+		], Callable())
 
 
 func can_sleep() -> Dictionary:
-	if not world.crate_recovered:
-		return {"allowed": false, "reason": "Warga sedang heboh kemalingan! Ikuti Ronda Malam bersama Pak RT dan amankan Peti Desa dulu."}
+	if not _talked_darmo:
+		return {"allowed": false, "reason": "Temui Mbah Darmo di sawah ujung kanan desa dulu pagi ini."}
+	if not _canal_checked:
+		return {"allowed": false, "reason": "Bersihkan tumpukan ranting di parit sawah sebelah Mbah Darmo dulu."}
+	if not _thief_caught:
+		return {"allowed": false, "reason": "Bantu Mbah Darmo berjaga menangkap pencuri padi malam ini."}
 	return {"allowed": true, "reason": ""}
 
 
 func handle_interaction(prop_id: String, prop_node: Node) -> bool:
 	match prop_id:
-		"npc_pak_budi":
-			if _ronda_started:
-				GameManager.show_dialogue("Pak Budi", [
-					"Ronda Malam sudah dimulai, Mas! Ikuti jejak berlumpur ke Gubuk Hutan Utara (-38, -46)!"
+		"npc_mbah_darmo":
+			if not _talked_darmo:
+				_talked_darmo = true
+				InteractableProp.set_prop_active(props, "clue_1", true)
+				InteractableProp.set_prompt(props, "clue_1", "[E] Bersihkan Tumpukan Ranting Parit")
+				GameManager.set_todo("Bersihkan tumpukan ranting di parit sawah (persis di sebelah kanan Mbah Darmo)")
+				GameManager.show_dialogue("Mbah Darmo", [
+					"Eh, Le Raka! Kebetulan lewat sini. Parit air ke sawah Mbah mampet ketutup tumpukan ranting dan lumpur — itu tuh, persis di pematang sebelah kanan Mbah berdiri ini.",
+					"Mana beberapa malam terakhir karung padi di dekat bengkel Pak Budi juga sering hilang dicuri orang... Tolong bantu bersihkan tumpukan ranting di parit sebelah Mbah dulu ya, Le."
 				], Callable())
-				return true
-			_asked_budi = true
-			GameManager.show_dialogue("Pak Budi", [
-				"Pagi ini kepala saya ikut pusing, Mas Raka... kotak perkakas andalan bengkel dan karung beras Bu Sari hilang semalam.",
-				"Anehnya, yang hilang cuma barang kebutuhan dasar dan perkakas kerja — televisi atau uang kas warung malah nggak disentuh.",
-				"Kata Nenek Ratna, ada bayangan berjaket gelap melintas menyeberangi jembatan ke arah utara sebelum subuh."
-			], func():
-				_check_investigation_ready()
-			)
-			return true
-
-		"npc_bu_sari":
-			if _ronda_started:
-				GameManager.show_dialogue("Bu Sari", [
-					"Hati-hati menyusuri hutan malam ini ya, Mas Raka! Pelakunya kelihatannya sembunyi di gubuk barat laut (-38, -46)."
+			elif not _canal_checked:
+				GameManager.show_dialogue("Mbah Darmo", [
+					"Itu Le, tumpukan ranting yang menyala kuning di pematang persis sebelah kanan Mbah. Tinggal disingkirkan biar airnya mengalir lagi."
 				], Callable())
-				return true
-			_asked_sari = true
-			GameManager.show_dialogue("Bu Sari", [
-				"Beras warung memang hilang dua karung pagi tadi, Mas. Untung masih ada sisa buat masak warga dan tamu.",
-				"Saya nggak langsung marah sih... rasanya aneh aja di desa serukun ini sampai ada yang nekat mencuri beras. Pasti dia lagi terdesak banget.",
-				"Pak RT mengajak Ronda Malam pukul 21:00 nanti di Pos Ronda untuk menyusuri jejaknya bareng-bareng."
-			], func():
-				_check_investigation_ready()
-			)
-			return true
-
-		"npc_pak_rt":
-			if not _ronda_started:
-				if not (_asked_budi and _asked_sari):
-					GameManager.show_dialogue("Pak RT", [
-						"Pagi ini desa kecurian perkakas Pak Budi & beras warung Bu Sari!",
-						"Tolong tanyai Pak Budi dan Bu Sari dulu, nanti sore kita mulai Ronda Malam dari Pos Ronda ini."
-					], Callable())
-				else:
-					GameManager.show_dialogue("Pak RT", [
-						"Baik, keterangan Pak Budi dan Bu Sari sudah jelas: pelakunya lari ke arah jembatan utara!",
-						"Matahari mulai turun. Ayo nyalakan lentera — saatnya RONDA MALAM menyusuri jejak berlumpur!"
-					], func():
-						_start_night_ronda()
-					)
-			elif not world.crate_recovered:
-				GameManager.show_dialogue("Pak RT", [
-					"Ikuti jejak sepatu berlumpur menuju Gubuk Tua di ujung Hutan Barat Laut (-38, -46)!",
-					"Bang Jaka atau si pencuri pasti masih bersembunyi di depan gubuk sana. Hati-hati!"
+			elif not _watch_started:
+				_start_rice_field_watch()
+			elif not _thief_caught:
+				GameManager.show_dialogue("Mbah Darmo", [
+					"Sst... bayangannya mengendap di area sawah & bengkel di ujung kiri desa (dekat jalan masuk van)! Ayo ke sana sebelum dia kabur!"
 				], Callable())
 			else:
-				GameManager.show_dialogue("Pak RT", [
-					"Syukurlah peti desa aman dan tidak ada yang terluka! Istirahatlah dulu di Kabin, besok pagi kita selesaikan baik-baik."
+				GameManager.show_dialogue("Mbah Darmo", [
+					"Ingat pesan Mbah tadi ya, Le: berjalan pelan itu bukan berarti malas, tapi memastikan langkahmu tidak menginjak dirimu sendiri."
 				], Callable())
 			return true
 
-		"npc_bang_jaka":
-			if not _jaka_confronted:
+		"clue_1":
+			if _talked_darmo and not _canal_checked:
+				_canal_checked = true
+				prop_node.mark_collected()
+				AudioManager.play_sfx("interact", -3.0, 0.05)
+				GameManager.change_energy(-5)
+				GameManager.set_todo("Bicara lagi ke Mbah Darmo di sebelahnya bahwa parit sudah bersih")
 				GameManager.show_dialogue("Raka", [
-					"Hei!! Siapa di depan gubuk tua itu?! Berhenti!",
-					"Waduh, dia kabur sembunyi ke balik semak-semak gelap! Ayo tangkap sebelum lolos!"
+					"Tumpukan ranting dan lumpur yang menyumbat parit sudah beres! Air irigasi langsung mengalir deras ke petak sawah.",
+					"Sekarang kabari Mbah Darmo di sebelah."
+				], Callable())
+				return true
+			return false
+
+		"npc_bang_jaka":
+			if _watch_started and not _thief_caught:
+				GameManager.show_dialogue("Raka", [
+					"Hei!! Berhenti di situ! Mau bawa ke mana karung padi Mbah Darmo?!",
+					"Dia sembunyi di balik semak sawah! Ayo tangkap!"
 				], func():
 					_start_thief_whack_minigame()
 				)
 			else:
 				GameManager.show_dialogue("Bang Jaka", [
-					"Peti barangnya ada di sebelah sini, Mas. Besok pagi saya siap ikut menghadap Pak RT..."
+					"Maafkan saya, Mbah Darmo... Mas Raka... besok pagi saya siap ikut kerja membantu di sawah dan bengkel."
 				], Callable())
 			return true
 
-		"stolen_crate":
-			if not _jaka_confronted:
-				GameManager.show_dialogue("Raka", [
-					"Ada seseorang di depan gubuk sana... sebaiknya bicara dulu dengannya sebelum mengambil peti!"
-				], Callable())
-			else:
-				prop_node.mark_collected()
-				world.crate_recovered = true
-				AudioManager.play_sfx("pickup", -3.0, 0.04)
-				GameManager.add_item("Peti Perkakas & Beras Desa")
-				GameManager.change_stress(-3)
-				GameManager.log_activity("Mengamankan Peti Perkakas & Beras Desa")
-				GameManager.set_todo("Konflik selesai! Masuk Kabin (-26, -7.8) untuk menulis jurnal & tidur -> Hari 5")
-				GameManager.show_dialogue("Raka", [
-					"Peti berisi perkakas Pak Budi & beras Bu Sari aman! Sekarang kembali ke Kabin untuk menulis jurnal dan istirahat."
-				], Callable())
+		"warung_meal", "cabin_meal":
+			AudioManager.play_sfx("pickup", -4.0, 0.05)
+			GameManager.change_energy(35)
+			GameManager.change_stress(-2)
+			world.mark_meal_eaten(GameManager.day_phase)
+			GameManager.show_dialogue("Raka", [
+				"Makan siang hangat di desa rasanya nikmat sekali... (Stres -2, Semangat +35)"
+			], Callable())
 			return true
-
-		_:
-			if prop_id.begins_with("clue_"):
-				prop_node.mark_collected()
-				_clues_found += 1
-				AudioManager.play_sfx("interact", -3.0, 0.05)
-				GameManager.show_dialogue("Raka", [
-					"Jejak sepatu berlumpur ke-%d ditemukan! Arahnya terus masuk ke Gubuk Tua di ujung Barat Laut (-38, -46)." % _clues_found
-				], func():
-					GameManager.set_todo("Ronda Malam: Temui sosok di Gubuk Hutan Utara (-38, -46) (Jejak %d/3)" % _clues_found)
-				)
-				return true
 
 	return false
 
 
-func _check_investigation_ready() -> void:
-	if _ronda_started:
-		return
-	if _asked_budi and _asked_sari:
-		GameManager.set_day_phase("SORE", "17:10", "Hari ke-4 • Sore Siaga")
-		apply_lighting("SORE")
-		GameManager.set_todo("Lapor ke Pak RT di Pos Ronda (-5, 33) untuk mulai RONDA MALAM")
-
-
-func _start_night_ronda() -> void:
-	_ronda_started = true
-	GameManager.set_day_phase("MALAM", "21:15", "Hari ke-4 • Ronda Malam")
+func _start_rice_field_watch() -> void:
+	_watch_started = true
+	GameManager.set_day_phase("MALAM", "20:30", "Hari ke-4 • Jaga Sawah")
 	apply_lighting("MALAM")
-	InteractableProp.set_group_active(props, ["clue_1", "clue_2", "clue_3"], true)
 	if props.has("npc_bang_jaka"):
-		props["npc_bang_jaka"].position = Vector3(-36.5, 0.0, -44.2)
-		props["npc_bang_jaka"].prompt_text = "[E] Temui Sosok di Gubuk"
+		props["npc_bang_jaka"].position = Vector3(-16.5, 0.0, 48.0)
+		props["npc_bang_jaka"].prompt_text = "[E] Sergap Sosok di Sawah"
 	InteractableProp.set_prop_active(props, "npc_bang_jaka", true)
-	InteractableProp.set_prop_active(props, "stolen_crate", true)
-	GameManager.set_todo("RONDA MALAM: Ikuti jejak berlumpur ke Gubuk Hutan Utara (-38, -46)!")
+	GameManager.set_todo("Tangkap pencuri padi di dekat Bengkel Pak Budi & parkiran van (ujung kiri desa)")
+
+	GameManager.show_dialogue("Mbah Darmo", [
+		"Matur nuwun, Le! Air sawah sudah lancar lagi.",
+		"Hari sudah gelap, barusan Mbah lihat bayangan mengendap membawa karung ke arah Bengkel Pak Budi dan parkiran van di sisi kiri desa. Ayo kita kejar ke sana!"
+	], Callable())
 
 
 func _start_thief_whack_minigame() -> void:
@@ -161,21 +130,19 @@ func _start_thief_whack_minigame() -> void:
 		_whack_ui = ThiefWhackMinigame.new()
 		add_child(_whack_ui)
 	_whack_ui.start_minigame(44, 85.0, func():
-		_jaka_confronted = true
-		GameManager.change_stress(-3)
-		GameManager.log_activity("Menangkap penyusup di Gubuk Hutan & menenangkan Bang Jaka")
+		_thief_caught = true
+		world.crate_recovered = true
+		GameManager.change_stress(-15)
+		GameManager.log_activity("Menangkap maling padi & mendengar wejangan Mbah Darmo")
+		GameManager.set_todo("Kembali naik ke Kabin untuk beristirahat -> Hari ke-5")
+
 		GameManager.show_dialogue("Bang Jaka", [
-			"Aduh!! Ampun, Mas! Jangan dipukul lagi!! Saya menyerah!!",
-			"Saya... saya baru kena PHK sepihak dari pabrik kota bulan lalu. Ibu lagi sakit keras dan butuh biaya berobat...",
-			"Saya belum menjual perkakas Pak Budi maupun beras Bu Sari... semuanya masih utuh di peti samping gubuk ini. Saya cuma putus asa."
+			"Aduh!! Ampun, Mas! Ampun, Mbah! Saya menyerah!!",
+			"Saya baru kena PHK dari kota dan kehabisan ongkos berobat ibu... Padinya masih utuh di karung ini, belum saya jual."
 		], func():
-			GameManager.show_dialogue("Raka", [
-				"Dengar, Bang Jaka... saya juga baru lari dari kota karena hampir hancur ditekan tuntutan hidup yang nggak ada habisnya.",
-				"Keputusasaan memang bikin kepala gelap, tapi di desa ini orang tidak membiarkan tetangganya jatuh sendirian.",
-				"Besok pagi kita kembalikan peti ini baik-baik. Saya bantu bicara ke Pak RT dan Pak Budi supaya Abang bisa mulai kerja jujur di bengkel!"
-			], func():
-				InteractableProp.set_prompt(props, "npc_bang_jaka", "[E] Tenangkan Bang Jaka")
-				GameManager.set_todo("Ambil Peti Barang Desa di sebelah gubuk (-39.5, -44.5) lalu masuk Kabin")
-			)
+			GameManager.show_dialogue("Mbah Darmo", [
+				"Sudah, sudah, Le... kalau butuh makan dan kerjaan, besok pagi bantu Mbah mencangkul di sawah daripada mengambil diam-diam.",
+				"Dan kamu juga, Le Raka — orang kota sering tergesa-gesa sampai lupa bernapas. Ingat: hidup pelan itu bukan malas, tapi tahu kapan harus berhenti sejenak. (Stres -15)"
+			], Callable())
 		)
 	)

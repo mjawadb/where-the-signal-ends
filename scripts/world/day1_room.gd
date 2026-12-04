@@ -12,9 +12,6 @@ extends Node3D
 @onready var transition_layer: CanvasLayer = $TransitionLayer
 @onready var transition_rect: ColorRect = %TransitionRect
 @onready var transition_box: VBoxContainer = %TransitionBox
-@onready var transition_title: Label = %TransitionTitle
-@onready var transition_sub: Label = %TransitionSub
-@onready var replay_btn: Button = %ReplayButton
 
 
 func _ready() -> void:
@@ -28,7 +25,6 @@ func _ready() -> void:
 	transition_layer.visible = true
 	transition_box.visible = false
 	transition_rect.modulate.a = 1.0
-	replay_btn.pressed.connect(_on_replay_pressed)
 
 	prop_laptop.interacted.connect(_on_prop_interacted)
 	prop_backpack.interacted.connect(_on_prop_interacted)
@@ -152,27 +148,22 @@ func _try_sleep() -> void:
 	GameManager.show_dialogue("Raka", [
 		"Sewa van sudah beres, ransel siap, bekal juga aman.",
 		"Saatnya tidur... besok pagi aku berangkat menuju ketenangan!"
-	], _play_end_of_day1_transition)
+	], _go_to_day2)
 
 
-func _play_end_of_day1_transition() -> void:
+func _go_to_day2() -> void:
 	GameManager.is_ui_locked = true
 	AudioManager.duck_bgm(true)
 	AudioManager.play_sfx("sleep", -3.0, 0.0)
+	transition_box.visible = false
 	transition_layer.visible = true
-	transition_title.text = "HARI 1 SELESAI"
-	transition_sub.text = "Tujuan: %s\nSisa Stres: %d/100\n\nBerikutnya (Hari 2): Cutscene Berangkat Naik Mobil Van -> Mogok di Sawah!" % [
-		GameManager.day1_destination,
-		GameManager.stress
-	]
 
 	var tw := create_tween()
-	tw.tween_property(transition_rect, "modulate:a", 1.0, 0.9)
-	tw.tween_callback(func(): transition_box.visible = true)
-
-
-func _on_replay_pressed() -> void:
-	AudioManager.play_sfx("ui_click", -4.0, 0.04)
-	AudioManager.duck_bgm(false)
-	GameManager.start_village_journey()
-	get_tree().change_scene_to_file("res://scenes/world/main_world.tscn")
+	tw.tween_property(transition_rect, "modulate:a", 1.0, 0.95)
+	tw.tween_interval(0.35)
+	tw.tween_callback(func():
+		AudioManager.duck_bgm(false)
+		GameManager.is_ui_locked = false
+		GameManager.start_village_journey()
+		get_tree().change_scene_to_file("res://scenes/world/main_world.tscn")
+	)
