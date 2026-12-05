@@ -63,9 +63,9 @@ const SFX_PATHS: Dictionary = {
 
 const BGM_ROOM_PATH := "res://assets/audio/bgm/bgm_room_night.wav"
 const BGM_VILLAGE_PATH := "res://assets/audio/bgm/bgm_village_nature.wav"
-const BGM_STRESS_HIGH := "res://assets/audio/bgm/bgm_world_stress_high.wav"
-const BGM_STRESS_MID := "res://assets/audio/bgm/bgm_world_stress_mid.wav"
-const BGM_STRESS_LOW := "res://assets/audio/bgm/bgm_world_stress_low.wav"
+const BGM_STRESS_HIGH := "res://assets/audio/bgm/bgm_world_stress_high.mp3"
+const BGM_STRESS_MID := "res://assets/audio/bgm/bgm_world_stress_mid.mp3"
+const BGM_STRESS_LOW := "res://assets/audio/bgm/bgm_world_stress_low.mp3"
 const BGM_WORLD_NIGHT := "res://assets/audio/bgm/bgm_world_night.wav"
 const BGM_BOSS_BATTLE := "res://assets/audio/bgm/bgm_boss_battle.wav"
 const BGM_THIEF_CHASE := "res://assets/audio/bgm/bgm_thief_chase.wav"

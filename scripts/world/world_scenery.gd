@@ -18,7 +18,7 @@ const TEX_PADDY := preload("res://assets/art/props/prop_rice_paddy.svg")
 const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
 const TEX_WELL := preload("res://assets/art/props/prop_village_well.png")
 const TEX_BENCH := preload("res://assets/art/props/prop_wooden_bench.png")
-const TEX_FENCE := preload("res://assets/art/props/prop_wooden_fence.svg")
+const TEX_FENCE := preload("res://assets/art/props/prop_wooden_fence.png")
 const TEX_BUSH_FLOWER := preload("res://assets/art/props/prop_bush_flower.png")
 const TEX_BUSH := preload("res://assets/art/props/prop_bush.png")
 const TEX_VEGGIE := preload("res://assets/art/props/prop_veggie_patch.png")
@@ -246,7 +246,7 @@ func _build_flower_bushes(lighting: DayNightLighting) -> void:
 	]
 	for i in range(bushes.size()):
 		var pos := Vector3(bushes[i].x, 0.25, bushes[i].z)
-		_add_prop("FlowerBush_%d" % i, TEX_BUSH_FLOWER, pos, 0.0046, lighting, Vector3(0.48, 1.0, 0.35), 0.2, Vector3.ZERO)
+		_add_prop("FlowerBush_%d" % i, TEX_BUSH_FLOWER, pos, 0.0025, lighting, Vector3(0.48, 1.0, 0.35), 0.2, Vector3.ZERO)
 
 	# Variasi Semak Rimba Baru (TEX_BUSH) di tepi jalur hutan & bukit kabin (membaur dengan semak teh rahasia!)
 	var new_bushes: Array[Vector3] = [

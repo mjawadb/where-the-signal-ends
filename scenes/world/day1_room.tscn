@@ -11,17 +11,17 @@
 [ext_resource type="Texture2D" uid="uid://qsyyrix1chok" path="res://assets/art/maps/room_back_wall.svg" id="9_wall"]
 [ext_resource type="Texture2D" uid="uid://bfel5p4loj07t" path="res://assets/art/maps/room_rug.svg" id="10_rug"]
 [ext_resource type="Texture2D" uid="uid://d3lj82fv5xvuw" path="res://assets/art/props/prop_window_curtain.svg" id="11_window"]
+[ext_resource type="Texture2D" uid="uid://cn1bp8njllwmc" path="res://assets/art/props/prop_bed_2d.png" id="12_apq48"]
 [ext_resource type="Texture2D" uid="uid://cmijldjyv1m0t" path="res://assets/art/props/prop_desk_laptop.svg" id="12_desk"]
 [ext_resource type="Texture2D" uid="uid://c1apwa6o3i42r" path="res://assets/art/props/prop_nightstand_lamp.svg" id="13_lamp"]
 [ext_resource type="Texture2D" uid="uid://ddeyyjrgocdhv" path="res://assets/art/props/prop_wardrobe.svg" id="14_wardrobe"]
-[ext_resource type="Texture2D" uid="uid://cvsrdm6840ll6" path="res://assets/art/props/prop_bed_2d.svg" id="15_bed"]
 [ext_resource type="Texture2D" uid="uid://bikbkojbnh173" path="res://assets/art/props/prop_plant_pot.svg" id="16_plant"]
 [ext_resource type="Texture2D" uid="uid://kkjyh40cm4f7" path="res://assets/art/props/prop_backpack.svg" id="17_backpack"]
 [ext_resource type="Texture2D" uid="uid://dgy7p37laj20g" path="res://assets/art/props/prop_foodbox.svg" id="18_food"]
 [ext_resource type="Texture2D" uid="uid://viju1g3tmie2" path="res://assets/art/maps/room_side_wall_left.svg" id="19_wall_l"]
 [ext_resource type="Texture2D" uid="uid://dxmsrbkbgfij3" path="res://assets/art/maps/room_side_wall_right.svg" id="20_wall_r"]
 [ext_resource type="Texture2D" uid="uid://ji3r47q5rc15" path="res://assets/art/props/fx_window_sunbeam.svg" id="21_beam"]
-[ext_resource type="PackedScene" path="res://scenes/ui/fatigue_overlay.tscn" id="22_fatigue"]
+[ext_resource type="PackedScene" uid="uid://brg3mk2fqa2bf" path="res://scenes/ui/fatigue_overlay.tscn" id="22_fatigue"]
 [ext_resource type="Script" uid="uid://cupft5sh681v2" path="res://scripts/ui/comic_cutscene.gd" id="23_apq48"]
 
 [sub_resource type="Environment" id="Environment_room"]
@@ -199,10 +199,10 @@ shape = SubResource("Shape_bed_col")
 
 [node name="BedSprite" type="Sprite3D" parent="Furniture2D/BedBody" unique_id=1871707381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
-pixel_size = 0.0088
+pixel_size = 0.0075
 alpha_cut = 2
 texture_filter = 2
-texture = ExtResource("15_bed")
+texture = ExtResource("12_apq48")
 
 [node name="PlantLeft" type="Sprite3D" parent="Furniture2D" unique_id=1742761946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.52, 2.15)

@@ -5,6 +5,14 @@ const PORT_STRESSED := preload("res://assets/art/characters/port_mc_stressed.png
 const PORT_NEUTRAL := preload("res://assets/art/characters/port_mc_neutral.png")
 const PORT_HAPPY := preload("res://assets/art/characters/port_mc_happy.png")
 
+const SIG_4G := preload("res://assets/art/ui/signal_4g.png")
+const SIG_2_BAR := preload("res://assets/art/ui/signal_2bar.png")
+const SIG_1_BAR := preload("res://assets/art/ui/signal_1bar.png")
+const SIG_NO_SERVICE := preload("res://assets/art/ui/signal_no_service.png")
+const SIG_AIRPLANE := preload("res://assets/art/ui/signal_no_service.png")
+
+const SIG_ICON_SIZE := Vector2(108, 72)
+
 @onready var stress_bar: ProgressBar = %StressBar
 @onready var stress_value_label: Label = %StressValueLabel
 @onready var energy_bar: ProgressBar = %EnergyBar
@@ -25,8 +33,7 @@ const PORT_HAPPY := preload("res://assets/art/characters/port_mc_happy.png")
 @onready var wasd_hint_group: Control = $Root/WASDHintGroup
 @onready var top_left_hbox: HBoxContainer = $Root/TopLeftHBox
 
-var _signal_bars: Array[ColorRect] = []
-var _signal_top_text: Label
+var _signal_icon_tex: TextureRect
 var _time_phase_badge: Label
 var _time_clock_label: Label
 var _time_panel_style: StyleBoxFlat
@@ -65,60 +72,26 @@ func _build_top_status_widgets() -> void:
 	var status_row := HBoxContainer.new()
 	status_row.name = "TopStatusWidgets"
 	status_row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	status_row.add_theme_constant_override("separation", 10)
+	status_row.add_theme_constant_override("separation", 14)
 	status_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	# Signal Bar Panel
-	var sig_panel := PanelContainer.new()
-	sig_panel.name = "SignalTopPanel"
-	sig_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sig_style := StyleBoxFlat.new()
-	sig_style.bg_color = Color(0.95, 0.93, 0.87, 0.94)
-	sig_style.border_color = Color(0.18, 0.2, 0.22, 1.0)
-	sig_style.set_border_width_all(3)
-	sig_style.set_corner_radius_all(10)
-	sig_style.set_content_margin_all(10)
-	sig_panel.add_theme_stylebox_override("panel", sig_style)
-
-	var sig_vbox := VBoxContainer.new()
-	sig_vbox.add_theme_constant_override("separation", 4)
-	var sig_hdr := Label.new()
-	sig_hdr.text = "SINYAL HP"
-	sig_hdr.add_theme_font_size_override("font_size", 11)
-	sig_hdr.add_theme_color_override("font_color", Color(0.28, 0.3, 0.33, 1.0))
-	sig_vbox.add_child(sig_hdr)
-
-	var sig_mid := HBoxContainer.new()
-	sig_mid.add_theme_constant_override("separation", 8)
-	var bars_box := HBoxContainer.new()
-	bars_box.custom_minimum_size = Vector2(38, 24)
-	bars_box.size_flags_vertical = Control.SIZE_SHRINK_END
-	bars_box.add_theme_constant_override("separation", 3)
-	var heights: Array[float] = [7.0, 12.0, 17.0, 22.0]
-	for h in heights:
-		var bar_wrap := Control.new()
-		bar_wrap.custom_minimum_size = Vector2(6, 22)
-		var bar := ColorRect.new()
-		bar.size = Vector2(6, h)
-		bar.position = Vector2(0, 22.0 - h)
-		bar.color = Color(0.32, 0.72, 0.42, 1.0)
-		bar_wrap.add_child(bar)
-		bars_box.add_child(bar_wrap)
-		_signal_bars.append(bar)
-	sig_mid.add_child(bars_box)
-
-	_signal_top_text = Label.new()
-	_signal_top_text.text = "4G"
-	_signal_top_text.add_theme_font_size_override("font_size", 16)
-	_signal_top_text.add_theme_color_override("font_color", Color(0.14, 0.16, 0.18, 1.0))
-	sig_mid.add_child(_signal_top_text)
-	sig_vbox.add_child(sig_mid)
-	sig_panel.add_child(sig_vbox)
-	status_row.add_child(sig_panel)
+	# Gambar Sinyal proporsional & anti-pecah tanpa kotak panel
+	_signal_icon_tex = TextureRect.new()
+	_signal_icon_tex.name = "SignalTopIcon"
+	_signal_icon_tex.custom_minimum_size = SIG_ICON_SIZE
+	_signal_icon_tex.pivot_offset = SIG_ICON_SIZE * 0.5
+	_signal_icon_tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_signal_icon_tex.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	_signal_icon_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_signal_icon_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_signal_icon_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_signal_icon_tex.texture = SIG_4G
+	status_row.add_child(_signal_icon_tex)
 
 	# Time of Day Badge Panel
 	var time_panel := PanelContainer.new()
 	time_panel.name = "TimeTopPanel"
+	time_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	time_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_time_panel_style = StyleBoxFlat.new()
 	_time_panel_style.bg_color = Color(0.97, 0.92, 0.76, 0.95)
@@ -218,46 +191,42 @@ func _on_zone_changed(zone_text: String) -> void:
 
 func _on_signal_changed(sig: String) -> void:
 	signal_badge.text = sig
-	var active_bars := 4
-	var active_color := Color(0.25, 0.75, 0.45, 1.0)
+	var target_tex: Texture2D = SIG_4G
+
 	match sig:
 		"4G":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.25, 0.22))
 			tip_note_label.text = "Sinyal 4G kuat, rawan spam bos!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.95, 0.50, 0.45))
-			active_bars = 4
-			active_color = Color(0.25, 0.75, 0.45, 1.0)
+			target_tex = SIG_4G
 		"2 Bar":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.72, 0.20))
 			tip_note_label.text = "Sinyal 2 bar, notifikasi kadang masuk"
 			tip_note_label.add_theme_color_override("font_color", Color(0.96, 0.78, 0.38))
-			active_bars = 2
-			active_color = Color(0.92, 0.65, 0.16, 1.0)
+			target_tex = SIG_2_BAR
 		"1 Bar":
 			signal_badge.add_theme_color_override("font_color", Color(0.95, 0.58, 0.18))
 			tip_note_label.text = "Sinyal 1 bar, jarang ada chat tembus"
 			tip_note_label.add_theme_color_override("font_color", Color(0.96, 0.70, 0.35))
-			active_bars = 1
-			active_color = Color(0.88, 0.42, 0.22, 1.0)
+			target_tex = SIG_1_BAR
 		"No Service":
 			signal_badge.add_theme_color_override("font_color", Color(0.25, 0.72, 0.38))
 			tip_note_label.text = "Tanpa sinyal, aman dari kantor!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.45, 0.88, 0.56))
-			active_bars = 0
-			active_color = Color(0.75, 0.28, 0.28, 1.0)
+			target_tex = SIG_NO_SERVICE
 		_:
 			signal_badge.add_theme_color_override("font_color", Color(0.35, 0.68, 0.92))
 			tip_note_label.text = "Mode Pesawat aktif, cuti tenang!"
 			tip_note_label.add_theme_color_override("font_color", Color(0.55, 0.85, 0.98))
-			active_bars = 0
-			active_color = Color(0.35, 0.65, 0.92, 1.0)
+			target_tex = SIG_AIRPLANE
 
-	if is_instance_valid(_signal_top_text):
-		_signal_top_text.text = sig
-		_signal_top_text.add_theme_color_override("font_color", active_color.darkened(0.22) if active_bars > 0 else Color(0.35, 0.38, 0.42, 1.0))
-	for i in range(_signal_bars.size()):
-		if is_instance_valid(_signal_bars[i]):
-			_signal_bars[i].color = active_color if i < active_bars else Color(0.76, 0.75, 0.72, 1.0)
+	if is_instance_valid(_signal_icon_tex):
+		if _signal_icon_tex.texture != target_tex:
+			_signal_icon_tex.texture = target_tex
+			_signal_icon_tex.pivot_offset = _signal_icon_tex.size * 0.5
+			_signal_icon_tex.scale = Vector2(1.16, 1.16)
+			var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(_signal_icon_tex, "scale", Vector2.ONE, 0.22)
 
 
 func _on_todo_changed(text: String) -> void:

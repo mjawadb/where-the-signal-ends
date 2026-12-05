@@ -17,7 +17,7 @@ const TEX_WIN_SORE := preload("res://assets/art/maps/cabin_window_sore.svg")
 const TEX_WIN_MALAM := preload("res://assets/art/maps/cabin_window_malam.svg")
 const TEX_DESK := preload("res://assets/art/props/prop_cabin_desk.svg")
 const TEX_FIREPLACE := preload("res://assets/art/props/prop_cabin_fireplace.svg")
-const TEX_BED := preload("res://assets/art/props/prop_bed_2d.svg")
+const TEX_BED := preload("res://assets/art/props/prop_bed_2d.png")
 const TEX_PLANT := preload("res://assets/art/props/prop_plant_pot.svg")
 const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
 const TEX_SUNBEAM := preload("res://assets/art/props/fx_window_sunbeam.svg")
@@ -331,7 +331,7 @@ func _build_room_diorama() -> void:
 	# Kasur Kabin Nyaman (kanan)
 	var bed := Sprite3D.new()
 	bed.texture = TEX_BED
-	bed.pixel_size = 0.0082
+	bed.pixel_size = 0.0075
 	bed.position = Vector3(2.15, 0.92, -0.25)
 	bed.shaded = false
 	bed.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD

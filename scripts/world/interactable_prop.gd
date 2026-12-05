@@ -9,8 +9,8 @@ const LIGHT_POOL_TEX := preload("res://assets/art/props/prop_light_pool.svg")
 
 const TEX_VAN_BROKEN := preload("res://assets/art/props/prop_van_broken.svg")
 const TEX_VAN_FIXED := preload("res://assets/art/props/prop_van_fixed.svg")
-const TEX_CAMPFIRE_OFF := preload("res://assets/art/props/prop_campfire_off.svg")
-const TEX_CAMPFIRE_ON := preload("res://assets/art/props/prop_campfire_on.svg")
+const TEX_CAMPFIRE_OFF := preload("res://assets/art/props/prop_campfire_off.png")
+const TEX_CAMPFIRE_ON := preload("res://assets/art/props/prop_campfire_on.png")
 const TEX_TEA := preload("res://assets/art/props/item_tea_leaf.svg")
 const TEX_BUSH_TEA := preload("res://assets/art/props/prop_bush.png")
 const TEX_WOOD := preload("res://assets/art/props/item_firewood.svg")
@@ -30,6 +30,10 @@ const TEX_NENEK := preload("res://assets/art/characters/npc_nenek_ratna.svg")
 const TEX_KANG_DIMAS := preload("res://assets/art/characters/npc_kang_dimas.svg")
 const TEX_SLAMET := preload("res://assets/art/characters/npc_farmer_slamet.svg")
 const TEX_BANG_JAKA := preload("res://assets/art/characters/npc_bang_jaka.svg")
+
+const CAMPFIRE_OFF_HEIGHT := 0.75
+const CAMPFIRE_ON_HEIGHT := 1.05
+const OYEN_HEIGHT := 0.7
 
 @export var prop_id: String = "prop"
 @export var prompt_text: String = "[E] Interaksi"
@@ -127,6 +131,16 @@ func mark_collected() -> void:
 # ------------------------------------------------------------------------------
 # STATIC WORLD PROP REGISTRY HELPERS
 # ------------------------------------------------------------------------------
+static func _fit_sprite_height(sp: Sprite3D, tex: Texture2D, target_height_m: float) -> void:
+	if not is_instance_valid(sp) or tex == null:
+		return
+	sp.texture = tex
+	var h := float(tex.get_height())
+	if h > 0.0:
+		sp.pixel_size = target_height_m / h
+	sp.position.y = target_height_m * 0.5
+
+
 static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_interacted: Callable) -> Dictionary:
 	var props: Dictionary = {}
 
@@ -152,8 +166,13 @@ static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_inter
 	_spawn_one(props, root, lighting, on_interacted, "cabin_sleep", Vector3(-26.0, 0.0, -7.8), "[E] Masuk / Istirahat di Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 	_spawn_one(props, root, lighting, on_interacted, "cabin_meal", Vector3(-22.5, 0.0, -4.4), "[E] Makan Hangat di Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 	_spawn_one(props, root, lighting, on_interacted, "npc_dito", Vector3(-24.2, 0.0, -6.2), "[E] Bicara ke Dito", TEX_DITO, 0.0061, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
-	_spawn_one(props, root, lighting, on_interacted, "npc_oyen", Vector3(-27.2, 0.0, -6.8), "[E] Elus Si Oyen", TEX_OYEN, 0.0046, 0.21, Vector3(0.60, 1.0, 0.50), 0.30)
-	_spawn_one(props, root, lighting, on_interacted, "campfire", Vector3(-19.0, 0.0, -8.0), "[E] Cek Perapian Kabin", TEX_CAMPFIRE_OFF, 0.0074, 0.42, Vector3(1.15, 1.0, 0.85), 0.40)
+
+	# Si Oyen (proporsi kucing ~0.28m) & Perapian Kabin (auto-fit tinggi dunia)
+	_spawn_one(props, root, lighting, on_interacted, "npc_oyen", Vector3(-27.2, 0.0, -6.8), "[E] Elus Si Oyen", TEX_OYEN, 0.0030, OYEN_HEIGHT * 0.5, Vector3(0.55, 1.0, 0.46), 0.30)
+	_fit_sprite_height(props["npc_oyen"].visual_sprite, TEX_OYEN, OYEN_HEIGHT)
+
+	_spawn_one(props, root, lighting, on_interacted, "campfire", Vector3(-19.0, 0.0, -8.0), "[E] Cek Perapian Kabin", TEX_CAMPFIRE_OFF, 0.001, CAMPFIRE_OFF_HEIGHT * 0.5, Vector3(1.05, 1.0, 0.80), 0.40)
+	_fit_sprite_height(props["campfire"].visual_sprite, TEX_CAMPFIRE_OFF, CAMPFIRE_OFF_HEIGHT)
 
 	var fire_light := OmniLight3D.new()
 	fire_light.name = "FireLight"
@@ -331,7 +350,10 @@ static func set_campfire_burning(props: Dictionary, burning: bool) -> void:
 		return
 	var p := props["campfire"] as InteractableProp
 	if is_instance_valid(p.visual_sprite):
-		p.visual_sprite.texture = TEX_CAMPFIRE_ON if burning else TEX_CAMPFIRE_OFF
+		if burning:
+			_fit_sprite_height(p.visual_sprite, TEX_CAMPFIRE_ON, CAMPFIRE_ON_HEIGHT)
+		else:
+			_fit_sprite_height(p.visual_sprite, TEX_CAMPFIRE_OFF, CAMPFIRE_OFF_HEIGHT)
 	var light := p.get_node_or_null("FireLight") as OmniLight3D
 	if is_instance_valid(light):
 		light.visible = burning

@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://buqo4xbp4xf86" path="res://assets/art/props/prop_old_shack.svg" id="13_icc78"]
 [ext_resource type="Texture2D" uid="uid://ckyhyox6nqrix" path="res://assets/art/props/prop_veggie_patch.png" id="14_21ayd"]
 [ext_resource type="Texture2D" uid="uid://4eagydogjgl8" path="res://assets/art/props/prop_wooden_bench.png" id="15_yyx2q"]
-[ext_resource type="Texture2D" uid="uid://feqy8hm5ucsw" path="res://assets/art/props/prop_wooden_fence.svg" id="16_lrtfv"]
+[ext_resource type="Texture2D" uid="uid://ddqbgd4psi1dc" path="res://assets/art/props/prop_wooden_fence.png" id="16_bapty"]
 [ext_resource type="Texture2D" uid="uid://daoqb76d0m1jg" path="res://assets/art/props/prop_rice_paddy.svg" id="17_bmtn1"]
 [ext_resource type="Texture2D" uid="uid://bkincaerk3njr" path="res://assets/art/props/prop_tree_1.png" id="18_cgeuq"]
 [ext_resource type="Texture2D" uid="uid://bqedtoepqr48p" path="res://assets/art/props/prop_tree_2.png" id="19_jmkvn"]
@@ -720,7 +720,7 @@ metadata/shadow_scale = Vector3(1.1, 1, 0.8)
 metadata/shadow_weight = 0.4
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Buildings/CabinDiningTable" unique_id=846922969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0538826, 0.51730645, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0606747, 0.49583352, 0.33854485)
 cast_shadow = 2
 pixel_size = 0.0013
 shaded = true
@@ -1062,14 +1062,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_0" unique_id=820861322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_0" unique_id=1149488506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1082,14 +1082,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_1" unique_id=1216925880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_1" unique_id=1760308511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1102,14 +1102,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_2" unique_id=1488922571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_2" unique_id=688626725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1122,14 +1122,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_3" unique_id=1279902277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_3" unique_id=753878705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1142,14 +1142,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_4" unique_id=510973828]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_4" unique_id=711970847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1162,14 +1162,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_5" unique_id=356386797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_5" unique_id=1629553911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1182,14 +1182,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_6" unique_id=576706923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_6" unique_id=1921160999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1202,14 +1202,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_7" unique_id=1805623428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_7" unique_id=186929569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1222,14 +1222,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_8" unique_id=643531739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_8" unique_id=535416129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1242,14 +1242,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_9" unique_id=731544428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_9" unique_id=822187166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1262,14 +1262,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_10" unique_id=1686712014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_10" unique_id=1958349319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1282,14 +1282,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_11" unique_id=1949609803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_11" unique_id=559416749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1302,14 +1302,14 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_12" unique_id=1232182814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.006
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_12" unique_id=269507111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
-pixel_size = 0.0075
+pixel_size = 0.006
 axis = 1
 render_priority = 2
 texture = ExtResource("7_qwnyo")
@@ -1322,10 +1322,10 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_13" unique_id=495154214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.0075
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_13" unique_id=1823472392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
@@ -1342,10 +1342,10 @@ metadata/shadow_weight = 0.25
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_14" unique_id=1766326060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
 cast_shadow = 2
-pixel_size = 0.0095
+pixel_size = 0.0075
 shaded = true
 alpha_cut = 1
-texture = ExtResource("16_lrtfv")
+texture = ExtResource("16_bapty")
 
 [node name="Shadow" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_14" unique_id=1708305391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.025, 0)
@@ -2183,12 +2183,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_2ighx")
 
 [node name="TropTree_24" type="Node3D" parent="SceneryBuilder/Trees" unique_id=1961812355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -3.5)
 metadata/shadow_scale = Vector3(1.55, 1, 1.15)
 metadata/shadow_weight = 0.75
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Trees/TropTree_24" unique_id=1506593335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1056, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.106, 0)
 cast_shadow = 2
 pixel_size = 0.012972
 shaded = true
@@ -4168,7 +4168,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_0" unique_id=694240681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4188,7 +4188,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_1" unique_id=449293092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4208,7 +4208,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_2" unique_id=2139859480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4228,7 +4228,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_3" unique_id=585646792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4248,7 +4248,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_4" unique_id=1295547970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4268,7 +4268,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_5" unique_id=634960482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4288,7 +4288,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_6" unique_id=1237409089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4308,7 +4308,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_7" unique_id=82089562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4328,7 +4328,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_8" unique_id=2106782799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4348,7 +4348,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_9" unique_id=598924365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4368,7 +4368,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_10" unique_id=1361905178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4388,7 +4388,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_11" unique_id=1321649198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4408,7 +4408,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_12" unique_id=1335782047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4428,7 +4428,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_13" unique_id=1165859007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4448,7 +4448,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_14" unique_id=1800354961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4468,7 +4468,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_15" unique_id=1815751862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4488,7 +4488,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_16" unique_id=943891348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4508,7 +4508,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_17" unique_id=1436082255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4528,7 +4528,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_18" unique_id=46346135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4548,7 +4548,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_19" unique_id=915916052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4568,7 +4568,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_20" unique_id=426359976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4588,7 +4588,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_21" unique_id=1459921561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4608,7 +4608,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_22" unique_id=633154057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4628,7 +4628,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_23" unique_id=953045775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4648,7 +4648,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_24" unique_id=2126263868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4668,7 +4668,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_25" unique_id=547441178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4688,7 +4688,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_26" unique_id=413731335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4708,7 +4708,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_27" unique_id=1392029938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4728,7 +4728,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_28" unique_id=1192008708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4748,7 +4748,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_29" unique_id=1907671993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4768,7 +4768,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_30" unique_id=289159746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4788,7 +4788,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_31" unique_id=6147473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4601564, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4808,7 +4808,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_32" unique_id=1145518437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1876945, 0.25, 2.1243877)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4828,7 +4828,7 @@ metadata/shadow_weight = 0.2
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_33" unique_id=2138239813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 cast_shadow = 2
-pixel_size = 0.0046
+pixel_size = 0.0025
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
