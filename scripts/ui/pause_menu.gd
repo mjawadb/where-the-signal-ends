@@ -472,7 +472,12 @@ void fragment() {
 	_backdrop_fx = ColorRect.new()
 	_backdrop_fx.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_backdrop_fx.material = _backdrop_mat
-	_backdrop_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop_fx.mouse_filter = Control.MOUSE_FILTER_STOP
+	_backdrop_fx.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			if visible:
+				resume_game()
+	)
 	_root.add_child(_backdrop_fx)
 
 

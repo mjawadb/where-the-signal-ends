@@ -131,17 +131,29 @@ func _ready() -> void:
 	_bgm_a = AudioStreamPlayer.new()
 	_bgm_a.bus = "Master"
 	_bgm_a.volume_db = _bgm_base_db
+	_bgm_a.finished.connect(func():
+		if _active_bgm == _bgm_a and _bgm_a.stream != null:
+			_bgm_a.play()
+	)
 	add_child(_bgm_a)
 
 	_bgm_b = AudioStreamPlayer.new()
 	_bgm_b.bus = "Master"
 	_bgm_b.volume_db = -42.0
+	_bgm_b.finished.connect(func():
+		if _active_bgm == _bgm_b and _bgm_b.stream != null:
+			_bgm_b.play()
+	)
 	add_child(_bgm_b)
 	_active_bgm = _bgm_a
 
 	_fire_loop_player = AudioStreamPlayer.new()
 	_fire_loop_player.bus = "Master"
 	_fire_loop_player.volume_db = -14.0
+	_fire_loop_player.finished.connect(func():
+		if _fire_loop_player.stream != null and _fire_loop_player.volume_db > -40.0:
+			_fire_loop_player.play()
+	)
 	add_child(_fire_loop_player)
 
 	_breath_player = AudioStreamPlayer.new()

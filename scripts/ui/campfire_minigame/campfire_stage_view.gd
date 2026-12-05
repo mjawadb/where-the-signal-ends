@@ -4,6 +4,10 @@ extends Control
 ## Menggambar kayu bakar, bara menyala, lidah api dinamis, percikan bara,
 ## tusuk ikan/jagung bakar, serta bar ritme (Tahap 1) / bar suhu (Tahap 2).
 
+const TEX_CAMPFIRE_OFF := preload("res://assets/art/props/prop_campfire_off.png")
+const TEX_CAMPFIRE_ON := preload("res://assets/art/props/minigame_campfire.png")
+const TEX_GRILLED_FISH := preload("res://assets/art/props/item_grilled_fish.png")
+
 var stage: int = 1 # 1 = Kipas Bara (Ritme), 2 = Bakar Ikan (Jaga Suhu)
 var fire_level: float = 0.0 # 0..1
 var marker_pos: float = 0.5 # 0..1 (Stage 1 rhythm cursor / Stage 2 heat needle)
@@ -80,44 +84,19 @@ func _draw() -> void:
 	draw_circle(Vector2(cx, base_y - 16.0), 115.0 * glow_intensity, Color(1.0, 0.52, 0.12, 0.14 * glow_intensity))
 	draw_circle(Vector2(cx, base_y - 14.0), 66.0 * glow_intensity, Color(1.0, 0.72, 0.22, 0.22 * glow_intensity))
 
-	# 3. Batu melingkar & Kayu Bakar silang
-	var stone_xs: Array[float] = [-64.0, -38.0, -12.0, 14.0, 40.0, 64.0]
-	for bx: float in stone_xs:
-		draw_circle(Vector2(cx + bx, base_y + 6.0), 11.0, Color(0.32, 0.34, 0.38))
-		draw_circle(Vector2(cx + bx - 2.0, base_y + 3.0), 7.5, Color(0.42, 0.45, 0.50))
+	# 3. Asset Api Unggun (prop_campfire_off / prop_campfire_on) dengan skala & goyangan dinamis
+	var off_w := 142.0
+	var off_h := off_w * (float(TEX_CAMPFIRE_OFF.get_height()) / maxf(1.0, float(TEX_CAMPFIRE_OFF.get_width())))
+	draw_texture_rect(TEX_CAMPFIRE_OFF, Rect2(cx - off_w * 0.5, base_y - off_h + 18.0, off_w, off_h), false)
 
-	draw_line(Vector2(cx - 56.0, base_y + 2.0), Vector2(cx + 46.0, base_y - 20.0), Color(0.42, 0.24, 0.12), 14.0)
-	draw_line(Vector2(cx + 56.0, base_y + 2.0), Vector2(cx - 46.0, base_y - 20.0), Color(0.36, 0.20, 0.10), 14.0)
-	draw_circle(Vector2(cx, base_y - 8.0), 22.0, Color(0.85, 0.24, 0.08, 0.55 + glow_intensity * 0.35))
-
-	# 4. Lidah Api Dinamis (tumbuh besar sesuai fire_level / suhu)
-	var flame_h := (24.0 + glow_intensity * 84.0) + sin(_anim_t * 14.0) * 6.0
-	var flame_w := 24.0 + glow_intensity * 32.0
-	var sway := sin(_anim_t * 9.5) * 7.0
-	var outer_poly := PackedVector2Array([
-		Vector2(cx - flame_w, base_y - 10.0),
-		Vector2(cx - flame_w * 0.6, base_y - flame_h * 0.65),
-		Vector2(cx + sway, base_y - flame_h),
-		Vector2(cx + flame_w * 0.6, base_y - flame_h * 0.62),
-		Vector2(cx + flame_w, base_y - 10.0),
-	])
-	draw_colored_polygon(outer_poly, Color(0.96, 0.34, 0.08, 0.92))
-
-	var mid_poly := PackedVector2Array([
-		Vector2(cx - flame_w * 0.66, base_y - 10.0),
-		Vector2(cx - flame_w * 0.34, base_y - flame_h * 0.52),
-		Vector2(cx - sway * 0.5, base_y - flame_h * 0.78),
-		Vector2(cx + flame_w * 0.34, base_y - flame_h * 0.50),
-		Vector2(cx + flame_w * 0.66, base_y - 10.0),
-	])
-	draw_colored_polygon(mid_poly, Color(1.0, 0.68, 0.14, 0.96))
-
-	var core_poly := PackedVector2Array([
-		Vector2(cx - flame_w * 0.36, base_y - 10.0),
-		Vector2(cx + sway * 0.3, base_y - flame_h * 0.48),
-		Vector2(cx + flame_w * 0.36, base_y - 10.0),
-	])
-	draw_colored_polygon(core_poly, Color(1.0, 0.96, 0.64, 0.98))
+	if glow_intensity > 0.14:
+		var pulse := 1.0 + sin(_anim_t * 11.0) * 0.04
+		var on_scale := (0.62 + glow_intensity * 0.45) * pulse
+		var on_w := 156.0 * on_scale
+		var on_h := on_w * (float(TEX_CAMPFIRE_ON.get_height()) / maxf(1.0, float(TEX_CAMPFIRE_ON.get_width())))
+		var sway_x := sin(_anim_t * 8.5) * 3.5 * glow_intensity
+		var on_alpha := clampf((glow_intensity - 0.12) * 1.15, 0.0, 1.0)
+		draw_texture_rect(TEX_CAMPFIRE_ON, Rect2(cx - on_w * 0.5 + sway_x, base_y - on_h + 18.0, on_w, on_h), false, Color(1.0, 1.0, 1.0, on_alpha))
 
 	# 5. Percikan Bara Melayang
 	if glow_intensity > 0.25:
@@ -134,35 +113,15 @@ func _draw() -> void:
 		# Tusuk besi/bambu
 		draw_line(Vector2(cx - 104.0, grill_y), Vector2(cx + 104.0, grill_y), Color(0.84, 0.78, 0.64), 4.0)
 
-		# Warna kematangan: Mentah -> Cokelat Keemasan -> Gosong Hitam
-		var raw_col := Color(0.68, 0.78, 0.86) if cooking_fish else Color(0.98, 0.90, 0.38)
-		var cooked_col := Color(0.86, 0.54, 0.20) if cooking_fish else Color(0.92, 0.64, 0.16)
-		var burnt_col := Color(0.16, 0.12, 0.10)
-		var food_col := raw_col.lerp(cooked_col, cook_progress).lerp(burnt_col, burn_level * 0.90)
-
-		if cooking_fish:
-			# Siluet Ikan Danau
-			var fish_body := PackedVector2Array([
-				Vector2(cx - 48.0, grill_y),
-				Vector2(cx - 20.0, grill_y - 20.0),
-				Vector2(cx + 28.0, grill_y - 18.0),
-				Vector2(cx + 46.0, grill_y),
-				Vector2(cx + 28.0, grill_y + 18.0),
-				Vector2(cx - 20.0, grill_y + 20.0),
-			])
-			draw_colored_polygon(fish_body, food_col)
-			var tail := PackedVector2Array([
-				Vector2(cx - 44.0, grill_y),
-				Vector2(cx - 66.0, grill_y - 16.0),
-				Vector2(cx - 66.0, grill_y + 16.0),
-			])
-			draw_colored_polygon(tail, food_col.darkened(0.12))
-			draw_circle(Vector2(cx + 26.0, grill_y - 4.0), 3.5, Color(0.08, 0.08, 0.08))
-		else:
-			# Siluet Jagung Bakar
-			draw_rect(Rect2(cx - 44.0, grill_y - 14.0, 88.0, 28.0), food_col)
-			for kx in range(-32, 36, 14):
-				draw_line(Vector2(cx + float(kx), grill_y - 12.0), Vector2(cx + float(kx), grill_y + 12.0), food_col.darkened(0.22), 2.0)
+		# Warna kematangan: Mentah -> Matang Hangat -> Gosong Hitam
+		var raw_tint := Color(0.88, 0.92, 0.98)
+		var cooked_tint := Color(1.0, 0.92, 0.80)
+		var burnt_tint := Color(0.24, 0.18, 0.16)
+		var food_tint := raw_tint.lerp(cooked_tint, cook_progress).lerp(burnt_tint, burn_level * 0.92)
+		var food_tex: Texture2D = TEX_GRILLED_FISH
+		var fw := 104.0
+		var fh := fw * (float(food_tex.get_height()) / maxf(1.0, float(food_tex.get_width())))
+		draw_texture_rect(food_tex, Rect2(cx - fw * 0.5, grill_y - fh * 0.5, fw, fh), false, food_tint)
 
 	# 7. Bar Interaktif di bagian bawah view
 	var bar_y := scene_h + 18.0

@@ -78,22 +78,9 @@ func _process(delta: float) -> void:
 		_dust_layer.queue_redraw()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not _skip_ready or _transitioning:
-		return
-	var skip := false
-	if event.is_action_pressed("ui_accept") or event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel"):
-		skip = true
-	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-		skip = true
-	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
-		var kc := (event as InputEventKey).keycode
-		if kc == KEY_SPACE or kc == KEY_ENTER or kc == KEY_ESCAPE:
-			skip = true
-
-	if skip:
-		get_viewport().set_input_as_handled()
-		_go_to_main_menu()
+func _unhandled_input(_event: InputEvent) -> void:
+	# Intro animasi ForEach Dev tidak dapat di-skip
+	pass
 
 
 func _build_scene(vp: Vector2) -> void:
@@ -176,19 +163,7 @@ func _build_scene(vp: Vector2) -> void:
 
 	# Petunjuk lewati halus di pojok kanan bawah
 	_skip_lbl = Label.new()
-	_skip_lbl.text = "[Spasi / Klik] Lewati"
-	_skip_lbl.anchor_left = 1.0
-	_skip_lbl.anchor_top = 1.0
-	_skip_lbl.anchor_right = 1.0
-	_skip_lbl.anchor_bottom = 1.0
-	_skip_lbl.offset_left = -210.0
-	_skip_lbl.offset_top = -38.0
-	_skip_lbl.offset_right = -20.0
-	_skip_lbl.offset_bottom = -14.0
-	_skip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_skip_lbl.add_theme_font_size_override("font_size", 12)
-	_skip_lbl.add_theme_color_override("font_color", Color(0.62, 0.62, 0.65, 0.72))
-	_skip_lbl.modulate.a = 0.0
+	_skip_lbl.visible = false
 	add_child(_skip_lbl)
 
 	# Tirai hitam untuk fade-in pembuka dan fade-out menuju Main Menu
@@ -240,7 +215,7 @@ func _start_intro_sequence() -> void:
 		AudioManager.play_sfx("angel_choir", -5.5, 0.0)
 	).set_delay(1.68)
 
-	seq.tween_property(_skip_lbl, "modulate:a", 1.0, 0.45).set_delay(0.75)
+	# Tampilkan logo & jalankan animasi tanpa skip
 
 	# 4. Tahan lebih lama agar logo & "Aaaaah~" terasa megah sebelum fade lembut ke Main Menu
 	seq.set_parallel(false)

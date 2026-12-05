@@ -11,7 +11,17 @@ const SIG_1_BAR := preload("res://assets/art/ui/signal_1bar.png")
 const SIG_NO_SERVICE := preload("res://assets/art/ui/signal_no_service.png")
 const SIG_AIRPLANE := preload("res://assets/art/ui/signal_no_service.png")
 
-const SIG_ICON_SIZE := Vector2(108, 72)
+const CALENDAR_TEXS: Array[Texture2D] = [
+	preload("res://assets/art/ui/calendar_1.png"),
+	preload("res://assets/art/ui/calendar_2.png"),
+	preload("res://assets/art/ui/calendar_3.png"),
+	preload("res://assets/art/ui/calendar_4.png"),
+	preload("res://assets/art/ui/calendar_5.png"),
+	preload("res://assets/art/ui/calendar_6.png"),
+	preload("res://assets/art/ui/calendar_7.png"),
+]
+
+const SIG_ICON_SIZE := Vector2(56, 44)
 
 @onready var stress_bar: ProgressBar = %StressBar
 @onready var stress_value_label: Label = %StressValueLabel
@@ -34,6 +44,9 @@ const SIG_ICON_SIZE := Vector2(108, 72)
 @onready var top_left_hbox: HBoxContainer = $Root/TopLeftHBox
 
 var _signal_icon_tex: TextureRect
+var _calendar_icon_tex: TextureRect
+var _analog_clock: _AnalogClockWidget
+var _bag_items_vbox: VBoxContainer
 var _time_phase_badge: Label
 var _time_clock_label: Label
 var _time_panel_style: StyleBoxFlat
@@ -69,55 +82,95 @@ func _build_top_status_widgets() -> void:
 	if not is_instance_valid(top_left_hbox):
 		return
 
-	var status_row := HBoxContainer.new()
-	status_row.name = "TopStatusWidgets"
-	status_row.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	status_row.add_theme_constant_override("separation", 14)
-	status_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cal_wrap := top_left_hbox.get_node_or_null("CalendarWrap") as Control
+	if is_instance_valid(cal_wrap):
+		cal_wrap.custom_minimum_size = Vector2(118, 122)
+		cal_wrap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		for ch in cal_wrap.get_children():
+			ch.visible = false
+		_calendar_icon_tex = TextureRect.new()
+		_calendar_icon_tex.name = "CalendarIcon"
+		_calendar_icon_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_calendar_icon_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_calendar_icon_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_calendar_icon_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_calendar_icon_tex.texture = CALENDAR_TEXS[0]
+		cal_wrap.add_child(_calendar_icon_tex)
 
-	# Gambar Sinyal proporsional & anti-pecah tanpa kotak panel
+	var status_col := VBoxContainer.new()
+	status_col.name = "TopStatusWidgets"
+	status_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status_col.add_theme_constant_override("separation", 6)
+	status_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Jam analog di atas
+	_analog_clock = _AnalogClockWidget.new()
+	_analog_clock.name = "AnalogClockTop"
+	_analog_clock.custom_minimum_size = Vector2(56, 56)
+	_analog_clock.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_analog_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_analog_clock.set_clock_time(GameManager.clock_text)
+	status_col.add_child(_analog_clock)
+
+	# Bar sinyal tepat di bawah jam analog
 	_signal_icon_tex = TextureRect.new()
 	_signal_icon_tex.name = "SignalTopIcon"
 	_signal_icon_tex.custom_minimum_size = SIG_ICON_SIZE
 	_signal_icon_tex.pivot_offset = SIG_ICON_SIZE * 0.5
-	_signal_icon_tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_signal_icon_tex.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_signal_icon_tex.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 	_signal_icon_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_signal_icon_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_signal_icon_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_signal_icon_tex.texture = SIG_4G
-	status_row.add_child(_signal_icon_tex)
+	status_col.add_child(_signal_icon_tex)
 
-	# Time of Day Badge Panel
-	var time_panel := PanelContainer.new()
-	time_panel.name = "TimeTopPanel"
-	time_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	time_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_time_panel_style = StyleBoxFlat.new()
-	_time_panel_style.bg_color = Color(0.97, 0.92, 0.76, 0.95)
-	_time_panel_style.border_color = Color(0.18, 0.2, 0.22, 1.0)
-	_time_panel_style.set_border_width_all(3)
-	_time_panel_style.set_corner_radius_all(10)
-	_time_panel_style.set_content_margin_all(10)
-	time_panel.add_theme_stylebox_override("panel", _time_panel_style)
+	top_left_hbox.add_child(status_col)
 
-	var time_vbox := VBoxContainer.new()
-	time_vbox.add_theme_constant_override("separation", 2)
-	_time_phase_badge = Label.new()
-	_time_phase_badge.text = "[PAGI]"
-	_time_phase_badge.add_theme_font_size_override("font_size", 12)
-	_time_phase_badge.add_theme_color_override("font_color", Color(0.24, 0.28, 0.32, 1.0))
-	time_vbox.add_child(_time_phase_badge)
+	# Tombol Hamburger Menu di pojok kanan atas di sebelah kiri DEV [F9]
+	var root_ctrl := get_node_or_null("Root") as Control
+	if is_instance_valid(root_ctrl):
+		var menu_btn := Button.new()
+		menu_btn.name = "HamburgerMenuBtn"
+		menu_btn.text = ""
+		menu_btn.tooltip_text = "Menu Pause [ESC]"
+		menu_btn.anchor_left = 1.0
+		menu_btn.anchor_right = 1.0
+		menu_btn.offset_left = -176.0
+		menu_btn.offset_right = -132.0
+		menu_btn.offset_top = 12.0
+		menu_btn.offset_bottom = 48.0
+		var st_norm := StyleBoxFlat.new()
+		st_norm.bg_color = Color(0.953, 0.906, 0.808, 0.96)
+		st_norm.border_color = Color(0.243, 0.173, 0.137, 1.0)
+		st_norm.set_border_width_all(3)
+		st_norm.set_corner_radius_all(8)
+		menu_btn.add_theme_stylebox_override("normal", st_norm)
+		var st_hov := st_norm.duplicate() as StyleBoxFlat
+		st_hov.bg_color = Color(0.99, 0.94, 0.72, 1.0)
+		menu_btn.add_theme_stylebox_override("hover", st_hov)
+		menu_btn.add_theme_stylebox_override("pressed", st_hov)
 
-	_time_clock_label = Label.new()
-	_time_clock_label.text = "07:30"
-	_time_clock_label.add_theme_font_size_override("font_size", 17)
-	_time_clock_label.add_theme_color_override("font_color", Color(0.12, 0.14, 0.16, 1.0))
-	time_vbox.add_child(_time_clock_label)
-	time_panel.add_child(time_vbox)
-	status_row.add_child(time_panel)
-
-	top_left_hbox.add_child(status_row)
+		var bars_vbox := VBoxContainer.new()
+		bars_vbox.set_anchors_preset(Control.PRESET_CENTER)
+		bars_vbox.offset_left = -10.0
+		bars_vbox.offset_right = 10.0
+		bars_vbox.offset_top = -8.0
+		bars_vbox.offset_bottom = 8.0
+		bars_vbox.add_theme_constant_override("separation", 4)
+		bars_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for _b in range(3):
+			var bar := ColorRect.new()
+			bar.custom_minimum_size = Vector2(20, 3)
+			bar.color = Color(0.243, 0.173, 0.137, 1.0)
+			bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bars_vbox.add_child(bar)
+		menu_btn.add_child(bars_vbox)
+		menu_btn.pressed.connect(func():
+			AudioManager.play_sfx("ui_click", -4.0, 0.04)
+			PauseMenu.pause_game()
+		)
+		root_ctrl.add_child(menu_btn)
 
 
 func set_outdoor_mode(outdoor: bool) -> void:
@@ -153,13 +206,16 @@ func _on_energy_changed(val: int) -> void:
 func _on_day_changed(day: int) -> void:
 	day_number_label.text = str(day)
 	todo_header_label.text = "To-Do Cuti Hari %d:" % day
+	if is_instance_valid(_calendar_icon_tex):
+		var idx := clampi(day, 1, CALENDAR_TEXS.size()) - 1
+		_calendar_icon_tex.texture = CALENDAR_TEXS[idx]
 
 
 func _on_time_changed(clk: String, sub: String) -> void:
 	clock_label.text = clk
 	date_sub_label.text = sub
-	if is_instance_valid(_time_clock_label):
-		_time_clock_label.text = clk
+	if is_instance_valid(_analog_clock):
+		_analog_clock.set_clock_time(clk)
 
 
 func _on_phase_changed(phase: String) -> void:
@@ -234,16 +290,130 @@ func _on_todo_changed(text: String) -> void:
 
 
 func _on_inventory_changed(items: Array[String]) -> void:
-	if items.is_empty():
-		bag_list_label.text = "(Tas masih kosong)\nAmbil barang di kamar!"
-	else:
-		var lines: PackedStringArray = []
-		for item in items:
-			lines.append("• " + item)
-		bag_list_label.text = "\n".join(lines)
 	bag_button.text = "Tas Cuti (%d)" % items.size()
+	if not is_instance_valid(_bag_items_vbox):
+		var parent := bag_list_label.get_parent()
+		if is_instance_valid(parent):
+			_bag_items_vbox = VBoxContainer.new()
+			_bag_items_vbox.name = "BagItemsVBox"
+			_bag_items_vbox.add_theme_constant_override("separation", 5)
+			parent.add_child(_bag_items_vbox)
+
+	if is_instance_valid(_bag_items_vbox):
+		for ch in _bag_items_vbox.get_children():
+			ch.queue_free()
+
+	if items.is_empty():
+		bag_list_label.visible = true
+		bag_list_label.text = "(Tas masih kosong)\nAmbil barang di kamar!"
+		if is_instance_valid(_bag_items_vbox):
+			_bag_items_vbox.visible = false
+		return
+
+	bag_list_label.visible = false
+	if is_instance_valid(_bag_items_vbox):
+		_bag_items_vbox.visible = true
+		for item in items:
+			if item == "Bekal & Ransel Cuti" or item == "Bekal Makanan & Termos Kopi":
+				var btn := _make_bag_item_button("• %s  [Pakai: +25 Semangat, -1 Stres]" % item, Color(0.18, 0.52, 0.28))
+				btn.pressed.connect(func():
+					_use_bag_consumable(item, 25, -1, "Bekal Cuti", "Ransel Cuti" if item == "Bekal & Ransel Cuti" else "")
+				)
+				_bag_items_vbox.add_child(btn)
+			elif item == "Ikan Segar Danau":
+				var btn := _make_bag_item_button("• %s  [Pakai: +18 Semangat | Simpan u/ Day 6]" % item, Color(0.16, 0.44, 0.68))
+				btn.pressed.connect(func():
+					_use_bag_consumable(item, 18, -1, "Ikan Segar Danau", "")
+				)
+				_bag_items_vbox.add_child(btn)
+			else:
+				var tag := "[Perlengkapan]" if (item.contains("Ransel") or item.contains("Tiket")) else "[Quest]"
+				var lbl := Label.new()
+				lbl.text = "• %s  %s" % [item, tag]
+				lbl.add_theme_font_size_override("font_size", 13)
+				lbl.add_theme_color_override("font_color", Color(0.243, 0.173, 0.137, 0.92))
+				_bag_items_vbox.add_child(lbl)
+
+
+func _make_bag_item_button(txt: String, accent: Color) -> Button:
+	var btn := Button.new()
+	btn.text = txt
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.add_theme_font_size_override("font_size", 13)
+	btn.add_theme_color_override("font_color", accent)
+	btn.add_theme_color_override("font_hover_color", Color.WHITE)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.95, 0.93, 0.86, 1.0)
+	st.border_color = accent
+	st.set_border_width_all(2)
+	st.set_corner_radius_all(6)
+	st.set_content_margin_all(6)
+	btn.add_theme_stylebox_override("normal", st)
+	var sth := st.duplicate() as StyleBoxFlat
+	sth.bg_color = accent
+	btn.add_theme_stylebox_override("hover", sth)
+	btn.add_theme_stylebox_override("pressed", sth)
+	return btn
+
+
+func _use_bag_consumable(item_name: String, energy_gain: int, stress_delta: int, label_short: String, replacement_item: String) -> void:
+	if not GameManager.inventory.has(item_name):
+		return
+	AudioManager.play_sfx("pickup", -3.0, 0.04)
+	GameManager.remove_items_matching(item_name)
+	if replacement_item != "":
+		GameManager.add_item(replacement_item)
+	GameManager.change_energy(energy_gain)
+	GameManager.change_stress(stress_delta)
+	GameManager.log_activity("Menyantap %s dari Tas Cuti" % label_short)
+	bag_panel.visible = false
+	GameManager.show_dialogue("Raka", [
+		"Untung bawa %s di tas! Tenaga langsung pulih di perjalanan. (Semangat +%d, Stres %d)" % [label_short, energy_gain, stress_delta]
+	], Callable())
 
 
 func _on_bag_button_pressed() -> void:
 	AudioManager.play_sfx("ui_click", -5.0, 0.05)
 	bag_panel.visible = not bag_panel.visible
+
+
+class _AnalogClockWidget extends Control:
+	var _hour: int = 8
+	var _minute: int = 0
+
+	func set_clock_time(clk: String) -> void:
+		var parts := clk.strip_edges().split(":")
+		if parts.size() >= 2:
+			_hour = int(parts[0])
+			_minute = int(parts[1])
+		queue_redraw()
+
+	func _draw() -> void:
+		var center := size * 0.5
+		var radius := minf(size.x, size.y) * 0.45
+		var border_col := Color(0.243, 0.173, 0.137, 1.0)
+		var face_col := Color(0.957, 0.914, 0.816, 1.0)
+
+		# Bingkai & muka jam bergaya gambar tangan cozy
+		draw_circle(center + Vector2(1.5, 2.0), radius + 2.5, Color(0.10, 0.08, 0.06, 0.25))
+		draw_circle(center, radius + 2.5, border_col)
+		draw_circle(center, radius - 1.5, face_col)
+
+		# 12 tanda angka jam
+		for i in range(12):
+			var ang := float(i) * (TAU / 12.0) - PI * 0.5
+			var is_major := (i % 3 == 0)
+			var r_in := radius * (0.70 if is_major else 0.80)
+			var r_out := radius * 0.90
+			var p0 := center + Vector2(cos(ang), sin(ang)) * r_in
+			var p1 := center + Vector2(cos(ang), sin(ang)) * r_out
+			draw_line(p0, p1, border_col, 2.2 if is_major else 1.3, true)
+
+		# Jarum jam & jarum menit sesuai waktu saat ini
+		var min_ang := (float(_minute) / 60.0) * TAU - PI * 0.5
+		var hr_ang := ((float(_hour % 12) + float(_minute) / 60.0) / 12.0) * TAU - PI * 0.5
+		var hr_tip := center + Vector2(cos(hr_ang), sin(hr_ang)) * (radius * 0.50)
+		var min_tip := center + Vector2(cos(min_ang), sin(min_ang)) * (radius * 0.72)
+		draw_line(center, hr_tip, border_col, 3.2, true)
+		draw_line(center, min_tip, Color(0.76, 0.24, 0.18, 1.0), 2.2, true)
+		draw_circle(center, 3.0, border_col)

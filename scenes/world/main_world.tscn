@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://ckyhyox6nqrix" path="res://assets/art/props/prop_veggie_patch.png" id="14_21ayd"]
 [ext_resource type="Texture2D" uid="uid://4eagydogjgl8" path="res://assets/art/props/prop_wooden_bench.png" id="15_yyx2q"]
 [ext_resource type="Texture2D" uid="uid://ddqbgd4psi1dc" path="res://assets/art/props/prop_wooden_fence.png" id="16_bapty"]
-[ext_resource type="Texture2D" uid="uid://daoqb76d0m1jg" path="res://assets/art/props/prop_rice_paddy.svg" id="17_bmtn1"]
+[ext_resource type="Texture2D" uid="uid://cgpiwhk4567cv" path="res://assets/art/props/prop_rice_paddy.png" id="17_bmtn1"]
 [ext_resource type="Texture2D" uid="uid://bkincaerk3njr" path="res://assets/art/props/prop_tree_1.png" id="18_cgeuq"]
 [ext_resource type="Texture2D" uid="uid://bqedtoepqr48p" path="res://assets/art/props/prop_tree_2.png" id="19_jmkvn"]
 [ext_resource type="Texture2D" uid="uid://butq14jech0cd" path="res://assets/art/props/prop_tree_3.png" id="20_5isvj"]
@@ -564,7 +564,7 @@ metadata/shadow_scale = Vector3(1.8, 1, 1.2)
 metadata/shadow_weight = 0.7
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Buildings/PosRonda" unique_id=332743554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11416149, 1.5342684, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1343584, 1.5342684, 0)
 cast_shadow = 2
 pixel_size = 0.0035
 shaded = true
@@ -590,7 +590,7 @@ metadata/shadow_scale = Vector3(2.1, 1, 1.3)
 metadata/shadow_weight = 0.8
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Buildings/WarungBuSari" unique_id=303505289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4400934, 0)
 cast_shadow = 2
 pixel_size = 0.0145
 shaded = true
@@ -668,7 +668,7 @@ metadata/shadow_scale = Vector3(1.3, 1, 1.1)
 metadata/shadow_weight = 0.6
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Buildings/VillageWell" unique_id=2045315625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11277914, 1.3583697, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11277914, 1.410797, 0)
 cast_shadow = 2
 pixel_size = 0.0025
 shaded = true
@@ -720,7 +720,7 @@ metadata/shadow_scale = Vector3(1.1, 1, 0.8)
 metadata/shadow_weight = 0.4
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Buildings/CabinDiningTable" unique_id=846922969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0606747, 0.49583352, 0.33854485)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021629333, 0.49583352, 0.33854485)
 cast_shadow = 2
 pixel_size = 0.0013
 shaded = true
@@ -1260,7 +1260,7 @@ metadata/shadow_scale = Vector3(1, 1, 0.5)
 metadata/shadow_weight = 0.25
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_10" unique_id=1686712014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53339577, 0.52, 0)
 cast_shadow = 2
 pixel_size = 0.006
 shaded = true
@@ -1300,7 +1300,7 @@ metadata/shadow_scale = Vector3(1, 1, 0.5)
 metadata/shadow_weight = 0.25
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_12" unique_id=1232182814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.176509, 0.52, 0)
 cast_shadow = 2
 pixel_size = 0.006
 shaded = true
@@ -1340,7 +1340,7 @@ metadata/shadow_scale = Vector3(1, 1, 0.5)
 metadata/shadow_weight = 0.25
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/FurnitureAndFences/WoodFence_14" unique_id=1766326060]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6016178, 0.52, 0)
 cast_shadow = 2
 pixel_size = 0.0075
 shaded = true
@@ -1362,9 +1362,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_0" unique_id=1060709546]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1382,9 +1382,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_1" unique_id=1421183789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1402,9 +1402,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_2" unique_id=186949281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1422,9 +1422,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_3" unique_id=886902688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1442,9 +1442,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_4" unique_id=1736002349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1462,9 +1462,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_5" unique_id=1723033176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1482,9 +1482,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_6" unique_id=1263975991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1502,9 +1502,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_7" unique_id=1765203567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1522,9 +1522,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_8" unique_id=572846713]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -1542,9 +1542,9 @@ metadata/shadow_scale = Vector3(0.75, 1, 0.55)
 metadata/shadow_weight = 0.3
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Sawah/SawahBundle_9" unique_id=1751059396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42409754, 0)
 cast_shadow = 2
-pixel_size = 0.0076
+pixel_size = 0.0012
 shaded = true
 alpha_cut = 1
 texture = ExtResource("17_bmtn1")
@@ -4166,9 +4166,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_0" unique_id=694240681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4186,9 +4186,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_1" unique_id=449293092]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4206,9 +4206,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_2" unique_id=2139859480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4226,9 +4226,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_3" unique_id=585646792]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4246,9 +4246,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_4" unique_id=1295547970]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4266,9 +4266,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_5" unique_id=634960482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4286,9 +4286,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_6" unique_id=1237409089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4306,9 +4306,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_7" unique_id=82089562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4326,9 +4326,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_8" unique_id=2106782799]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4346,9 +4346,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_9" unique_id=598924365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4366,9 +4366,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_10" unique_id=1361905178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4386,9 +4386,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_11" unique_id=1321649198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4406,9 +4406,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_12" unique_id=1335782047]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4426,9 +4426,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_13" unique_id=1165859007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4446,9 +4446,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_14" unique_id=1800354961]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4466,9 +4466,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_15" unique_id=1815751862]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4486,9 +4486,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_16" unique_id=943891348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4506,9 +4506,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_17" unique_id=1436082255]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4526,9 +4526,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_18" unique_id=46346135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4546,9 +4546,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_19" unique_id=915916052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4566,9 +4566,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_20" unique_id=426359976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4586,9 +4586,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_21" unique_id=1459921561]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4606,9 +4606,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_22" unique_id=633154057]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4626,9 +4626,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_23" unique_id=953045775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4646,9 +4646,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_24" unique_id=2126263868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4666,9 +4666,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_25" unique_id=547441178]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4686,9 +4686,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_26" unique_id=413731335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4706,9 +4706,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_27" unique_id=1392029938]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4726,9 +4726,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_28" unique_id=1192008708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4746,9 +4746,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_29" unique_id=1907671993]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4766,9 +4766,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_30" unique_id=289159746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")
@@ -4826,9 +4826,9 @@ metadata/shadow_scale = Vector3(0.48, 1, 0.35)
 metadata/shadow_weight = 0.2
 
 [node name="Visual" type="Sprite3D" parent="SceneryBuilder/Bushes/FlowerBush_33" unique_id=2138239813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
 cast_shadow = 2
-pixel_size = 0.0025
+pixel_size = 0.0038
 shaded = true
 alpha_cut = 1
 texture = ExtResource("21_7h6hf")

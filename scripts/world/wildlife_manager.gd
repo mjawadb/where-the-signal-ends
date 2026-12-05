@@ -3,8 +3,8 @@ extends Node
 ## Menggerakkan anak-anak desa yang bermain di alun-alun, kelinci hutan yang melompat,
 ## rusa yang berjalan santai di hutan utara, dan kunang-kunang malam.
 
-const TEX_RABBIT := preload("res://assets/art/characters/animal_rabbit.svg")
-const TEX_DEER := preload("res://assets/art/characters/animal_deer.svg")
+const TEX_RABBIT := preload("res://assets/art/characters/animal_rabbit.png")
+const TEX_DEER := preload("res://assets/art/characters/animal_deer.png")
 const TEX_KID_BIMA := preload("res://assets/art/characters/npc_kid_bima.svg")
 const TEX_KID_RANI := preload("res://assets/art/characters/npc_kid_rani.svg")
 const TEX_LIGHT_POOL := preload("res://assets/art/props/prop_light_pool.svg")
@@ -98,8 +98,8 @@ func _spawn_rabbits(lighting: DayNightLighting) -> void:
 
 		var sp := Sprite3D.new()
 		sp.texture = TEX_RABBIT
-		sp.pixel_size = 0.0030
-		sp.position = Vector3(0.0, 0.28, 0.0)
+		sp.pixel_size = 0.55 / maxf(1.0, float(TEX_RABBIT.get_height()))
+		sp.position = Vector3(0.0, 0.24, 0.0)
 		sp.shaded = true
 		sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
@@ -135,8 +135,8 @@ func _spawn_deers(lighting: DayNightLighting) -> void:
 
 		var sp := Sprite3D.new()
 		sp.texture = TEX_DEER
-		sp.pixel_size = 0.0064
-		sp.position = Vector3(0.0, 0.60, 0.0)
+		sp.pixel_size = 1.25 / maxf(1.0, float(TEX_DEER.get_height()))
+		sp.position = Vector3(0.0, 0.56, 0.0)
 		sp.shaded = true
 		sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 		sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
@@ -215,7 +215,7 @@ func _update_rabbits(delta: float) -> void:
 				var offset := Vector3(randf_range(-3.0, 3.0), 0.0, randf_range(-2.4, 2.4))
 				var cand: Vector3 = (r["anchor"] as Vector3) + offset
 				r["target_pos"] = cand
-				sp.flip_h = cand.x < root.position.x
+				sp.flip_h = cand.x > root.position.x
 				r["hop_progress"] = 0.0
 				r["wait_timer"] = randf_range(1.4, 3.2)
 

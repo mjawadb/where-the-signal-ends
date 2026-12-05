@@ -520,16 +520,40 @@ func _finish_round() -> void:
 		_result_sub.text = "Level %s  |  Skor: %d / %d  |  Salah Ketik: %d\nSpam bos bikin kepala makin pusing..." % [
 			_config.display_name, _score.score, _score.min_score, _score.mistakes
 		]
+		# Efek shake + flash merah saat gagal lawan boss
+		var red_flash := ColorRect.new()
+		red_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+		red_flash.color = Color(0.92, 0.08, 0.08, 0.46)
+		red_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root_control.add_child(red_flash)
+		root_control.move_child(red_flash, _result_banner.get_index())
+
+		var rf_tw := create_tween()
+		rf_tw.tween_property(red_flash, "color:a", 0.16, 0.25).set_trans(Tween.TRANS_SINE)
+		rf_tw.tween_property(red_flash, "color:a", 0.34, 0.18).set_trans(Tween.TRANS_SINE)
+		rf_tw.tween_property(red_flash, "color:a", 0.0, 0.65).set_trans(Tween.TRANS_SINE)
+		rf_tw.tween_callback(red_flash.queue_free)
+
+		var base_pos := _result_banner.position
+		var sh_tw := create_tween()
+		for _s in range(6):
+			var ox := _rng.randf_range(-14.0, 14.0)
+			var oy := _rng.randf_range(-9.0, 9.0)
+			sh_tw.tween_property(_result_banner, "position", base_pos + Vector2(ox, oy), 0.045)
+		sh_tw.tween_property(_result_banner, "position", base_pos, 0.06)
+
 		var mat := glitch_backdrop.material as ShaderMaterial
 		if mat != null:
-			mat.set_shader_parameter("shake_strength", 0.0)
+			mat.set_shader_parameter("shake_strength", 0.022)
+			mat.set_shader_parameter("tint_strength", 0.55)
 			var tw := create_tween()
 			tw.set_parallel(true)
-			tw.tween_property(mat, "shader_parameter/glitch_strength", 0.0, 0.35)
-			tw.tween_property(mat, "shader_parameter/tint_strength", 0.0, 0.45)
+			tw.tween_property(mat, "shader_parameter/glitch_strength", 0.0, 0.45)
+			tw.tween_property(mat, "shader_parameter/shake_strength", 0.0, 0.85).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(mat, "shader_parameter/tint_strength", 0.0, 0.95).set_trans(Tween.TRANS_SINE)
 			tw.tween_property(mat, "shader_parameter/dizzy_strength", 1.0, 0.30).set_trans(Tween.TRANS_SINE)
-			tw.chain().tween_interval(0.95)
-			tw.chain().tween_property(mat, "shader_parameter/dizzy_strength", 0.0, 1.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			tw.chain().tween_interval(0.75)
+			tw.chain().tween_property(mat, "shader_parameter/dizzy_strength", 0.0, 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 			tw.chain().tween_callback(_end_recovery.bind(false))
 		else:
 			var tw := create_tween()

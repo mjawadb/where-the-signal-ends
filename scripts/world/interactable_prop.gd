@@ -167,11 +167,11 @@ static func spawn_world_props(root: Node3D, lighting: DayNightLighting, on_inter
 	_spawn_one(props, root, lighting, on_interacted, "cabin_meal", Vector3(-22.5, 0.0, -4.4), "[E] Makan Hangat di Kabin", null, 0.005, 0.0, Vector3.ZERO, 0.0)
 	_spawn_one(props, root, lighting, on_interacted, "npc_dito", Vector3(-24.2, 0.0, -6.2), "[E] Bicara ke Dito", TEX_DITO, 0.0061, 0.75, Vector3(1.0, 1.0, 0.85), 0.55)
 
-	# Si Oyen (proporsi kucing ~0.28m) & Perapian Kabin (auto-fit tinggi dunia)
-	_spawn_one(props, root, lighting, on_interacted, "npc_oyen", Vector3(-27.2, 0.0, -6.8), "[E] Elus Si Oyen", TEX_OYEN, 0.0030, OYEN_HEIGHT * 0.5, Vector3(0.55, 1.0, 0.46), 0.30)
+	# Si Oyen & Perapian Kabin (diturunkan beberapa pixel lagi agar menapak pas di bayangan)
+	_spawn_one(props, root, lighting, on_interacted, "npc_oyen", Vector3(-27.2, 0.0, -6.8), "[E] Elus Si Oyen", TEX_OYEN, 0.0030, -0.02, Vector3(0.55, 1.0, 0.46), 0.30)
 	_fit_sprite_height(props["npc_oyen"].visual_sprite, TEX_OYEN, OYEN_HEIGHT)
 
-	_spawn_one(props, root, lighting, on_interacted, "campfire", Vector3(-19.0, 0.0, -8.0), "[E] Cek Perapian Kabin", TEX_CAMPFIRE_OFF, 0.001, CAMPFIRE_OFF_HEIGHT * 0.5, Vector3(1.05, 1.0, 0.80), 0.40)
+	_spawn_one(props, root, lighting, on_interacted, "campfire", Vector3(-19.0, 0.0, -8.0), "[E] Cek Perapian Kabin", TEX_CAMPFIRE_OFF, 0.001, -0.02, Vector3(1.05, 1.0, 0.80), 0.40)
 	_fit_sprite_height(props["campfire"].visual_sprite, TEX_CAMPFIRE_OFF, CAMPFIRE_OFF_HEIGHT)
 
 	var fire_light := OmniLight3D.new()
@@ -351,8 +351,10 @@ static func set_campfire_burning(props: Dictionary, burning: bool) -> void:
 	var p := props["campfire"] as InteractableProp
 	if is_instance_valid(p.visual_sprite):
 		if burning:
+			p.visual_sprite.position.y = 0.0
 			_fit_sprite_height(p.visual_sprite, TEX_CAMPFIRE_ON, CAMPFIRE_ON_HEIGHT)
 		else:
+			p.visual_sprite.position.y = -0.02
 			_fit_sprite_height(p.visual_sprite, TEX_CAMPFIRE_OFF, CAMPFIRE_OFF_HEIGHT)
 	var light := p.get_node_or_null("FireLight") as OmniLight3D
 	if is_instance_valid(light):

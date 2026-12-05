@@ -244,6 +244,9 @@ func _apply_phase_lighting(phase: String) -> void:
 	AudioManager.set_world_phase_bgm(phase)
 	wildlife.set_phase(phase)
 	InteractableProp.set_prop_active(_props, "npc_kids", phase != "MALAM")
+	InteractableProp.set_prop_active(_props, "npc_nenek_ratna", phase != "MALAM")
+	InteractableProp.set_prop_active(_props, "npc_farmer_slamet", phase != "MALAM")
+	InteractableProp.set_prop_active(_props, "npc_mbah_darmo", phase != "MALAM" or GameManager.current_day == 4)
 	# Dito tidak berkeliaran di luar kabin saat malam (kecuali Malam Api Unggun Hari ke-6)
 	var dito_visible := phase != "MALAM" or GameManager.current_day == 6
 	InteractableProp.set_prop_active(_props, "npc_dito", dito_visible)
